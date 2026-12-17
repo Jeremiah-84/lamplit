@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ko" data-type="software" data-radius="soft" data-ground="sage" data-buttons="tonal" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>lamplit 램프릿: 일반인과 의료진을 위한 약 정보 도구</title>
+<meta name="description" content="신경과 전문의가 만든 무료 약 부작용 검색, 복약 기록 앱, 처방 화면용 확장 프로그램, 검사 급여기준 검색을 한곳에 모았습니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="lamplit 램프릿: 일반인과 의료진을 위한 약 정보 도구">
+<meta property="og:description" content="식약처 허가 첨부문서와 심평원 급여기준 원문으로 만든 무료 검색 도구 모음">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#eeecea">
+<!-- <link rel="canonical" href="https://lamplit.kr/"> : 도메인 연결 후 켭니다 -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<!-- IBM Plex Sans KR (SIL OFL 1.1, fonts/OFL-IBM-Plex.txt), subset to this page's glyphs with pyftsubset: re-run the subset after a text change -->
+<link rel="preload" href="fonts/plex-kr-medium.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "IBM Plex Sans KR"; src: url("fonts/plex-kr-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans KR"; src: url("fonts/plex-kr-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans KR"; src: url("fonts/plex-kr-semibold.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+</style>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #eeecea; --p-surface: #e4e1dd; --p-ink: #333231; --p-muted: #625f5b;
+  --p-accent: #5c6b54; --p-accent-ink: #ffffff; --p-action: #5c6b54; --p-action-ink: #ffffff;
+  --p-inv-bg: #333231; --p-inv-surface: #3e3d3c; --p-inv-ink: #eeecea; --p-inv-muted: #adaba9;
+  --p-inv-accent: #eeecea; --p-inv-accent-ink: #333231; --p-inv-action: #eeecea; --p-inv-action-ink: #333231;
+  --font-display: "IBM Plex Sans KR", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans KR", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.98;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/search/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/line-carries-colour/moment.js">
+<style>
+  /* 한글은 단어 중간에서 끊지 않습니다 */
+  h1, h2, h3, p, li, dd { word-break: keep-all; }
+
+  /* hero window: 약 바로알기 검색 화면 (page CSS inside the visual) */
+  .lk { background: #fbfaf8; color: #2e2d2c; border-radius: 14px; box-shadow: 0 0 0 1px rgb(51 50 49 / .10), 0 24px 48px -28px rgb(40 48 36 / .45); overflow: hidden; text-align: left; font: 400 14px/1.45 var(--font-text); }
+  .lk__bar { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; border-bottom: 1px solid rgb(51 50 49 / .08); color: #625f5b; font-size: 13px; }
+  .lk__bar b { color: #2e2d2c; font-weight: 500; }
+  .lk__bar .sp { flex: 1; }
+  .lk__dots { display: inline-flex; gap: 6px; } .lk__dots i { width: 9px; height: 9px; border-radius: 50%; background: #d8d5d0; }
+  .lk__body { display: grid; grid-template-columns: 290px 1fr; min-height: 380px; }
+  .lk__in { border-right: 1px solid rgb(51 50 49 / .08); padding: 16px; display: grid; align-content: start; gap: 10px; }
+  .lk__lab { font-size: 13px; color: #625f5b; }
+  .lk__chip { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 9px; background: #efede9; font-size: 13px; }
+  .lk__chip span { color: #625f5b; }
+  .lk__q { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 12px; border-radius: 9px; box-shadow: inset 0 0 0 1.5px #5c6b54; background: #fff; font-size: 14px; }
+  .lk__q svg { width: 14px; height: 14px; stroke: #5c6b54; fill: none; stroke-width: 1.6; }
+  .lk__out { padding: 16px 20px; display: grid; align-content: start; gap: 10px; }
+  .lk__head { font-size: 13px; color: #625f5b; }
+  .lk__row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 14px; border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgb(51 50 49 / .08); }
+  .lk__row b { font-weight: 500; }
+  .lk__row small { grid-column: 1 / -1; color: #625f5b; font-size: 13px; }
+  .lk__tier { align-self: center; font-size: 13px; font-weight: 500; padding: 2px 10px; border-radius: 99px; background: #e2e8dd; color: #3f4c39; }
+  .lk__tier--mid { background: #efede9; color: #4d4b48; }
+  .lk__src { font-size: 13px; color: #625f5b; }
+  @media (max-width: 639px) {
+    .lk__body { grid-template-columns: 1fr; }
+    .lk__in { display: none; }
+    .lk__out { padding: 12px 14px; }
+    .lk__bar .sp ~ span { display: none; }
+  }
+
+  .hero--centred .hero__lead { color: var(--ink); }
+  .close__word { line-height: 1.25; }
+  .stores { display: grid; gap: var(--s-3); margin-top: var(--s-5); }
+  .stores { gap: 0; }
+  .stores a { display: flex; align-items: center; gap: var(--s-4); min-height: 72px; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); font-weight: 500; }
+  .stores small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+
+  /* bento */
+  #tools .panel { --p-h: 336px; }
+  #tools .panel .frame__img { object-position: 0 0; }
+  #tools .wrap > .grid { align-items: start; }
+  @media (max-width: 639px) { #tools .panel { --p-h: 140px; } }
+
+  /* app-frame: the recipe's page CSS */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel, .app > .app__pane > .ui-doc { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: hero centred, nav nav-mega, close close-word, footer footer-columns, rhythm surface-pairs, buttons tonal, mark ring,
+           ground sage (lit ground in the hero window and the source frame), no shader effect (의료 정보: 신뢰 우선)
+     moments: line-carries-colour on #label (the surface band) -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">본문으로 건너뛰기</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>lamplit</a>
+    <nav class="nav__links" aria-label="주 메뉴">
+      <div class="nav__item">
+        <a class="nav__link" href="#tools">도구 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">누구나</p>
+              <a href="https://jeremiah-84.github.io/drug-adr/portal/">약 바로알기<span>증상으로 부작용 찾기</span></a>
+              <a href="https://jeremiah-84.github.io/drug-adr/m/">내약노트<span>먹는 약과 복약 시간 기록</span></a>
+              <a href="https://blog.naver.com/neuromdkr">건강노트 블로그<span>신경과 질환과 약 이야기</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">의료진</p>
+              <a href="https://chromewebstore.google.com/detail/emhhmiaaeimebffdpeniddlafgbjkijo">메디스캔 프로<span>처방 화면 옆 부작용 확인</span></a>
+              <a href="https://jeremiah-84.github.io/drug-adr/criteria/">급여체크<span>검사 급여기준 원문 검색</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#label">첨부문서</a></div>
+      <div class="nav__item"><a class="nav__link" href="#source">출처</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">질문</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://jeremiah-84.github.io/drug-adr/portal/">약 부작용 찾아보기</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="메뉴">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__c">
+        <p class="pill"><span>식약처 허가정보 2026년 12월 2일 반영</span></p>
+        <h1 id="hero-h">일반인과 의료진을 위한 약 정보 도구</h1>
+        <p class="hero__lead">신경과 전문의가 만든 무료 검색 도구입니다. 성분 1,493개, 제품 20,340개의 허가 첨부문서에서 새로 생긴 증상이 약 때문일 수 있는지 찾아 줍니다.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://jeremiah-84.github.io/drug-adr/portal/">약 부작용 찾아보기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="#tools">의료진 도구 보기</a>
+        </div>
+      </div>
+      <div class="hero__window" role="img" aria-label="약 바로알기에서 리피토정과 케프라정을 넣고 근육통을 찾은 결과: 리피토정은 높음, 케프라정은 가능성 있음">
+        <div class="ly-piece lk" aria-hidden="true">
+          <div class="lk__bar"><span class="lk__dots"><i></i><i></i><i></i></span><span><b>약 바로알기</b> · 증상으로 찾기</span><span class="sp"></span><span>식약처 허가 첨부문서</span></div>
+          <div class="lk__body">
+            <div class="lk__in">
+              <span class="lk__lab">먹는 약</span>
+              <div class="lk__chip">리피토정40밀리그램<span>아토르바스타틴</span></div>
+              <div class="lk__chip">케프라정250밀리그램<span>레비티라세탐</span></div>
+              <span class="lk__lab">새로 생긴 증상</span>
+              <div class="lk__q"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>근육통</div>
+            </div>
+            <div class="lk__out" data-ly-steps="900">
+              <div class="lk__head">근육통·근육경련 · 약 2개 중 2개에 적혀 있음</div>
+              <div class="lk__row" data-step><b>리피토정40밀리그램</b><span class="lk__tier">높음</span><small>흔하게 (1~10%) · 근골격계: 자주 근육통, 관절통, 사지통, 근육경련</small></div>
+              <div class="lk__row" data-step><b>케프라정250밀리그램</b><span class="lk__tier lk__tier--mid">가능성 있음</span><small>흔하지 않게 (0.1~1%) · 근골격 및 결합조직 장애: 근육통</small></div>
+              <div class="lk__src" data-step>첨부문서 개정일 2026.03.03 · 2026.10.14</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section g2" id="tools" aria-labelledby="tools-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="tools-h">약 정보 도구와 블로그. <span class="muted">누구나 쓰는 도구와 진료실에서 쓰는 도구로 나눴습니다.</span></h2>
+        </div>
+        <div class="grid">
+          <a class="card card--row card--open span-6" href="https://jeremiah-84.github.io/drug-adr/portal/">
+            <h3>증상으로 약 부작용 찾기</h3>
+            <p>약 바로알기. 먹는 약과 새 증상을 넣으면 첨부문서에 적힌 이상반응과 빈도가 나옵니다.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise to-edge fit" style="--fit-max:420px;--ax:max(24px, 50% - 210px);--ay:56px;--ay-sm:24px" data-ui-loop>
+                <div class="ui ui-panel ui-search" data-ui="search">
+                  <div class="ui-search__field">
+                    <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                    <span class="ui-search__q"><span data-search-q>근육통</span><i class="ui-search__caret"></i></span>
+                    <kbd class="ui-search__kbd">Enter</kbd>
+                  </div>
+                  <div class="ui-search__group">첨부문서에 근육통이 적힌 약</div>
+                  <ul class="ui-search__list" data-search-list>
+                    <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">리피토정 · <b>근육통</b></span><span class="ui-search__m">높음</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">리바로정 · <b>근육통</b></span><span class="ui-search__m">가능성 있음</span></li>
+                    <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-search__t">크레스토정 · <b>근육통</b></span><span class="ui-search__m">낮음</span></li>
+                  </ul>
+                  <div class="ui-search__foot"><span>성분 1,493개</span><span>제품 20,340개</span></div>
+                </div>
+              </div></div>
+            </div>
+          </a>
+          <a class="card card--row card--open span-6" href="https://jeremiah-84.github.io/drug-adr/m/">
+            <h3>먹는 약과 복약 시간 기록</h3>
+            <p>내약노트. 약 목록과 복약 일정을 휴대폰에 적어 두는 앱입니다.</p>
+            <div class="panel">
+              <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:300px;--ax:max(24px, 50% - 150px);--ay:40px;--ay-sm:24px">
+                <div class="ui ui-panel ui-checks" data-ui="checklist" data-ui-still>
+                  <div class="ui-checks__head"><div class="ui-title">오늘 먹을 약</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>2 / 4</div></div>
+                  <div class="ui-checks__bar"><i data-checks-bar style="--k:0.5"></i></div>
+                  <ul class="ui-checks__list">
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">아침 8:00 혈압약</span></li>
+                    <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">아침 8:00 고지혈증약</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">저녁 7:00 혈압약</span></li>
+                    <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">자기 전 수면제</span></li>
+                  </ul>
+                </div>
+              </div></div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="grid">
+        <a class="card card--row card--open span-4" href="https://chromewebstore.google.com/detail/emhhmiaaeimebffdpeniddlafgbjkijo">
+          <h3>처방 화면 옆에서 부작용 확인</h3>
+          <p>메디스캔 프로. 처방 창을 캡처해 붙이면 약 이름을 읽어 부작용과 병용금기를 띄웁니다.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:330px;--ax:max(24px, 50% - 165px);--ay:calc(100% - 180px);--ay-sm:calc(100% - 180px)">
+              <div class="ui ui-notify" data-ui="notify" data-ui-still>
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg></span><span class="ui-note__text"><span class="ui-note__title">처방 캡처에서 약 3개<time>방금</time></span><span class="ui-note__body">글자를 읽어 약 이름을 찾았습니다</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M8 2.5 14 13H2z"/><path d="M8 6.5v3M8 11.2v.1"/></svg></span><span class="ui-note__text"><span class="ui-note__title">약물 상호작용 확인<time>방금</time></span><span class="ui-note__body">DUR 병용금기 · 효능군중복</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">증상별 이상반응 표<time>방금</time></span><span class="ui-note__body">약마다 빈도 네 단계</span></span></li>
+                </ul>
+              </div>
+            </div></div>
+          </div>
+        </a>
+        <a class="card card--row card--open span-4" href="https://jeremiah-84.github.io/drug-adr/criteria/">
+          <h3>검사 급여기준 원문 찾기</h3>
+          <p>급여체크. 심평원 보험인정기준 원문 5,653건을 검사 이름으로 찾습니다.</p>
+          <div class="panel">
+            <div class="stage stage--fade-b"><div class="at-corner to-edge" style="--ax:24px;--ay:32px">
+              <div class="ui ui-doc" data-ui="doc" data-ui-still>
+                <article class="ui-doc__page">
+                  <div class="ui-doc__label">고시 제2024-159호</div>
+                  <div class="ui-doc__title">뇌·뇌혈관 MRI 급여 대상</div>
+                  <div class="ui-doc__text">두통·어지럼: 아래 중 하나와 신경학적 검사 기록이 있을 때 ① <mark class="ui-doc__mark is-on">벼락두통</mark> ② 기침·힘주기로 심해지는 두통</div>
+                  <div class="ui-doc__text">그 밖의 두통은 최대 1회, 본인부담 80% (선별급여)</div>
+                </article>
+              </div>
+            </div></div>
+          </div>
+        </a>
+        <a class="card card--row card--open span-4" href="https://blog.naver.com/neuromdkr">
+          <h3>신경과 질환과 약 이야기 읽기</h3>
+          <p>건강노트 블로그. 필명 신경노트로 쓰는 네이버 블로그입니다.</p>
+          <div class="panel"><img class="frame__img" src="img/blog-comic.jpg" alt="블로그 진료실 만화 첫 장면: 의사가 MRI 결과를 보여 주며 환자와 마주 앉아 있다" loading="lazy" width="760" height="647" data-source="client" data-subject="블로그 진료실 만화"></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="label" aria-labelledby="label-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="label-h" class="span-5">첨부문서 원문에서 증상을 찾습니다</h2>
+        <p class="span-6 start-7">약을 고르면 식약처 허가 첨부문서의 이상반응 항목이 열리고, 찾는 증상에 표시가 붙습니다. 빈도는 첨부문서 표기를 높음, 가능성 있음, 낮음, 매우 드묾 네 단계로 옮깁니다.</p>
+      </div>
+      <div class="ui app fill" role="img" aria-label="근육통이 적힌 약 목록과, 리피토정 첨부문서의 이상반응 항목에서 근육통에 표시가 붙은 화면" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-ui-still data-open="확인" data-work="확인" data-done="확인">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">근육통 <i>/</i> <b>약 목록</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">약 이름</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on">높음<em>3</em></span>
+                <span class="ui-win__nav">가능성 있음<em>7</em></span>
+                <span class="ui-win__nav">낮음<em>1</em></span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>제품</span><span>성분 · 개정일</span><span>빈도</span><span></span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">리</span><span class="ui-win__who">리피토정40밀리그램</span><span class="ui-win__sub">아토르바스타틴 · 2026.03.03</span><span class="ui-win__st is-done" data-st>높음</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">리</span><span class="ui-win__who">리리카CR서방정</span><span class="ui-win__sub">프레가발린 · 2025.03.18</span><span class="ui-win__st is-done" data-st>높음</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">이</span><span class="ui-win__who">이지트롤정</span><span class="ui-win__sub">에제티미브 · 2024.07.03</span><span class="ui-win__st is-done" data-st>높음</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">리</span><span class="ui-win__who">리바로정2밀리그램</span><span class="ui-win__sub">피타바스타틴 · 2025.02.11</span><span class="ui-win__st" data-st>가능성 있음</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">리</span><span class="ui-win__who">리피딜슈프라정</span><span class="ui-win__sub">페노피브레이트 · 2025.01.08</span><span class="ui-win__st" data-st>가능성 있음</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">케</span><span class="ui-win__who">케프라정250밀리그램</span><span class="ui-win__sub">레비티라세탐 · 2026.10.14</span><span class="ui-win__st" data-st>가능성 있음</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">뉴</span><span class="ui-win__who">뉴론틴캡슐100밀리그램</span><span class="ui-win__sub">가바펜틴 · 2026.10.07</span><span class="ui-win__st" data-st>가능성 있음</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">쎄</span><span class="ui-win__who">쎄레브렉스캡슐</span><span class="ui-win__sub">세레콕시브 · 2025.06.02</span><span class="ui-win__st" data-st>가능성 있음</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">노</span><span class="ui-win__who">노바스크정2.5밀리그램</span><span class="ui-win__sub">암로디핀 · 2024.08.30</span><span class="ui-win__st" data-st>가능성 있음</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">코</span><span class="ui-win__who">코자정</span><span class="ui-win__sub">로사르탄 · 2025.11.03</span><span class="ui-win__st" data-st>가능성 있음</span><span class="ui-win__age"></span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">크</span><span class="ui-win__who">크레스토정10밀리그램</span><span class="ui-win__sub">로수바스타틴 · 2024.12.24</span><span class="ui-win__st" data-st>낮음</span><span class="ui-win__age"></span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-doc" data-ui="doc">
+            <article class="ui-doc__page">
+              <div class="ui-doc__label">리피토정40밀리그램 · 첨부문서 이상반응</div>
+              <div class="ui-doc__title">(8) 근골격계 및 결합조직</div>
+              <div class="ui-doc__text">자주 <mark class="ui-doc__mark is-on">근육통</mark>, 관절통, 사지통, 근·골격계 통증, 근육경련, 관절종창, 등통증, 때때로 목통증, 근육피로, 드물게 근육병증, 근육염</div>
+              <div class="ui-doc__text">(7) 신경계 : 자주 두통, 때때로 어지러움, 지각이상, 감각저하, 미각이상, 기억상실, 드물게 말초신경병증</div>
+              <div class="ui-doc__text">(17) 검사 : 자주 간기능 검사이상, <mark class="ui-doc__mark" data-kind="높음" data-msg="혈중 CK 증가도 흔하게 (1~10%)로 적혀 있습니다." data-where="(17) 검사 항목">혈중 CK 증가</mark>, 때때로 요중 백혈구 양성</div>
+              <div class="ui-doc__text">(4) 소화기계 : 자주 변비, 복부팽만감, 소화불량, 구역, 설사, 때때로 복통, 구토, 트림, 췌장염</div>
+              <div class="ui-doc__text">(1) 전신 : 때때로 무력감, 권태감, 가슴통증, 말초부종, 피로, 발열</div>
+            </article>
+            <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+              <div class="ui-doc__kind"><span class="ui-doc__dot"></span><span data-doc-kind>높음</span></div>
+              <div class="ui-doc__msg" data-doc-msg>근육통은 흔하게 (1~10%)로 적혀 있습니다.</div>
+              <div class="ui-doc__where" data-doc-where>첨부문서 개정 2026.03.03</div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="source" aria-labelledby="source-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-5">
+          <h2 id="source-h">자료는 식약처와 심평원 공개 자료입니다</h2>
+          <p class="t-lead">약 정보는 식약처 의약품 허가정보, 병용금기는 식약처 DUR 성분정보, 급여기준은 심평원 보험인정기준에서 가져옵니다. 매달 새 자료를 받아 다시 만듭니다.</p>
+          <ul class="rows">
+            <li><span class="rows__name">식약처 허가정보</span><span class="rows__value">2026년 12월 2일</span></li>
+            <li><span class="rows__name">심평원 보험인정기준</span><span class="rows__value">2026년 12월 10일</span></li>
+            <li><span class="rows__name">약 부작용 검색</span><span class="rows__value">AI 없이 원문 검색만</span></li>
+          </ul>
+        </div>
+        <div class="frame frame--split span-6 start-7" style="background: var(--ground-bg)">
+          <div class="dg" data-diagram><script type="application/json">{"layout": "bowtie", "alt": "식약처 의약품 허가정보, 식약처 DUR 성분정보, 심평원 보험인정기준을 받아 약 바로알기, 내약노트, 메디스캔 프로, 급여체크에 씁니다.", "pulse": "none",
+            "sources": [{"label": "식약처", "icon": "ui:file-text", "sub": "의약품 허가정보"}, {"label": "식약처", "icon": "ui:shield-alert", "sub": "DUR 성분정보"}, {"label": "심평원", "icon": "ui:scale", "sub": "보험인정기준"}],
+            "core": {"label": "매달 갱신", "icon": "ui:refresh-cw"},
+            "targets": [{"label": "약 바로알기", "icon": "ui:search", "sub": "누구나"}, {"label": "내약노트", "icon": "ui:smartphone", "sub": "누구나"}, {"label": "메디스캔 프로", "icon": "ui:panel-right", "sub": "의료진"}, {"label": "급여체크", "icon": "ui:clipboard-check", "sub": "의료진"}]}</script></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section ground-surface" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="grid">
+        <div class="span-5 stack-4">
+          <h2 id="faq-h">자주 묻는 질문과 답</h2>
+          <p class="muted">약을 끊거나 바꾸기 전에는 의사나 약사와 먼저 상의하세요.</p>
+          <div class="stores">
+            <a href="https://chromewebstore.google.com/detail/emhhmiaaeimebffdpeniddlafgbjkijo"><span class="ic-tile ic-tile--48"><img class="ic" src="assets/icons/logos-chrome.svg" alt="" width="29" height="29" loading="lazy"></span><span>Chrome에 메디스캔 프로 추가<small>Chrome 웹스토어</small></span></a>
+            <a href="https://microsoftedge.microsoft.com/addons/detail/oegapkabbhciakmphphaojkebpmddnbi"><span class="ic-tile ic-tile--48"><img class="ic" src="assets/icons/logos-microsoft-edge.svg" alt="" width="29" height="29" loading="lazy"></span><span>Edge에 메디스캔 프로 추가<small>Edge 추가 기능</small></span></a>
+          </div>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>돈을 내야 하나요?</h3><p>아니요. 모든 도구는 무료이고, 화면 한쪽의 광고로 운영합니다.</p></div>
+          <div class="faq__item"><h3>진료나 처방을 대신하나요?</h3><p>아니요. 첨부문서에 적힌 내용을 찾아 보여 줄 뿐입니다.</p></div>
+          <div class="faq__item"><h3>첨부문서에 없는 증상은 어떻게 나오나요?</h3><p>나오지 않습니다. 결과가 없다고 해서 그 약과 상관없다는 뜻은 아닙니다.</p></div>
+          <div class="faq__item"><h3>내약노트 기록은 어디에 저장되나요?</h3><p>쓰는 휴대폰 안에만 저장됩니다.</p></div>
+          <div class="faq__item"><h3>Edge에서도 메디스캔 프로를 쓸 수 있나요?</h3><p>네. Chrome 웹스토어와 Edge 추가 기능 스토어에 모두 올라 있습니다.</p></div>
+          <div class="faq__item"><h3>급여체크의 삭감 위험 판정은 믿어도 되나요?</h3><p>참고용입니다. 판정마다 근거가 된 기준 원문 문장을 함께 보여 주니 원문을 확인하세요.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">약 부작용 검색은 무료입니다</h2><p class="t-lead">회원 가입 없이 바로 씁니다.</p></div>
+        <a class="btn btn--primary" href="https://jeremiah-84.github.io/drug-adr/portal/">약 부작용 찾아보기<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">lamplit</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>lamplit</a>
+          <p class="footer__lede">신경과 전문의가 만드는 약 정보 도구</p>
+        </div>
+        <div class="span-2 footer__col"><h3>누구나</h3><ul><li><a href="https://jeremiah-84.github.io/drug-adr/portal/">약 바로알기</a></li><li><a href="https://jeremiah-84.github.io/drug-adr/m/">내약노트</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>의료진</h3><ul><li><a href="https://chromewebstore.google.com/detail/emhhmiaaeimebffdpeniddlafgbjkijo">메디스캔 프로</a></li><li><a href="https://jeremiah-84.github.io/drug-adr/criteria/">급여체크</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>읽을거리</h3><ul><li><a href="https://blog.naver.com/neuromdkr">건강노트 블로그</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>정보</h3><ul><li><a href="#source">자료 출처</a></li><li><a href="https://jeremiah-84.github.io/drug-adr/privacy.html">개인정보처리방침</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 노트랩 &nbsp; 이 사이트의 정보는 참고용이며 진료를 대신하지 않습니다. Chrome, Edge 이름과 로고는 각 소유자의 상표입니다.</span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+</body>
+</html>
