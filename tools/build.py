@@ -104,16 +104,15 @@ def search_box(base):
 <ul id="hits" aria-live="polite"></ul>"""
 
 
-def cards_list(base, only_first=False):
+def cards_list(base):
     out = []
-    for cat in CATS:
-        cs = [c for c in CARDS if c["cat"] == cat and (c.get("first") or not only_first)]
+    for i, cat in enumerate(CATS):
+        cs = [c for c in CARDS if c["cat"] == cat]
         if not cs:
             continue
-        out.append(f"<h2>{cat}</h2><div class=\"grid\">")
+        out.append(f"<h2 id=\"c{i}\">{cat}</h2><div class=\"grid\">")
         for c in cs:
-            t = tag("먼저 만드는 10개", "new") if c.get("first") and not only_first else ""
-            out.append(item(f"{base}cards/{c['slug']}/", f"{e(c['short'])} 카드", f"{e(c['title'])} — {e(c['gist'])}", t))
+            out.append(item(f"{base}cards/{c['slug']}/", f"{e(c['short'])} 카드", f"{e(c['title'])} — {e(c['gist'])}"))
         out.append("</div>")
     return "\n".join(out)
 
@@ -133,9 +132,11 @@ home = f"""
 <a class="path" href="share/"><b>🤝 나누기</b><span>'나도 그랬어요' — 같은 경험을 한 사람이 몇 명인지 보기</span></a>
 </div>
 
-<h2>먼저 많이 찾는 설명 카드</h2>
-{cards_list("", only_first=True)}
-<p><a class="btn ghost" href="cards/">설명 카드 전체 보기 (25개)</a></p>
+<h2>설명 카드 둘러보기</h2>
+<div class="grid">
+{"".join(item(f"cards/#c{i}", cat, f"카드 {sum(1 for c in CARDS if c['cat'] == cat)}개") for i, cat in enumerate(CATS))}
+</div>
+<p><a class="btn ghost" href="cards/">설명 카드 전체 보기</a></p>
 
 <h2>오늘의 한 가지</h2>
 <div class="slot">매일 바뀌는 약 이야기·퀴즈 한 개가 여기 들어옵니다. (내약노트의 50개를 가져올 예정 · 준비 중)</div>
@@ -167,7 +168,7 @@ find = f"""
 {search_box("../")}
 <h2>진료실 설명 카드</h2>
 <div class="grid">
-{item("../cards/", "설명 카드 25개", "의사가 진료실에서 자주 하는 설명을 큰 글씨로. 카드 이름으로 찾으세요.")}
+{item("../cards/", "설명 카드 전체", "의사가 진료실에서 자주 하는 설명을 큰 글씨로. 카드 이름으로 찾으세요.")}
 </div>
 <h2>약 찾기</h2>
 <div class="grid">
