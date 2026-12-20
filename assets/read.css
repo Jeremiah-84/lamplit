@@ -1,0 +1,44 @@
+/* 약봉투 읽어주기 — 가족 약 지갑(wallet.css)과 같은 잡지 콘셉트. 큰 글씨, 누르는 곳 56px 이상 */
+.bag{max-width:860px;margin:0 0 32px}
+.bag .hint{color:var(--quiet);font-size:.92rem}
+.r-start{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.r-cam{min-height:64px;font-size:1.15rem;padding:0 26px;display:inline-flex;align-items:center;cursor:pointer;flex:1 1 220px;justify-content:center}
+.r-cam:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.r-tip{margin:0 0 22px}
+.r-add{margin-top:8px}
+.r-status:empty{display:none}
+.r-busy{border-left:3px solid var(--accent);background:var(--accent-soft);padding:14px 18px;margin:0 0 20px;font-size:1.05rem}
+.r-busy small{color:var(--quiet)}
+.r-msg{border-left:3px solid var(--line);background:#faf9f6;padding:12px 16px;margin:0 0 20px}
+.r-msg.ok{border-left-color:#4d7a52;background:#f4f8f3}
+.r-head{border-top:1px solid var(--ink);padding-top:18px;margin-bottom:8px}
+.r-head h2{margin:0 0 12px;font-weight:400}
+.r-head h2 b{font-family:var(--latin);font-size:1.4em;color:var(--accent);font-weight:500}
+.r-list{list-style:none;margin:0;padding:0}
+.r-card{border-bottom:1px solid var(--line);padding:22px 0}
+.r-top h3{margin:0;font-size:1.35rem;font-family:var(--serif);font-weight:600;display:flex;gap:12px;align-items:baseline}
+.r-no{font-family:var(--latin);font-weight:400;color:var(--accent);font-size:1.3rem}
+.r-ing{display:block;color:var(--quiet);font-size:.9rem;margin:2px 0 0 38px}
+.r-body{margin-left:38px}
+.r-use{font-size:1.2rem;line-height:1.55;margin:12px 0 10px;font-weight:600}
+.r-tipline{margin:0 0 12px;background:#faf9f6;padding:10px 14px}
+.r-tipline b{margin-right:6px;color:var(--accent)}
+.r-sec{margin:12px 0}
+.r-sec b{display:block;font-size:.95rem}
+.r-sec p{margin:2px 0}
+.r-sec small{color:var(--quiet);font-size:.86rem}
+.r-danger{border-left:4px solid #b4472f;background:#fff6f2;padding:10px 16px}
+.r-danger b{color:#a3402c}
+.r-danger ul{margin:4px 0 0;padding-left:1.1em}
+.r-danger em{font-style:normal;font-weight:700;color:#a3402c}
+.r-btns{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:12px 0 0 38px}
+.r-btns .linkbtn{min-height:48px}
+.r-more{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.r-raw{margin:20px 0;color:var(--quiet)}
+.r-raw summary{min-height:48px;display:flex;align-items:center;cursor:pointer}
+.r-raw pre{white-space:pre-wrap;font-size:.85rem;background:#faf9f6;padding:12px;max-height:40vh;overflow:auto}
+.r-who{margin-bottom:14px}
+.r-who small{color:inherit;opacity:.7}
+.w-bagl{margin:10px 0 0}
+.w-bagl a{display:inline-flex;align-items:center;min-height:48px}
+@media (max-width:560px){.r-body,.r-btns{margin-left:0}.r-ing{margin-left:0}}
