@@ -33,7 +33,7 @@ Thread: 진료실에서 들은 카드 이름
 Turn: #story | picture | 약 하나가 점 하나로 쌓인 시간 | axis: 오늘의 약 → 200년의 약
 Bookend: 닫는 칸은 감수자와 근거를 다시 보여 주고, 만든 사람으로 이어진다
 Spine:
-- H1: 다음 한 걸음을 비춥니다. | beat: offer | section: #hero
+- H1: 다음 한 걸음을 비추다 | beat: offer | section: #hero
 - 무엇을 하시겠어요? | beat: paths | section: #paths | joins the previous by: so
 - 진료실에서 들은 설명을 다시 | beat: cards | section: #cards | joins the previous by: then
 - 오늘의 약 이야기 | beat: story | section: #story | joins the previous by: then
@@ -56,7 +56,7 @@ Never: 겁주는 말, 지어낸 숫자, 과장
 Five seconds: 의사가 감수한 약·의료 정보를 큰 글씨로 보는 곳
 
 ## Draft
-H1: 다음 한 걸음을 비춥니다.
+H1: 다음 한 걸음을 비추다
 Lead: 신경과 전문의가 직접 쓰고 감수합니다. 로그인 없이 바로 쓰세요.
 Button: 설명 카드 찾기
 H2: 무엇을 하시겠어요?
