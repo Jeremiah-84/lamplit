@@ -72,7 +72,7 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
 {body}
 </main>
 <footer class="site"><div class="wrap">
-<a href="{base}about/">만든 사람과 원칙</a><a href="{P}privacy.html">개인정보처리방침</a><a href="{base}about/#report">오류 알리기</a><a href="{BLOG}" target="_blank" rel="noopener">블로그</a><a href="{INSTA}" target="_blank" rel="noopener">인스타그램</a><br>
+<a href="{base}about/">만든 사람과 원칙</a><a href="{P}privacy.html">개인정보처리방침</a><a href="{base}about/#report">오류 알리기</a><a href="{BLOG}" target="_blank" rel="noopener">블로그</a><a href="{INSTA}" target="_blank" rel="noopener">인스타그램</a><a href="{base}about/#credits">사진 출처</a><br>
 이 사이트의 정보는 일반적인 안내이며 진료를 대신하지 않습니다. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요.<br>
 운영: 노트랩(NoteLab) · 감수: {e(REVIEWER)}
 </div></footer>
@@ -416,6 +416,12 @@ about = f"""
 <h2>하지 않는 것</h2>
 <ul>
 <li>개별 진료 상담, 병원 소개·예약 연결</li>
+</ul>
+<h2 id="credits">사진 출처</h2>
+<ul>
+<li>약통 사진: <a href="https://commons.wikimedia.org/wiki/File:Pill_Organizer_With_Vitamins_And_Medicines.jpg" target="_blank" rel="noopener">Stevepb</a>, 위키미디어 공용 (CC0)</li>
+<li>청진기 사진: <a href="https://commons.wikimedia.org/wiki/File:Black_Stethoscope.jpg" target="_blank" rel="noopener">~riley</a>, 위키미디어 공용 (CC BY-SA 3.0, 크기만 줄임)</li>
+<li>아이콘: Lucide (ISC 라이선스)</li>
 </ul>
 <h2 id="report">내용이 틀렸을 때</h2>
 <div class="slot">오류 알리기 창구 자리 (이메일 또는 양식 — 준비 중)</div>
