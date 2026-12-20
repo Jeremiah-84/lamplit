@@ -146,8 +146,8 @@
     var ing = (m.ids || []).map(function (id) { return ingName(id, m); });
     var when = (m.when || []).map(function (w) { return '<span class="w-when">' + esc(WHEN_NAME[w] || w) + '</span>'; }).join('');
     var info = m.ids && m.ids.length
-      ? (m.ids.length === 1 ? '<a href="' + PORTAL + 'drug.html?id=' + encodeURIComponent(m.ids[0]) + '" target="_blank" rel="noopener">부작용 보기 ↗</a>'
-        : '<a href="' + PORTAL + 'drug.html?p=' + encodeURIComponent(m.pname || m.name) + '" target="_blank" rel="noopener">부작용 보기 ↗</a>')
+      ? (m.ids.length === 1 ? '<a href="' + PORTAL + '?id=' + encodeURIComponent(m.ids[0]) + '">부작용 보기 →</a>'
+        : '<a href="' + PORTAL + '?p=' + encodeURIComponent(m.pname || m.name) + '">부작용 보기 →</a>')
       : '';
     return '<li class="w-med" data-i="' + i + '">' +
       '<div class="w-medmain"><b class="w-name">' + esc(m.name) + '</b>' +

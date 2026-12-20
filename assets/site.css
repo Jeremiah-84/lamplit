@@ -297,3 +297,32 @@ main.page .ad{margin-top:80px}
 }
 /* 부모님 칸 약통 그림: 첫 화면 표지처럼 조금 줄여 둘레 여백 (2026-12-20) */
 @media (min-width:861px){#family .split__pic{width:84%;justify-self:center;align-self:center}}
+/* 안전 소식 (2026-12-20) */
+.newsbar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:8px 0 8px}
+.newsbar input{flex:1;min-width:240px;min-height:52px;padding:0 16px;font-size:1rem;border:1px solid #cfc6b6;background:#fff}
+.nmeta{color:var(--quiet);font-size:.92rem}
+ol.nlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+ol.nlist li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+ol.nlist .nd{font-family:var(--latin);font-size:1.2rem;color:var(--accent)}
+ol.nlist b{font-family:var(--serif);font-weight:400;font-size:1.15rem;display:block}
+ol.nlist small{color:var(--quiet);display:block}
+ol.nlist p{margin:6px 0 4px}
+ol.nlist a{font-size:.9rem}
+/* 알약 모양 · 바코드 (2026-12-20) */
+.pq{width:100%;min-height:52px;padding:0 16px;font-size:1rem;border:1px solid #cfc6b6;background:#fff;box-sizing:border-box}
+.pillopt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.pillopt .lb{min-width:3rem;color:var(--quiet);font-size:.92rem}
+.pchip{min-height:44px;padding:0 14px;border:1px solid #d3cbbd;background:#fff;font:inherit;font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.pchip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.pchip i{width:14px;height:14px;border-radius:50%;border:1px solid #bbb;display:inline-block}
+.pres{border-top:1px solid var(--ink);margin-top:8px}
+.pillrow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.pillrow img,.pillrow .noimg{width:96px;height:52px;object-fit:contain;background:#f6f3ee;display:block}
+.pillrow b{font-family:var(--serif);font-weight:400;font-size:1.1rem;display:block}
+.pillrow small,ol.bres small{display:block;color:var(--quiet);font-size:.9rem}
+.pillrow a,ol.bres a{font-size:.92rem}
+ol.bres li{display:block}
+.bview{position:relative;max-width:520px;margin:12px 0}
+.bview video{width:100%;display:block;background:#000}
+.bview .aim{position:absolute;left:15%;right:15%;top:30%;bottom:30%;border:3px solid #f0c45c;pointer-events:none}
+.bview .btn{margin-top:8px}

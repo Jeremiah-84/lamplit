@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko" data-size="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>같이 먹어도 되나요? | 램플릿</title>
+<meta name="description" content="먹는 약을 여러 개 넣고 같은 성분이 겹치는지, 같이 먹으면 안 되는 약인지 확인하세요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.classList.add('js');try{var s=localStorage.getItem('lamplit.size');if(s)document.documentElement.setAttribute('data-size',s)}catch(e){}</script>
+<link rel="stylesheet" href="/assets/portal.css">
+<style>.port .alert.ix{background:color-mix(in srgb,#d33 9%,var(--bg,#fff));border-color:color-mix(in srgb,#d33 35%,transparent)}.port .alert.ix>svg{color:#c22}.port .alert.ix .tag{background:#c22;color:#fff}.port .alert .why,.port .note .why{color:var(--muted);font-size:.9rem}</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="../../" aria-label="램플릿 Lamplit 처음으로"><span>Lamplit</span></a>
+<nav class="main" aria-label="주 메뉴"><a href="../../find/" aria-current="page">찾기</a><a href="../../my/">내 약</a><a href="../../share/">나누기</a><a href="../../pro/" class="pro">의료진</a></nav>
+<button class="sizebtn" type="button" aria-label="글씨 크기 바꾸기">가<b>가</b></button>
+</div></header>
+<main id="main" class="page">
+
+<div class="crumb" id="crumb"><a href="/find/">찾기</a> › 같이 먹어도 되나요?</div>
+<div class="port">
+<div class="phead">
+  
+  <h1>같이 먹어도 되나요?</h1>
+  <p class="lead">먹고 있거나 먹으려는 약을 하나씩 넣어 보세요. 같은 성분이 두 번 들어가는지, 비슷한 계열의 약이 겹치는지, 식약처가 <b>함께 쓰면 안 된다고 정한 조합(병용금기)</b>인지 알려드려요. 입력한 약은 이 기기 밖으로 보내지 않아요.</p>
+  <div class="search compact">
+    <div class="box"><i data-i="search"></i><input id="q" type="search" placeholder="약 이름 입력 후 목록에서 고르기 (예: 판콜에이내복)" autocomplete="off" aria-label="약 추가"><button class="btn" type="button"><span>추가</span></button></div>
+    <div class="sugg" id="sugg" hidden></div>
+  </div>
+  <div class="picked" id="list"></div>
+</div>
+
+  <div id="out"></div>
+  <div class="note" style="margin-top:24px"><i data-i="info"></i><span id="scope">이 확인은 <b>성분 이름이 겹치는지</b>만 봅니다. 약끼리 서로 효과를 바꾸는 상호작용은 아직 확인하지 않아요. 처방약을 드시는 중이라면 일반약을 사기 전에 약사에게 지금 먹는 약을 알려 주세요.</span></div>
+
+</div>
+<script src="/assets/portal.js"></script>
+<script>
+const {esc,load,icon}=Portal;
+// 같은 계열 묶음 (참고용, 의사 감수 필요)
+const GROUPS=[
+  {name:'소염진통제(NSAID)',why:'위장 출혈, 신장 부담이 커질 수 있어요. 보통 한 가지만 먹어요.',ids:['ibuprofen','dexibuprofen','naproxen','loxoprofen','aceclofenac','celecoxib','meloxicam','diclofenac','pelubiprofen','talniflumate','etodolac','zaltoprofen','piroxicam','ketorolac','mefenamic_acid','nabumetone','etoricoxib','polmacoxib']},
+  {name:'졸릴 수 있는 항히스타민제',why:'졸음, 입마름, 어르신의 혼동이 심해질 수 있어요.',ids:['chlorpheniramine','diphenhydramine','doxylamine','hydroxyzine','cyproheptadine','promethazine','dimenhydrinate','mequitazine','clemastine']},
+  {name:'코막힘 성분(혈관 수축제)',why:'혈압이 오르거나 가슴이 두근거릴 수 있어요.',ids:['pseudoephedrine','methylephedrine','ephedrine']},
+];
+// 식약처 DUR 병용금기·효능군중복 (docs/data/interactions.json, 매월 자동 갱신)
+let IX=null;
+function loadIx(){if(!IX)IX=fetch(Portal.DATA+'interactions.json').then(r=>r.ok?r.json():null).then(d=>{
+  if(!d)return null;const pair={};d.taboo.forEach(([a,b,r,dt])=>{pair[a+'|'+b]={r,dt}});
+  const sc=document.getElementById('scope');if(sc)sc.innerHTML=`<b>같은 성분</b>, <b>같은 효능군</b>, 그리고 식약처 DUR(의약품안전사용서비스)의 <b>병용금기</b> 목록을 확인합니다(자료 기준일 ${esc(d.version)}). 목록에 없다고 해서 꼭 안전하다는 뜻은 아니에요. 처방약을 드시는 중이라면 다른 약을 사기 전에 지금 먹는 약을 약사에게 알려 주시고, <b>경고가 나와도 처방받은 약을 스스로 끊지 말고 먼저 의사·약사와 상의하세요.</b>`;
+  return {...d,pair}}).catch(()=>null);return IX}
+loadIx();
+let picked=[];const listEl=document.getElementById('list'),out=document.getElementById('out');
+Portal.attachSearch(document.getElementById('q'),document.getElementById('sugg'),it=>{
+  if(!picked.some(p=>p.label===it.label))picked.push(it);document.getElementById('q').value='';render();
+});
+listEl.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){picked.splice(+b.dataset.i,1);render()}});
+(async()=>{const s=new URLSearchParams(location.search).get('items');if(!s)return render();const db=await load();
+  for(const name of s.split('|')){const ids=db.d.products[name];if(ids)picked.push({label:name,ids});else{const r=Portal.search(db,name,1)[0];if(r)picked.push(r)}}render()})();
+async function render(){
+  listEl.innerHTML=picked.map((p,i)=>`<span class="chip">${esc(p.label)} <button data-i="${i}" aria-label="${esc(p.label)} 빼기">✕</button></span>`).join('');
+  if(picked.length<2){out.innerHTML=`<div class="empty">${picked.length?'약을 하나 더 넣어 주세요.':'위 검색창에서 약을 두 개 이상 넣으면 여기에 결과가 나와요.<br><span style="font-size:.88rem">예: <a href="?items=판콜에이내복|타이레놀">판콜에이내복 + 타이레놀</a></span>'}</div>`;return}
+  const db=await load();const name=id=>db.byId[id]?.ko||id;
+  const by={};picked.forEach(p=>p.ids.forEach(id=>(by[id]=by[id]||[]).push(p.label)));
+  const dup=Object.entries(by).filter(([,v])=>v.length>1);
+  const grp=GROUPS.map(g=>{const hit=picked.filter(p=>p.ids.some(id=>g.ids.includes(id)));return{...g,hit}}).filter(g=>g.hit.length>1);
+  const ix=await loadIx();let h='';
+  if(ix){
+    const seen=new Set(),hits=[];
+    for(let i=0;i<picked.length;i++)for(let j=i+1;j<picked.length;j++)for(const x of picked[i].ids)for(const y of picked[j].ids){
+      const k=x<y?x+'|'+y:y+'|'+x,v=ix.pair[k];if(!v)continue;const key=k+'#'+i+'#'+j;if(seen.has(key))continue;seen.add(key);
+      hits.push({a:picked[i].label,b:picked[j].label,x,y,v})}
+    if(hits.length)h+=`<div class="alert ix">${icon('warn')}<div><b>함께 쓰면 안 되는 조합이 있어요</b> <span class="tag">식약처 병용금기</span><ul>${hits.map(t=>`<li><b>${esc(t.a)}</b> (${esc(name(t.x))}) + <b>${esc(t.b)}</b> (${esc(name(t.y))})${t.v.r.map(r=>ix.reasons[r]).filter(Boolean).length?`<br><span class="why">${t.v.r.map(r=>esc(ix.reasons[r])).filter(Boolean).join(' · ')}</span>`:''}</li>`).join('')}</ul><b>처방받은 약을 스스로 끊지 마세요.</b> 의사가 알고 함께 처방했을 수도 있어요. 먼저 처방한 의사나 약사에게 이 조합을 알려 주고 상의하세요.</div></div>`;
+    const eh=ix.efcy.map(g=>{const hit=picked.filter(p=>p.ids.some(id=>g.ids.includes(id)));return{name:g.name,hit}}).filter(g=>g.hit.length>1)
+      .filter(g=>!dup.some(([,v])=>v.length===g.hit.length&&g.hit.every(p=>v.includes(p.label))));
+    if(eh.length)h+=`<div class="note" style="margin-top:12px">${icon('layers')}<div><b>같은 효능군 약이 겹쳐요</b> <span class="tag">식약처 효능군중복</span><ul>${eh.map(g=>`<li><b>${esc(g.name)}</b> — ${g.hit.map(p=>esc(p.label)).join(', ')}</li>`).join('')}</ul>효과가 비슷한 약을 함께 먹으면 부작용이 커질 수 있어요. 일부러 함께 처방된 것일 수 있으니 의사·약사와 상의하세요.</div></div>`;
+    ix._eh=eh;
+  }
+  if(dup.length)h+=`<div class="alert">${icon('warn')}<div><b>같은 성분이 겹쳐요</b><ul>${dup.map(([id,v])=>`<li><b>${esc(name(id))}</b> — ${v.map(esc).join(', ')}${id==='acetaminophen'?' · <a href="/find/guides/acetaminophen/">하루 최대량 확인</a>':''}</li>`).join('')}</ul>같은 성분을 두 제품으로 먹으면 하루 권장량을 넘기기 쉬워요. 한 가지만 먹거나 약사와 상의하세요.</div></div>`;
+  const grpOnly=grp.filter(g=>!dup.some(([id,v])=>g.ids.includes(id)&&v.length===g.hit.length));
+  const efLabels=(ix&&ix._eh||[]).map(g=>g.hit.map(p=>p.label).sort().join('|'));
+  const grpShow=grpOnly.filter(g=>!efLabels.includes(g.hit.map(p=>p.label).sort().join('|')));
+  if(grpShow.length)h+=`<div class="note" style="margin-top:12px">${icon('layers')}<div><b>비슷한 계열이 겹쳐요</b> <span class="tag draft">참고</span><ul>${grpShow.map(g=>`<li><b>${esc(g.name)}</b> — ${g.hit.map(p=>esc(p.label)).join(', ')}<br><span style="color:var(--muted)">${esc(g.why)}</span></li>`).join('')}</ul></div></div>`;
+  if(!h)h=`<div class="card result-ok">${icon('check')}<div><b>겹치는 성분${ix?'이나 병용금기 조합을':'을'} 찾지 못했어요.</b><div style="color:var(--muted)">그래도 처음 같이 먹는 약이라면 약사에게 한 번 확인받으세요.</div></div></div>`;
+  h+=`<h2 style="margin:36px 0 14px">넣은 약의 성분</h2><div class="tablewrap"><table><tr><th>약</th><th>성분</th></tr>${picked.map(p=>`<tr><td>${esc(p.label)}</td><td>${p.ids.map(id=>db.byId[id]?`<a href="/find/drug/?id=${encodeURIComponent(id)}">${esc(name(id))}</a>`:esc(id)).join(', ')}</td></tr>`).join('')}</table></div>`;
+  out.innerHTML=h;
+}
+</script>
+<aside class="ad" aria-label="광고"><span class="label">광고</span><div class="slot" style="margin:0">광고 자리 (본문과 섞이지 않게 맨 아래에만)</div></aside>
+
+</main>
+<footer class="site"><div class="wrap">
+<a href="../../about/">만든 사람과 원칙</a><a href="../../privacy/">개인정보처리방침</a><a href="../../about/#report">오류 알리기</a><a href="https://blog.naver.com/neuromdkr" target="_blank" rel="noopener">블로그</a><a href="https://www.instagram.com/neuro.md.kr/" target="_blank" rel="noopener">인스타그램</a><a href="../../about/#credits">사진 출처</a><br>
+이 사이트의 정보는 일반적인 안내이며 진료를 대신하지 않습니다. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요.<br>
+운영: 노트랩(NoteLab) · 감수: 신경과 전문의 김경우
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

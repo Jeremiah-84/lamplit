@@ -203,7 +203,7 @@
       '<small class="r-ing">성분 ' + esc(ings.join(' + ')) + '</small></div>' +
       '<div class="r-body">' + body + '</div>' +
       '<div class="r-btns">' + (CAN_SPEAK ? '<button type="button" class="btn ghost r-say" data-act="say" data-i="' + i + '">🔊 이 약 읽기</button>' : '') +
-      '<a class="linkbtn" href="' + PORTAL + 'drug.html?' + (f.ids.length === 1 ? 'id=' + encodeURIComponent(f.ids[0]) : 'p=' + encodeURIComponent(f.pname || f.name)) + '" target="_blank" rel="noopener">부작용 자세히 ↗</a>' +
+      '<a class="linkbtn" href="' + PORTAL + '?' + (f.ids.length === 1 ? 'id=' + encodeURIComponent(f.ids[0]) : 'p=' + encodeURIComponent(f.pname || f.name)) + '">부작용 자세히 →</a>' +
       '<button type="button" class="linkbtn" data-act="drop" data-i="' + i + '">이 약이 아니에요</button></div>' +
       '</li>';
   }

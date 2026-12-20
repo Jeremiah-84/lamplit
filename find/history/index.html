@@ -357,7 +357,7 @@ function open(id,push=true){
   <h3>당시 신문 찾아보기</h3><ul class="links">${news.join('')}</ul>
   <p class="fine">기사 검색 결과로 연결돼요. 이 사이트가 기사 내용을 만들거나 고르지 않았어요.</p>
   <h3>출처</h3><ul class="links">${d.src.map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${icon('doc')}${esc(s.t)}</a></li>`).join('')}${k?`<li><a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=${encodeURIComponent(k.seq)}" target="_blank" rel="noopener">${icon('doc')}식품의약품안전처 의약품안전나라 (가장 이른 국내 허가 품목)</a></li>`:''}</ul>
-  ${NO_DICT.has(d.id)?'':`<p style="margin-top:22px"><a class="btn" target="_blank" rel="noopener" href="https://jeremiah-84.github.io/drug-adr/portal/drug.html?id=${encodeURIComponent(d.id)}">${icon('book')}약 사전에서 이상반응 보기</a></p>`}`;
+  ${NO_DICT.has(d.id)?'':`<p style="margin-top:22px"><a class="btn" href="/find/drug/?id=${encodeURIComponent(d.id)}">${icon('book')}약 사전에서 이상반응 보기</a></p>`}`;
   document.body.classList.add('open');
   $('xBtn').onclick=close;$('sheet').scrollTop=0;$('sheet').focus({preventScroll:true});
   if(push)history.replaceState(null,'','#'+id);
@@ -404,7 +404,7 @@ function openMini(it){
   ${brBox(it)}
   <div class="dates"><div style="grid-column:1/-1"><small>국내 허가 기록 (가장 이른 품목)</small><b>${esc(it.d.replace(/-/g,'.'))}</b><span>${esc(it.item)}</span><a href="${nd}" target="_blank" rel="noopener">의약품안전나라에서 보기</a></div>
   <div class="gapline">식약처 허가 목록에 남은 가장 이른 품목이에요. 품목 양도·재허가로 번호가 바뀐 약은 실제 국내 도입보다 늦게 나올 수 있어요.</div></div>
-  <p style="margin-top:22px"><a class="btn" target="_blank" rel="noopener" href="https://jeremiah-84.github.io/drug-adr/portal/drug.html?id=${encodeURIComponent(it.id)}">${icon('book')}약 사전에서 이상반응 보기</a></p></div>`;
+  <p style="margin-top:22px"><a class="btn" href="/find/drug/?id=${encodeURIComponent(it.id)}">${icon('book')}약 사전에서 이상반응 보기</a></p></div>`;
   document.body.classList.add('open');$('xBtn').onclick=close;$('sheet').scrollTop=0;$('sheet').focus({preventScroll:true});
   history.replaceState(null,'','#'+it.id);
 }
