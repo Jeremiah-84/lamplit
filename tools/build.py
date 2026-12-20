@@ -170,7 +170,7 @@ home = f"""
 {kicker(1, "Explained", "진료실 설명 카드")}
 <div class="spread">
 <h2>진료실에서 들은 설명을, 집에서 다시</h2>
-<p class="lead">의사가 자주 하는 설명을 큰 글씨 카드로 정리했어요. 분야를 골라 보세요.</p>
+<p class="lead">의사가 자주 하는 설명을 큰 글씨 카드로 정리했어요.<br>분야를 골라보세요.</p>
 </div>
 <ol class="index" data-reveal="stagger">
 {"".join(f'<li><a href="cards/#c{i}"><span class="no">{i + 1:02d}</span><b>{cat}</b><small>카드 {CAT_COUNT[cat]}개</small></a></li>' for i, cat in enumerate(CATS))}
@@ -285,13 +285,13 @@ find = f"""
 </div>
 <h2>약 찾아보기</h2>
 <div class="grid">
-{item(P + "portal/drug.html", "약 사전 · 부작용", "약 이름을 넣으면 식약처 허가사항의 부작용을 쉬운 말로", ext=True)}
-{item(P + "portal/check.html", "같이 먹어도 되나요?", "먹는 약 여러 개를 넣고 병용금기·겹치는 약 확인", ext=True)}
-{item(P + "portal/guides.html", "상황별 가이드", "약을 깜빡했을 때, 먹는 시간, 남은 약 버리기 등", ext=True)}
-{item(P + "portal/dependence.html", "약물 의존·중독", "수면제·진통제 등 의존이 생길 수 있는 약 바로 알기", ext=True)}
-{item(P + "portal/news.html", "안전 소식", "식약처 안전성 서한·허가 변경 소식", ext=True)}
+{item("drug/", "약 사전 · 부작용", "약 이름을 넣으면 식약처 허가사항의 부작용을 쉬운 말로")}
+{item("check/", "같이 먹어도 되나요?", "먹는 약 여러 개를 넣고 병용금기·겹치는 약 확인")}
+{item("guides/", "상황별 가이드", "약을 깜빡했을 때, 먹는 시간, 남은 약 버리기 등")}
+{item("dependence/", "약물 의존·중독", "수면제·진통제 등 의존이 생길 수 있는 약 바로 알기")}
+{item("news/", "안전 소식", "식약처가 발표한 의약품 회수·판매중지 소식")}
 {item("../my/read/", "약봉투 읽어주기", "약봉투를 찍으면 무슨 약인지 쉬운 말로, 소리로", tag("새로", "new"))}
-{item(P, "알약 모양 · 바코드", "모르는 알약을 모양으로, 약 상자는 바코드로 찾기", ext=True)}
+{item("pill/", "알약 모양 · 바코드", "모르는 알약을 모양으로, 약 상자는 바코드로 찾기")}
 {item("", "증상 신호등", "두통·어지럼·저림·떨림을 빨강(바로 119)·노랑·초록으로", SOON)}
 </div>
 <h2>약 이야기</h2>
@@ -361,7 +361,7 @@ _style = "".join(h + "{" + b + "}" for h, b in _blocks(_re.sub(r"/\*.*?\*/", "",
 _main = _re.search(r"<main><div class=\"wrap\">(.*?)</div></main>", _src, _re.S).group(1)
 _sheet = _re.search(r"(<div id=\"sheetRoot\">.*?)\s*<script src=\"portal.js\">", _src, _re.S).group(1)
 _js = _re.search(r"<script src=\"portal.js\"></script>\s*<script>(.*?)</script>", _src, _re.S).group(1)
-_js = _js.replace("href=\"drug.html?id=", f"target=\"_blank\" rel=\"noopener\" href=\"{P}portal/drug.html?id=")
+_js = _js.replace("href=\"drug.html?id=", "href=\"/find/drug/?id=")
 # 점 색을 모두 빛나는 금색 하나로 (2026-12-20 사용자 요청)
 _js = _js.replace("g.fillStyle='rgba(233,240,237,.45)'", "g.fillStyle='rgba(214,160,52,.6)'").replace("rgba(76,201,166,", "rgba(240,196,92,")
 # 작은 점도 입체로: 금색 위에 왼쪽 위 반사광
@@ -411,6 +411,204 @@ history_page = f"""
 page("find/history", "약 이야기 · 약의 역사", history_page, cur="find",
      desc="아스피린부터 최신 약까지, 우리가 먹는 약이 언제 어떻게 세상에 나왔는지 허가일 순서로 살펴보세요.",
      extra_head='<link rel="stylesheet" href="history.css">\n')
+
+
+# ---------- 약 찾아보기 (drug-adr 포털 페이지를 램플릿 양식으로) ----------
+# tools/portal/ 에 drug-adr docs/portal 의 페이지·portal.js·portal.css 를 복사해 둠.
+# 머리·꼬리는 램플릿 것을 쓰고, 포털 CSS는 .port 안으로 가두며 머리·메뉴·제목 글꼴 규칙은 버림.
+# 자료(json)는 drug-adr가 매월 갱신하는 GitHub Pages 것을 그대로 불러옴.
+_PD = os.path.join(ROOT, "tools", "portal")
+def _prd(n):
+    with open(os.path.join(_PD, n), encoding="utf-8") as f:
+        return f.read()
+
+_DROP = _re.compile(r"^(\*|html|body|a|main|h1|h2|h3|\.wrap|\.top|\.logo|\.nav|\.foot|\.hero|\.lead|\.page-head|\.crumb|\.ad|\.band|\.br-d|\.pill|\.trust-row|\.stats?|\.promo|\.section|\.sec-head)\b")
+def _pscope(css):
+    css = _re.sub(r"/\*.*?\*/", "", css, flags=_re.S)
+    css = _re.sub(r"@import[^;]*;", "", css)
+    res = []
+    for head, body in _blocks(css):
+        if head.startswith("@media"):
+            if "prefers-color-scheme" in head:
+                continue
+            inner = _pscope(body)
+            if inner:
+                res.append(head + "{" + inner + "}")
+        elif head.startswith("@"):
+            res.append(head + "{" + body + "}")
+        else:
+            if _re.match(r"^:root\[|^:root:not", head):
+                continue
+            sels = []
+            for sel in head.split(","):
+                sel = sel.strip()
+                if not sel or _DROP.match(sel):
+                    continue
+                if sel == ":root":
+                    sel = ".port"
+                else:
+                    sel = ".port " + sel
+                sels.append(sel)
+            if sels:
+                body = _re.sub(r"font-family:[^;}]*;?", "", body)
+                res.append(",".join(sels) + "{" + body + "}")
+    return "".join(res)
+
+_PORT_CSS = _pscope(_prd("portal.css")) + """
+.port{--bg:#fff;--bg2:#faf7f1;--paper:#fff;--ink:#23201c;--ink2:#3f3a33;--muted:#5a544c;--line:#e4dfd6;--line2:#d3cbbd;
+ --accent:#8a6a3b;--accent-2:#6f5428;--accent-ink:#fff;--accent-soft:#f6efe3;--accent-tint:#fbf7f0;--rule:#d3cbbd;--strong:#23201c;
+ --shadow:0 1px 1px rgba(35,32,28,.05),0 2px 4px rgba(35,32,28,.06),0 8px 18px rgba(35,32,28,.08);--shadow-lg:0 2px 4px rgba(35,32,28,.06),0 16px 36px rgba(35,32,28,.12);
+ --radius:0;--radius-sm:0;color:var(--ink)}
+.port .tile b,.port .card .t{font-family:var(--serif);font-weight:400;font-size:1.15rem}
+.port .tile,.port .card{background:#fff;border:1px solid #ece6db;box-shadow:var(--shadow)}
+.port a.tile{border-top:3px solid var(--accent)}
+.port .btn{border-radius:0}
+.port h2{margin:56px 0 18px}
+.port .phead{margin-bottom:8px}
+.port .phead .search{max-width:none;margin-top:8px}
+.port article.post{max-width:820px;margin:0}
+.port article.post h2{font-family:var(--serif);font-weight:400}
+.port .q{font-size:.92rem}
+.port .card{padding:20px 22px}
+.port .organ .card{padding:20px 22px}
+"""
+_pjs = _prd("portal.js")
+_pjs = _re.sub(r"// data-chrome=\"own\".*?\n\}\n(?=fetch\(DATA)", "", _pjs, flags=_re.S)
+_pjs = _pjs.replace("const DATA=B+'../data/';", f"const DATA='{P}data/';")
+_pjs = _re.sub(r"// 첫 화면과 같은 제목 글꼴\n[^\n]*\n", "", _pjs)
+_pjs = _pjs.replace("document.querySelectorAll('i[data-i]')", "document.querySelectorAll('.port i[data-i]')")
+os.makedirs(os.path.join(ROOT, "find", "drug"), exist_ok=True)
+with open(os.path.join(ROOT, "assets", "portal.css"), "w", encoding="utf-8") as f:
+    f.write("/* 자동 생성: tools/build.py가 tools/portal/portal.css를 .port 안으로 가둔 것 */\n" + _PORT_CSS)
+with open(os.path.join(ROOT, "assets", "portal.js"), "w", encoding="utf-8") as f:
+    f.write("/* 자동 생성: tools/build.py가 tools/portal/portal.js에서 머리·꼬리를 뺀 것. 자료는 drug-adr Pages */\n" + _pjs)
+
+# 포털 안 링크 → 램플릿 주소
+_LINKS = [
+    ("guide/acetaminophen.html", "/find/guides/acetaminophen/"), ("guide/timing.html", "/find/guides/timing/"),
+    ("guide/missed-dose.html", "/find/guides/missed-dose/"), ("guide/disposal.html", "/find/guides/disposal/"),
+    ("../check.html", "/find/check/"), ("../drug.html", "/find/drug/"), ("../guides.html", "/find/guides/"), ("../index.html", "/find/"),
+    ("drug.html", "/find/drug/"), ("check.html", "/find/check/"), ("guides.html", "/find/guides/"),
+    ("dependence.html", "/find/dependence/"), ("news.html", "/find/news/"), ("about.html#report", "/about/#report"),
+    ("index.html", "/find/"),
+]
+def _plinks(h):
+    h = h.replace('href="../"', f'href="{P}" target="_blank" rel="noopener"')
+    for a, b in _LINKS:
+        h = h.replace(f'href="{a}', f'href="{b}')
+    return h.replace("약 바로알기", "램플릿")
+
+def _crumb(t, mid=None):
+    m = f' › <a href="/find/guides/">상황별 가이드</a>' if mid else ""
+    return f'<div class="crumb"><a href="/find/">찾기</a>{m} › {t}</div>'
+
+def port_page(src, out, title, desc, crumb_t, sub=False):
+    h = _prd(src)
+    style = _re.search(r"<style>(.*?)</style>", h, _re.S)
+    style = _pscope(style.group(1)) if style else ""
+    head = _re.search(r'<section class="page-head"><div class="wrap">(.*?)</div></section>', h, _re.S)
+    head = head.group(1) if head else ""
+    head = _re.sub(r'<div class="crumb"[^>]*>.*?</div>', "", head, flags=_re.S)
+    main = _re.search(r"<main><div class=\"wrap\"[^>]*>(.*?)</div></main>", h, _re.S).group(1)
+    if sub:
+        main = _re.sub(r'<div class="crumb">.*?</div>', "", main, flags=_re.S)
+    scripts = _re.findall(r"<script>(.*?)</script>", h, _re.S)
+    js = "\n".join(scripts)
+    # drug.html 은 제목 줄(crumb)을 스스로 다시 그림 → 램플릿 식으로
+    js = js.replace("C.innerHTML=`<a href=\"index.html\">홈</a> / <a href=\"drug.html\">약 사전</a>${crumb?' / '+esc(crumb):''}`",
+                    "C.innerHTML=`<a href=\"/find/\">찾기</a> › <a href=\"/find/drug/\">약 사전</a>${crumb?' › '+esc(crumb):''}`")
+    js = js.replace("C.innerHTML='<a href=\"index.html\">홈</a> / 약 사전'", "C.innerHTML='<a href=\"/find/\">찾기</a> › 약 사전'")
+    js = js.replace("location.pathname", "location.pathname")
+    body = f"""
+{'<div class="crumb" id="crumb">' + _re.sub(r'^<div class="crumb">|</div>$', '', _crumb(crumb_t, sub)) + '</div>'}
+<div class="port">
+<div class="phead">{head}</div>
+{main}
+</div>
+<script src="/assets/portal.js"></script>
+<script>{_plinks(js)}</script>
+{ad_slot()}
+"""
+    body = _plinks(body)
+    xh = '<link rel="stylesheet" href="/assets/portal.css">\n' + (f"<style>{style}</style>\n" if style else "")
+    page(out, title, body, cur="find", desc=desc, extra_head=xh)
+
+port_page("drug.html", "find/drug", "약 사전 · 부작용", "제품명이나 성분명으로 식약처 허가사항의 이상반응과 신장·간 주의를 쉬운 말로 찾아보세요.", "약 사전")
+port_page("check.html", "find/check", "같이 먹어도 되나요?", "먹는 약을 여러 개 넣고 같은 성분이 겹치는지, 같이 먹으면 안 되는 약인지 확인하세요.", "같이 먹어도 되나요?")
+port_page("guides.html", "find/guides", "상황별 가이드", "약을 깜빡했을 때, 먹는 시간, 남은 약 버리기 등 생활 속 복약 안내.", "상황별 가이드")
+port_page("dependence.html", "find/dependence", "약물 의존·중독", "수면제·진통제 등 의존이 생길 수 있는 약과 도움받을 곳.", "약물 의존·중독")
+for _g, _t in [("acetaminophen", "감기약과 진통제, 같이 먹어도 될까?"), ("timing", "식전·식후·공복은 언제일까?"),
+               ("missed-dose", "약 먹는 걸 깜빡했어요"), ("disposal", "남은 약, 어디에 버리나요?")]:
+    port_page(f"guide/{_g}.html", f"find/guides/{_g}", _t, _t, _t, sub=True)
+
+
+# ---------- 안전 소식 (식약처 회수·판매중지) ----------
+# 자료: drug-adr 가 매주 받는 docs/data/news.json (pipeline/news.py)
+news_page = f"""
+<div class="crumb"><a href="../">찾기</a> › 안전 소식</div>
+<h1>안전 소식</h1>
+<p class="lead">식약처가 발표한 의약품 <b>회수·판매중지</b> 소식을 매주 모아 보여 드려요. 내가 먹는 약 이름이 보이면 약을 스스로 끊지 말고, 처방받은 병원이나 약국에 먼저 물어보세요.</p>
+<div class="newsbar"><input id="nq" type="search" placeholder="약 이름이나 회사 이름으로 찾기" aria-label="소식 안에서 찾기"><span id="nmeta" class="nmeta"></span></div>
+<div id="news" class="news"><p class="nmeta">소식을 불러오는 중이에요…</p></div>
+<div class="box warn" style="margin-top:40px"><b>회수 소식에 내 약이 있다면</b><br>
+회수는 대개 특정 <b>제조번호(로트)</b>만 해당돼요. 약 상자나 약봉투를 가지고 약국에 가면 해당 여부를 확인하고 바꿔 줘요. 먹던 약을 갑자기 끊으면 더 위험할 수 있어요.</div>
+<p class="nmeta" style="margin-top:24px">출처: 식품의약품안전처 의약품 회수·판매중지 정보(공공데이터포털). 전체 목록과 안전성 서한은 <a href="https://nedrug.mfds.go.kr" target="_blank" rel="noopener">의약품안전나라</a>에서 볼 수 있어요.</p>
+<script>
+(function(){{
+var box=document.getElementById('news'),meta=document.getElementById('nmeta'),q=document.getElementById('nq'),ALL=[];
+function esc(s){{return String(s||'').replace(/[&<>"']/g,function(c){{return{{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]}})}}
+function nd(seq){{return 'https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq='+encodeURIComponent(seq)}}
+function draw(){{
+  var t=(q.value||'').replace(/\\s/g,'').toLowerCase();
+  var list=ALL.filter(function(x){{return !t||(x.product+x.company).replace(/\\s/g,'').toLowerCase().indexOf(t)>=0}});
+  if(!list.length){{box.innerHTML='<p class="nmeta">'+(t?'찾는 약이 최근 1년 회수·판매중지 목록에 없어요.':'최근 소식이 없어요.')+'</p>';return}}
+  var by={{}},order=[];
+  list.forEach(function(x){{var m=(x.date||'').slice(0,7)||'날짜 없음';if(!by[m]){{by[m]=[];order.push(m)}}by[m].push(x)}});
+  box.innerHTML=order.map(function(m){{
+    var lab=m.length===7?m.slice(0,4)+'년 '+(+m.slice(5,7))+'월':m;
+    return '<h2>'+lab+'</h2><ol class="nlist">'+by[m].map(function(x){{
+      return '<li><div class="nd">'+esc((x.date||'').slice(5).replace('-','.'))+'</div><div><b>'+esc(x.product)+'</b>'+
+        '<small>'+esc(x.company)+(x.grade?' · '+esc(x.grade):'')+'</small>'+
+        (x.reason?'<p>'+esc(x.reason)+'</p>':'')+
+        (x.seq?'<a href="'+nd(x.seq)+'" target="_blank" rel="noopener">식약처 제품 정보 ↗</a>':'')+'</div></li>'}}).join('')+'</ol>'}}).join('');
+}}
+fetch('{P}data/news.json',{{cache:'no-cache'}}).then(function(r){{if(!r.ok)throw 0;return r.json()}}).then(function(d){{
+  ALL=d.items||[];meta.textContent='최근 1년 '+ALL.length+'건 · '+(d.updated||'')+' 기준';draw();
+}}).catch(function(){{
+  box.innerHTML='<p class="nmeta">첫 소식을 받아 오는 중이에요. 그동안은 <a href="https://nedrug.mfds.go.kr" target="_blank" rel="noopener">의약품안전나라</a>에서 회수·판매중지 정보를 확인할 수 있어요.</p>';
+}});
+q.addEventListener('input',draw);
+}})();
+</script>
+{ad_slot()}
+"""
+page("find/news", "안전 소식", news_page, cur="find", desc="식약처가 발표한 의약품 회수·판매중지 소식을 매주 모아 쉬운 말로 보여 드려요.")
+
+
+# ---------- 알약 모양 · 바코드 ----------
+pill_page = f"""
+<div class="crumb"><a href="../">찾기</a> › 알약 모양 · 바코드</div>
+<h1>알약 모양 · 바코드로 찾기</h1>
+<p class="lead">이름을 모르는 알약은 <b>새긴 글자·모양·색</b>으로, 약 상자는 <b>바코드</b>로 찾아요. 사진으로 알약을 알아맞히는 기능이 아니라, 식약처 낱알식별 자료에서 고르는 방식이에요.</p>
+<div id="pillapp" data-base="{P}data/" data-vendor="{P}vendor/barcode/">
+<h2>알약에 새긴 글자·모양·색</h2>
+<input id="pq" class="pq" type="search" placeholder="알약에 새긴 글자 (앞·뒤 아무거나, 예: YH)" autocomplete="off" aria-label="알약에 새긴 글자">
+<div class="pillopt" id="pShape"></div><div class="pillopt" id="pColor"></div><div class="pillopt" id="pForm"></div>
+<p class="nmeta" id="pmsg" aria-live="polite"></p>
+<div id="pres" class="pres"></div>
+<h2>약 상자 바코드</h2>
+<p>약 상자 옆면의 바코드(880으로 시작)나 네모난 2차원 바코드를 비추면 어떤 약인지 알려 드려요. 카메라 화면은 이 기기 안에서만 쓰고 어디에도 보내지 않아요.</p>
+<p class="actions"><button class="btn" type="button" id="bcam">카메라로 비추기</button> <button class="btn ghost" type="button" id="bpick">사진으로 고르기</button></p>
+<input type="file" id="bfile" accept="image/*" hidden>
+<div id="bview" class="bview" hidden><video id="bvid" playsinline muted autoplay></video><span class="aim"></span><button class="btn ghost" type="button" id="bstop">카메라 끄기</button></div>
+<p class="nmeta" id="bmsg" aria-live="polite"></p>
+<ol id="bres" class="nlist bres"></ol>
+</div>
+<p class="nmeta" style="margin-top:32px">자료: 식품의약품안전처 의약품 낱알식별 정보 · 의약품 표준코드 (매월 갱신). 알약 사진은 식약처 의약품안전나라에서 불러와요. 확실하지 않으면 약국에 가져가 확인하세요.</p>
+<script src="../../assets/pill.js"></script>
+{ad_slot()}
+"""
+page("find/pill", "알약 모양 · 바코드", pill_page, cur="find", desc="이름 모르는 알약은 새긴 글자·모양·색으로, 약 상자는 바코드로 찾아보세요. 식약처 낱알식별 자료 기준.")
 
 # ---------- 설명 카드 목록 ----------
 cards = f"""
@@ -476,7 +674,7 @@ wallet = f"""
 <p class="lead">부모님 약과 내 약을 사람별로 적어 두세요. 새 약을 넣으면 겹치는 약을 바로 확인하고, 진료실에서는 큰 글씨로 보여 주고, 가족에게는 링크로 보낼 수 있어요.</p>
 <p class="meta">로그인 없음 · 이 기기에만 저장 · 운영자도 볼 수 없어요</p>
 </header>
-<div id="wallet" class="wallet" data-base="{P}data/" data-portal="{P}portal/">
+<div id="wallet" class="wallet" data-base="{P}data/" data-portal="/find/drug/">
 <noscript><div class="box warn">가족 약 지갑은 자바스크립트가 켜져 있어야 쓸 수 있어요.</div></noscript>
 </div>
 <div class="box src">약 이름·성분은 <b>식품의약품안전처 의약품 허가정보</b>, 겹치는 약 확인은 <b>식약처 의약품안전사용서비스(DUR) 병용금기·효능군 중복</b> 자료로 합니다 (매월 자동 갱신). 자료에 없는 약은 확인되지 않으며, 목록에 없다고 함께 먹어도 된다는 뜻은 아니에요. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요. · 감수: {e(REVIEWER)}</div>
@@ -496,7 +694,7 @@ bag = f"""
 <p class="lead">약봉투나 약 상자를 찍으면 어떤 약인지 쉬운 말로 풀어 드리고, 소리로 읽어 드려요. 찾은 약은 가족 약 지갑에 바로 넣을 수 있어요.</p>
 <p class="meta">사진은 이 기기 안에서만 읽어요 · 저장하지도 보내지도 않아요</p>
 </header>
-<div id="bag" class="bag" data-base="{P}data/" data-ocr="{P}vendor/ocr/" data-portal="{P}portal/" data-easy="../../assets/easy.json">
+<div id="bag" class="bag" data-base="{P}data/" data-ocr="{P}vendor/ocr/" data-portal="/find/drug/" data-easy="../../assets/easy.json">
 <noscript><div class="box warn">약봉투 읽어주기는 자바스크립트가 켜져 있어야 쓸 수 있어요.</div></noscript>
 </div>
 <div class="box warn">사진 속 글자를 기계가 읽기 때문에 <b>이름이 틀리거나 빠질 수 있어요.</b> 꼭 약봉투와 맞춰 보세요. 먹는 시간과 양은 약봉투에 적힌 대로 드시고, 약은 스스로 끊거나 바꾸지 마세요.</div>

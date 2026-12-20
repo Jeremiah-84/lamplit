@@ -50,7 +50,7 @@
       hits.innerHTML = r.slice(0, 6).map(function (c) {
         return '<li><a href="' + base + 'cards/' + c.slug + '/"><b>' + c.short + ' 카드</b> · ' + c.title + '</a></li>';
       }).join('') || (input.value.trim() ? '<li><a href="' + base + 'cards/">맞는 카드가 없어요. 카드 전체 보기 →</a></li>' +
-        '<li><a href="https://jeremiah-84.github.io/drug-adr/portal/drug.html">약 이름이라면 약 사전에서 찾아보기 →</a></li>' : '');
+        '<li><a href="/find/drug/">약 이름이라면 약 사전에서 찾아보기 →</a></li>' : '');
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
