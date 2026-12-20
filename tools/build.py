@@ -216,7 +216,7 @@ home = f"""
 <p>처방 화면 옆에서 쓰는 약 부작용 확장프로그램, 급여체크, 진료실 모니터로 보여 주는 설명 카드를 따로 모아 두었습니다.</p>
 <p class="actions"><a class="btn" href="pro/">의료진 영역으로</a></p>
 </div>
-<figure class="split__pic" data-reveal="up"><img src="assets/penlight.webp" alt="신경과 진찰에 쓰는 펜라이트" width="960" height="720" loading="lazy"></figure>
+<figure class="split__pic" data-reveal="up"><img src="assets/penlight.webp" alt="불빛을 비추는 신경과 진찰용 흰색 펜라이트" width="1117" height="750" loading="lazy"><figcaption>AI 생성 이미지</figcaption></figure>
 </div>
 </section>
 
@@ -500,7 +500,6 @@ about = f"""
 <h2 id="credits">사진 출처</h2>
 <ul>
 <li>약통 사진: <a href="https://commons.wikimedia.org/wiki/File:Pill_Organizer_With_Vitamins_And_Medicines.jpg" target="_blank" rel="noopener">Stevepb</a>, 위키미디어 공용 (CC0)</li>
-<li>펜라이트 사진: <a href="https://commons.wikimedia.org/wiki/File:Red_penlight.jpg" target="_blank" rel="noopener">Karl Weihmann</a>, 위키미디어 공용 (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a>, 파일 형식만 바꿈)</li>
 <li>아이콘: Lucide (ISC 라이선스)</li>
 </ul>
 <h2 id="report">내용이 틀렸을 때</h2>
