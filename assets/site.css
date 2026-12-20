@@ -161,3 +161,6 @@ a.path b{margin-top:2px}
 .home #paths h2,.home #cards .lead,.home #more .lead{margin-bottom:56px}
 .home #family h2{margin-bottom:40px}
 @media (max-width:860px){.home #paths h2,.home #cards .lead,.home #more .lead,.home #family h2{margin-bottom:40px}}
+.hero__pic img{border-radius:16px}
+.hero__pic figcaption{font-size:.8rem;color:var(--quiet);margin-top:8px;text-align:right}
+@media (max-width:860px){.hero__pic{max-width:300px}}

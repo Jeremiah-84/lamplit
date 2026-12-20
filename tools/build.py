@@ -141,7 +141,7 @@ home = f"""
 <p class="actions"><a class="btn" href="cards/">설명 카드 찾기</a><a class="btn ghost" href="find/">약 찾아보기</a></p>
 </div>
 </div>
-<figure class="hero__pic" data-part><img src="assets/lamp.svg" alt="불이 켜진 등불 그림" width="520" height="700"></figure>
+<figure class="hero__pic" data-part><img src="assets/hero-doctor-patient.jpg" alt="병원 복도에서 의사가 태블릿을 비추며 할머니 환자에게 설명하는 모습" width="572" height="953"><figcaption>AI 생성 이미지</figcaption></figure>
 </div>
 </section>
 
