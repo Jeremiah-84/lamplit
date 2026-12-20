@@ -545,7 +545,7 @@ async function aboutHtml(id,x){
     return n>420?`<div class="doc clamp" id="doc-${k}">${h}</div><button type="button" class="more" aria-expanded="false" aria-controls="doc-${k}" onclick="const d=document.getElementById('doc-${k}'),o=d.classList.toggle('clamp');this.setAttribute('aria-expanded',!o);this.textContent=o?'전체 보기':'접기'">전체 보기</button>`:`<div class="doc">${h}</div>`};
   const ef=ee.length?doc(ee,'ee'):(br[1]?`<div class="doc"><p>${esc(br[1])}</p></div>`:'');
   return `<section class="about-drug"><h2>이 약은</h2>
-  ${ez?`<p class="easy">${esc(ez.use)} <span class="tag draft">감수 중</span></p>${ez.tip?`<p class="tip">${esc(ez.tip)}</p>`:''}`:''}
+  ${ez?`<p class="easy">${esc(ez.use)}</p>${ez.tip?`<p class="tip">${esc(ez.tip)}</p>`:''}`:''}
   ${br[0]?`<p class="cls"><span>약효 분류</span> ${esc(br[0])}</p>`:''}
   ${ef?`<h3>효능·효과</h3>${ef}`:''}
   ${ud.length?`<h3>용법·용량</h3><p class="warn">실제로 먹는 양과 횟수는 처방과 약 봉투 안내를 따르세요. 아래는 허가된 일반 기준이에요.</p>${doc(ud,'ud')}`:''}
