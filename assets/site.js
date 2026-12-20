@@ -70,9 +70,51 @@
       var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
       today.innerHTML = '<span class="yr">' + x.y + '년</span><b class="nm">' + esc(x.ko) + '</b> <small>' + esc(x.when || '') + '</small>' +
         '<p>' + esc(x.bg[0]) + '</p>' +
-        '<a class="btn ghost" href="find/history/?id=' + encodeURIComponent(x.id) + '">이 약 이야기 더 보기</a> ' +
-        '<a class="btn ghost" href="find/history/">약의 역사 전체</a>';
+        '<p><a href="find/history/?id=' + encodeURIComponent(x.id) + '">이 약 이야기 더 보기 →</a></p>';
     }).catch(function () {});
+  }
+
+  // 움직임: 첫 화면 등장, 칸이 보일 때 조용히 떠오르기, 약의 역사 그림 패럴랙스.
+  // 움직임 줄이기 설정이면 아무것도 숨기거나 움직이지 않는다 (CSS도 같은 조건).
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hero = document.querySelector('[data-enter]');
+  if (hero) requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('is-in'); }); });
+  var reveals = document.querySelectorAll('[data-reveal]');
+  if (!calm && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else reveals.forEach(function (el) { el.classList.add('is-in'); });
+  var pins = [].slice.call(document.querySelectorAll('[data-pin]'));
+  if (!calm && pins.length) {
+    var pin = function () {
+      pins.forEach(function (sec) {
+        var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+        var p = span > 0 ? Math.max(0, Math.min(1, -r.top / span)) : 1;
+        sec.style.setProperty('--p', p.toFixed(3));
+      });
+    };
+    addEventListener('scroll', function () { requestAnimationFrame(pin); }, { passive: true });
+    addEventListener('resize', pin);
+    pin();
+  }
+  var movers = [].slice.call(document.querySelectorAll('[data-move] img'));
+  if (!calm && movers.length) {
+    var ticking = false;
+    var move = function () {
+      ticking = false;
+      var vh = innerHeight;
+      movers.forEach(function (img) {
+        var r = img.parentNode.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var t = (r.top + r.height / 2 - vh / 2) / (vh / 2 + r.height / 2); // -1..1
+        img.style.transform = 'translateY(' + (Math.max(-1, Math.min(1, t)) * 48).toFixed(1) + 'px)';
+      });
+    };
+    addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(move); } }, { passive: true });
+    addEventListener('resize', move);
+    move();
   }
 
   // '나도 그랬어요': 지금은 이 기기에만 기억. 공감 수 집계(서버)는 다음 단계
