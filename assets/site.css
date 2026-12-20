@@ -276,3 +276,4 @@ a.card:hover,a.card:focus,a.path:hover{transform:translateY(-4px);box-shadow:var
 .hero__pic img,.split__pic img{box-shadow:var(--lift-hi)}
 .pro-band .split__pic img{box-shadow:0 18px 40px -10px rgba(0,0,0,.6)}
 @media (max-width:860px){.index li a,.index li:first-child a,.index li:nth-child(-n+3) a,.index.two li:nth-child(-n+2) a{border-top:3px solid var(--accent)}.index{row-gap:14px}}
+@media (max-width:860px){.hero h1{font-size:1.55rem}}
