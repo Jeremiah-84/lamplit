@@ -16,7 +16,7 @@ CHROME = "https://chromewebstore.google.com/detail/emhhmiaaeimebffdpeniddlafgbjk
 EDGE = "https://microsoftedge.microsoft.com/addons/detail/oegapkabbhciakmphphaojkebpmddnbi"
 BLOG = "https://blog.naver.com/neuromdkr"
 INSTA = "https://www.instagram.com/neuro.md.kr/"
-SLOGAN = "바쁜 진료실과 집 사이,<br>약과 의료 정보의 바로 다음 한 걸음을 비추다"
+SLOGAN = "바쁜 진료실과 집 사이,<br>다음 한 걸음을 비추다"
 REVIEWER = "신경과 전문의 김경우"  # 실명 공개 (2026-12-20 사용자 확인)
 
 ICONS = json.load(open(os.path.join(ROOT, "tools", "icons.json"), encoding="utf-8"))  # Lucide (ISC)
@@ -45,7 +45,7 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
         f'{" class=\"pro\"" if k == "pro" else ""}>{n}</a>'
         for k, n in NAV
     )
-    full_title = f"{title} | 램플릿" if title else "램플릿 Lamplit — 약과 의료 정보의 바로 다음 한 걸음"
+    full_title = f"{title} | 램플릿" if title else "램플릿 Lamplit — 바쁜 진료실과 집 사이, 다음 한 걸음을 비추다"
     d = desc or "신경과 전문의가 만들고 감수하는 약·의료 정보. 진료실에서 들은 설명을 집에서 다시 보는 곳, 램플릿."
     cj = ""
     if cards_js:
@@ -59,7 +59,7 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(d)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="{base}assets/site.css">
 <script>document.documentElement.classList.add('js');try{{var s=localStorage.getItem('lamplit.size');if(s)document.documentElement.setAttribute('data-size',s)}}catch(e){{}}</script>
 {extra_head}</head>
@@ -142,8 +142,7 @@ home = f"""
 <div class="wrap hero__grid">
 <div class="hero__words">
 <p class="issue" data-part><span>The Care Issue</span><span>2026 겨울</span></p>
-<p class="hero__pre" data-part>바쁜 진료실과 집 사이,</p>
-<h1 data-part>약과 의료 정보의 바로 다음 한 걸음을 비추다</h1>
+<h1 data-part><span class="hero__pre">바쁜 진료실과 집 사이,</span><span class="hero__main">다음 한 걸음을 비추다</span></h1>
 <p class="lead" data-part>신경과 전문의가 직접 쓰고 감수합니다. 로그인 없이 바로 읽으세요.</p>
 <div data-part>
 {search_box("", "진료실에서 카드 이름을 들으셨나요?")}
@@ -260,7 +259,7 @@ home = f"""
 <div class="wrap colophon">
 <p class="kicker"><span class="en">Colophon</span><span class="ko">만든 사람과 근거</span></p>
 <blockquote>“누가 확인했는지 보이는 정보만 싣습니다.”</blockquote>
-<p>모든 카드와 약 정보에 출처·감수자·날짜를 적습니다. 근거: 식약처 의약품 허가정보 · 심평원 급여기준 · DUR. 감수: {e(REVIEWER)}.</p>
+<p>모든 카드와 약 정보에 출처·감수자·날짜를 적습니다.<br>근거: 식약처 의약품 허가정보 · 심평원 급여기준 · DUR.<br>감수: {e(REVIEWER)}.</p>
 <p class="actions"><a class="btn" href="cards/">설명 카드 찾기</a><a class="btn ghost" href="about/">만든 사람 보기</a></p>
 </div>
 </section>
