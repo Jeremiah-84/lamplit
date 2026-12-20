@@ -137,4 +137,20 @@
       if (name && name.indexOf('lamplit.metoo.') === 0) localStorage.removeItem(name);
     }
   } catch (e) {}
+  // 첫 화면 표지 윗선을 '바쁜 진료실과 집 사이,' 줄에 맞춤 (두 칸 배치일 때만, 글씨 크기 바뀌어도)
+  var heroPic = document.querySelector('.hero__pic'), heroPre = document.querySelector('.hero__pre');
+  if (heroPic && heroPre) {
+    var alignHero = function () {
+      // offsetTop 합으로 계산 (등장 애니메이션의 transform 영향 없음)
+      var top = function (el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; };
+      heroPic.style.marginTop = '';
+      if (heroPic.offsetLeft <= heroPre.offsetLeft + heroPre.offsetWidth && top(heroPic) > top(heroPre)) return; // 한 칸(모바일) 배치
+      var m = parseFloat(getComputedStyle(heroPic).marginTop) || 0;
+      heroPic.style.marginTop = Math.max(0, m + top(heroPre) - top(heroPic) + 6) + 'px';
+    };
+    alignHero();
+    addEventListener('resize', alignHero);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignHero);
+    new MutationObserver(alignHero).observe(document.documentElement, { attributes: true, attributeFilter: ['data-size', 'class'] });
+  }
 })();
