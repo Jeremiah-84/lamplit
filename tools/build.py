@@ -58,6 +58,8 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(d)}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&display=swap">
 <link rel="stylesheet" href="{base}assets/site.css">
 <script>document.documentElement.classList.add('js');try{{var s=localStorage.getItem('lamplit.size');if(s)document.documentElement.setAttribute('data-size',s)}}catch(e){{}}</script>
 {extra_head}</head>
@@ -127,42 +129,46 @@ def cards_list(base):
     return "\n".join(out)
 
 
-# ---------- 첫 화면 ----------
+# ---------- 첫 화면 (잡지 콘셉트: 표지 → 이번 호 차례 → 꼭지들) ----------
 CAT_COUNT = {cat: sum(1 for c in CARDS if c["cat"] == cat) for cat in CATS}
+
+
+def kicker(no, en, ko):
+    return f'<p class="kicker"><span class="no">No. {no:02d}</span><span class="en">{en}</span><span class="ko">{ko}</span></p>'
+
+
 home = f"""
 <section class="band hero" id="hero" data-enter>
 <div class="wrap hero__grid">
+<figure class="hero__pic" data-part><img src="assets/hero-cover.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><figcaption>표지 · AI 생성 이미지</figcaption></figure>
 <div class="hero__words">
+<p class="issue" data-part><span>The Care Issue</span><span>2026 겨울</span></p>
 <p class="hero__pre" data-part>바쁜 진료실과 집 사이,</p>
 <h1 data-part>약과 의료 정보의 바로 다음 한 걸음을 비추다</h1>
-<p class="lead" data-part>신경과 전문의가 직접 쓰고 감수합니다. 로그인 없이 바로 쓰세요.</p>
+<p class="lead" data-part>신경과 전문의가 직접 쓰고 감수합니다. 로그인 없이 바로 읽으세요.</p>
 <div data-part>
 {search_box("", "진료실에서 카드 이름을 들으셨나요?")}
-<p class="actions"><a class="btn" href="cards/">설명 카드 찾기</a><a class="btn ghost" href="find/">약 찾아보기</a></p>
 </div>
-</div>
-<figure class="hero__pic" data-part><img src="assets/hero-doctor-patient.jpg" alt="병원 복도에서 의사가 태블릿을 비추며 할머니 환자에게 설명하는 모습" width="572" height="953"><figcaption>AI 생성 이미지</figcaption></figure>
-</div>
-</section>
-
-<section class="band" id="paths">
-<div class="wrap">
-<h2>무엇을 하시겠어요?</h2>
-<div class="paths" data-reveal="stagger">
-<a class="path" href="find/">{icon("search")}<b>찾기</b><span>설명 카드, 약 부작용, 같이 먹으면 안 되는 약, 약의 역사</span></a>
-<a class="path" href="my/">{icon("pill")}<b>내 약</b><span>내 약과 부모님 약 목록, 복약 알림, 진료 전에 적어 둘 질문</span></a>
-<a class="path" href="share/">{icon("heart-handshake")}<b>나누기</b><span>'나도 그랬어요' — 같은 경험을 한 사람이 몇 명인지 보기</span></a>
+<ol class="toc" data-part aria-label="이번 호 차례">
+<li><a href="find/"><span class="no">01</span><b>찾기</b><small>설명 카드 · 약 부작용 · 약 이야기</small></a></li>
+<li><a href="my/"><span class="no">02</span><b>내 약</b><small>내 약과 부모님 약 목록</small></a></li>
+<li><a href="share/"><span class="no">03</span><b>나누기</b><small>장기요양보험 · 치매 지원 · 산정특례 자료</small></a></li>
+<li><a href="pro/"><span class="no">04</span><b>의료진</b><small>처방 화면 옆 도구</small></a></li>
+</ol>
 </div>
 </div>
 </section>
 
 <section class="band" id="cards">
 <div class="wrap">
-<h2>진료실에서 들은 설명을 다시</h2>
+{kicker(1, "Explained", "진료실 설명 카드")}
+<div class="spread">
+<h2>진료실에서 들은 설명을, 집에서 다시</h2>
 <p class="lead">의사가 자주 하는 설명을 큰 글씨 카드로 정리했어요. 분야를 골라 보세요.</p>
-<div class="grid cats">
-{"".join(f'<a class="card cat" href="cards/#c{i}">{icon(CAT_ICON[cat])}<b>{cat}</b><small>카드 {CAT_COUNT[cat]}개</small></a>' for i, cat in enumerate(CATS))}
 </div>
+<ol class="index" data-reveal="stagger">
+{"".join(f'<li><a href="cards/#c{i}"><span class="no">{i + 1:02d}</span><b>{cat}</b><small>카드 {CAT_COUNT[cat]}개</small></a></li>' for i, cat in enumerate(CATS))}
+</ol>
 <p class="actions"><a class="btn ghost" href="cards/">설명 카드 전체 보기</a></p>
 </div>
 </section>
@@ -171,9 +177,10 @@ home = f"""
 <div class="story__stick">
 <div class="wrap story__grid">
 <div class="story__words">
-<h2>오늘의 약 이야기</h2>
+{kicker(2, "History", "오늘의 약 이야기")}
+<h2>약 하나가 점 하나</h2>
 <div id="today" class="today" data-src="{P}portal/history.json">
-<p>약 하나가 점 하나. 우리가 먹는 약이 언제, 어떤 계기로 세상에 나왔는지 따라가 보세요.</p>
+<p>우리가 먹는 약이 언제, 어떤 계기로 세상에 나왔는지 따라가 보세요.</p>
 </div>
 <p class="actions"><a class="btn" href="find/history/">약의 역사 보기</a></p>
 </div>
@@ -183,11 +190,13 @@ home = f"""
 </section>
 
 <section class="band" id="family">
-<div class="wrap split">
-<figure class="split__pic" data-reveal="up"><img src="assets/pill-organizer.webp" alt="요일별 약통에 담긴 알약들" width="1200" height="800" loading="lazy"></figure>
-<div>
+<div class="wrap">
+{kicker(3, "Family", "부모님과 함께")}
+<div class="split">
+<figure class="split__pic" data-reveal="up"><img src="assets/pill-organizer.webp" alt="요일별 약통에 담긴 알약들" width="1200" height="800" loading="lazy"><figcaption>요일별 약통 · 사진 Stevepb (CC0)</figcaption></figure>
+<div class="prose">
 <h2>부모님 휴대폰에 램플릿 넣어 드리기</h2>
-<p>부모님 휴대폰에서 <b>네이버</b>를 열고 <b>“램플릿”</b>을 검색해 들어온 뒤,</p>
+<p class="first">부모님 휴대폰에서 <b>네이버</b>를 열고 <b>“램플릿”</b>을 검색해 들어온 뒤,</p>
 <ul class="steps">
 <li><b>갤럭시:</b> 메뉴 ☰ → <b>“현재 페이지 추가”</b> 또는 <b>“홈 화면에 추가”</b></li>
 <li><b>아이폰:</b> 아래 가운데 공유 버튼 → <b>“홈 화면에 추가”</b></li>
@@ -196,27 +205,50 @@ home = f"""
 <p class="actions"><a class="btn ghost" href="cards/caregiver/">부모님 약 챙기기 카드</a></p>
 </div>
 </div>
+</div>
+</section>
+
+<section class="band" id="share">
+<div class="wrap">
+{kicker(4, "Resources", "나누기 · 자료실")}
+<div class="spread">
+<h2>진료실 밖에서 꼭 필요한 자료</h2>
+<p class="lead">진단을 받은 뒤 환자와 가족이 실제로 찾아야 하는 제도와 신청 방법을 쉬운 말로 모았어요.</p>
+</div>
+<ol class="index" data-reveal="stagger">
+<li><a href="share/#ltc"><span class="no">01</span><b>노인장기요양보험</b><small>등급 신청부터 방문요양까지</small></a></li>
+<li><a href="share/#dementia"><span class="no">02</span><b>치매 진단 뒤 받을 수 있는 지원</b><small>치매안심센터 · 치료관리비</small></a></li>
+<li><a href="share/#rare"><span class="no">03</span><b>희귀·중증난치질환 산정특례</b><small>파킨슨병 등 본인부담 경감</small></a></li>
+</ol>
+<p class="actions"><a class="btn ghost" href="share/">자료실 전체 보기</a></p>
+</div>
 </section>
 
 <section class="band" id="more">
 <div class="wrap">
-<h2>신경과 전문의의 건강노트</h2>
-<p class="lead">같은 의사가 쓰는 블로그와 인스타그램이에요. 진료실에서 자주 받는 질문을 쉬운 글과 그림으로 올립니다.</p>
-<div class="grid two" data-reveal="stagger">
-{item(BLOG, icon("notebook-pen") + "네이버 블로그", "「신경과 전문의의 건강노트」 — 증상과 약 이야기를 차근차근", ext=True)}
-{item(INSTA, icon("camera") + "인스타그램 @neuro.md.kr", "한 장씩 넘겨 보는 그림 카드로 짧게", ext=True)}
+{kicker(5, "Journal", "신경과 전문의의 건강노트")}
+<div class="spread">
+<h2>같은 의사가 쓰는 블로그와 인스타그램</h2>
+<p class="lead">진료실에서 자주 받는 질문을 쉬운 글과 그림으로 올립니다.</p>
 </div>
+<ol class="index two" data-reveal="stagger">
+<li><a href="{BLOG}" target="_blank" rel="noopener"><span class="no">B</span><b>네이버 블로그</b><small>「신경과 전문의의 건강노트」 — 증상과 약 이야기를 차근차근</small></a></li>
+<li><a href="{INSTA}" target="_blank" rel="noopener"><span class="no">I</span><b>인스타그램 @neuro.md.kr</b><small>한 장씩 넘겨 보는 그림 카드로 짧게</small></a></li>
+</ol>
 </div>
 </section>
 
 <section class="band pro-band" id="pro">
-<div class="wrap split">
+<div class="wrap">
+{kicker(6, "For Clinicians", "의료진")}
+<div class="split">
 <div>
 <h2>의료진이신가요?</h2>
 <p>처방 화면 옆에서 쓰는 약 부작용 확장프로그램, 급여체크, 진료실 모니터로 보여 주는 설명 카드를 따로 모아 두었습니다.</p>
 <p class="actions"><a class="btn" href="pro/">의료진 영역으로</a></p>
 </div>
-<figure class="split__pic" data-reveal="up"><img src="assets/penlight.webp" alt="불빛을 비추는 신경과 진찰용 흰색 펜라이트" width="1117" height="750" loading="lazy"><figcaption>AI 생성 이미지</figcaption></figure>
+<figure class="split__pic" data-reveal="up"><img src="assets/penlight.webp" alt="불빛을 비추는 신경과 진찰용 흰색 펜라이트" width="1117" height="750" loading="lazy"><figcaption>펜라이트 · AI 생성 이미지</figcaption></figure>
+</div>
 </div>
 </section>
 
@@ -225,14 +257,16 @@ home = f"""
 </section>
 
 <section class="band close" id="close">
-<div class="wrap">
-<h2>누가 확인했는지 보이는 정보</h2>
+<div class="wrap colophon">
+<p class="kicker"><span class="en">Colophon</span><span class="ko">만든 사람과 근거</span></p>
+<blockquote>“누가 확인했는지 보이는 정보만 싣습니다.”</blockquote>
 <p>모든 카드와 약 정보에 출처·감수자·날짜를 적습니다. 근거: 식약처 의약품 허가정보 · 심평원 급여기준 · DUR. 감수: {e(REVIEWER)}.</p>
 <p class="actions"><a class="btn" href="cards/">설명 카드 찾기</a><a class="btn ghost" href="about/">만든 사람 보기</a></p>
 </div>
 </section>
 """
 page("", "", home, cards_js=True, home=True)
+
 
 # ---------- 찾기 ----------
 find = f"""
@@ -412,22 +446,75 @@ my = f"""
 """
 page("my", "내 약", my, cur="my")
 
-# ---------- 나누기 ----------
+# ---------- 나누기 = 환자·가족 자료실 ----------
+def res(id_, no, en, title, lead, body, links):
+    ls = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t} ↗</a></li>' for t, u in links)
+    return f"""<article class="res" id="{id_}">
+<p class="kicker"><span class="no">No. {no:02d}</span><span class="en">{en}</span></p>
+<h2>{title}</h2>
+<p class="lead">{lead}</p>
+<div class="prose">{body}</div>
+<ul class="reslinks">{ls}</ul>
+</article>"""
+
+
 share = f"""
-<h1>나누기</h1>
-<p class="lead">설명 카드와 약 페이지마다 <b>“🙋 나도 그랬어요”</b> 버튼이 있습니다. 같은 경험을 한 사람이 몇 명인지 보면서 혼자가 아니라는 걸 알 수 있어요.</p>
-<div class="metoo">
-<button type="button" data-id="sample" aria-pressed="false">🙋 나도 그랬어요</button>
-<small>(예시 버튼) 글을 쓰지 않고 누르기만 합니다. 로그인이 필요 없고, 한 기기에서 한 번만 셉니다. 이용자 공감 수이며 실제 부작용 빈도가 아닙니다.</small>
-</div>
-<div class="grid">
-{item("", "공감 많은 경험 보기", "많은 분이 ‘나도 그랬어요’를 누른 카드와 약", SOON)}
-{item("https://www.drugsafe.or.kr", "부작용 신고하기", "‘이 약 먹고 이런 일이 있었어요’를 한국의약품안전관리원에 알리기", ext=True)}
-</div>
-<div class="box src">개별 상담·질문은 받지 않습니다. 내 몸에 대한 판단은 진료실에서 의사와 함께 하세요. 자유 게시판은 나중에 따로 검토합니다.</div>
+<header class="mag-head">
+<p class="kicker"><span class="en">Resources</span><span class="ko">나누기 · 자료실</span></p>
+<h1>진료실 밖에서 꼭 필요한 자료</h1>
+<p class="lead">진단을 받은 뒤 환자와 가족이 실제로 알아보게 되는 제도를 쉬운 말로 정리했어요. 금액과 기준은 자주 바뀌니, 신청 전에 아래 기관에서 꼭 다시 확인하세요.</p>
+<p class="meta">2026년 12월 20일 기준 · 감수 전 초안 · 정리 {e(REVIEWER)}</p>
+</header>
+
+<nav class="toc" aria-label="자료 차례"><ol>
+<li><a href="#ltc"><span class="no">01</span><b>노인장기요양보험</b></a></li>
+<li><a href="#dementia"><span class="no">02</span><b>치매 진단 뒤 지원</b></a></li>
+<li><a href="#rare"><span class="no">03</span><b>희귀·중증난치질환 산정특례</b></a></li>
+<li><a href="#cap"><span class="no">04</span><b>본인부담상한제</b></a></li>
+<li><a href="#more"><span class="no">05</span><b>그 밖에 알아 둘 곳</b></a></li>
+</ol></nav>
+
+{res("ltc", 1, "Long-term Care", "노인장기요양보험",
+ "혼자 생활하기 어려워진 부모님께 방문요양, 주야간보호, 요양원 같은 돌봄을 보험으로 받게 해 주는 제도예요.",
+ """<p class="first"><b>누가</b> 65세 이상이거나, 65세가 안 되어도 치매·뇌혈관질환(뇌졸중)·파킨슨병 같은 노인성 질병이 있는 분이 신청할 수 있어요.</p>
+<p><b>어떻게</b> 국민건강보험공단 지사(장기요양 운영센터)를 찾아가거나 우편·팩스로 <b>장기요양인정신청서</b>를 냅니다. 65세 이상은 공단 누리집에서도 신청할 수 있어요. 가족이 대신 신청할 수 있습니다.</p>
+<p><b>그다음</b> 공단 직원이 집으로 와서 몸과 생활 상태를 살펴보고, <b>의사소견서</b>를 더해 등급을 정합니다. 등급은 1~5등급과 인지지원등급이 있어요.</p>
+<p><b>진료실 팁</b> 의사소견서를 받으러 올 때는 공단에서 받은 안내문을 꼭 가져오세요.</p>""",
+ [("노인장기요양보험 누리집", "https://www.longtermcare.or.kr"), ("국민건강보험공단 · 장기요양인정 신청 절차", "https://www.nhis.or.kr/static/html/wbda/c/wbdac02.html")])}
+
+{res("dementia", 2, "Dementia", "치매 진단 뒤 받을 수 있는 지원",
+ "치매 진단을 받았다면 가까운 보건소의 치매안심센터부터 등록하세요. 여러 지원이 여기서 시작돼요.",
+ """<p class="first"><b>치매안심센터</b> 시·군·구 보건소마다 있어요. 상담, 검사, 인지 프로그램, 가족 모임, 실종 예방(배회 인식표) 등을 안내받을 수 있어요.</p>
+<p><b>치매치료관리비</b> 치매안심센터에 등록하고 소득 기준(보통 기준 중위소득 140% 이하, 지역마다 다름)을 충족하면 치매약값과 그날 진료비의 본인부담금을 <b>월 3만 원, 1년 36만 원까지</b> 지원받을 수 있어요. 처방전이나 약국 영수증, 통장 사본을 챙겨 보건소에 신청합니다.</p>
+<p><b>장기요양</b> 치매가 있으면 65세 전이라도 장기요양을 신청할 수 있어요(위 01).</p>
+<p><b>상담 전화</b> 치매상담콜센터 1899-9988 (24시간)</p>""",
+ [("중앙치매센터", "https://www.nid.or.kr"), ("찾기 쉬운 생활법령 · 치매치료관리비", "https://www.easylaw.go.kr/CSA/template/hwp/csm/854/2-1-1-15/parsed/content.view.html")])}
+
+{res("rare", 3, "Rare & Intractable", "희귀·중증난치질환 산정특례",
+ "파킨슨병처럼 오래 치료해야 하는 병으로 등록되면 건강보험 진료비의 본인부담이 크게 줄어요.",
+ """<p class="first"><b>무엇</b> 정해진 희귀·중증난치질환으로 진단받고 등록하면, 그 병으로 받는 건강보험 진료의 본인부담률이 낮아집니다. 2026년 12월 1일 진료분부터 10%에서 <b>7%</b>로 낮아졌고, 정부는 2028년 상반기까지 5%로 낮출 계획이에요. 비급여와 입원 식대는 해당되지 않아요.</p>
+<p><b>신경과에서 흔한 예</b> 파킨슨병, 근위축성 측삭경화증(루게릭병), 다발경화증, 중증근무력증 등 — 질환마다 진단 기준을 충족해야 해요.</p>
+<p><b>어떻게</b> 진단한 병원에서 <b>산정특례 등록 신청서</b>를 작성해 공단에 내요. 대개 병원 원무과가 도와줍니다. 등록은 정해진 기간마다 다시 해야 해요.</p>
+<p><b>뇌졸중</b> 뇌졸중으로 입원해 치료받을 때도 일정 기간 본인부담을 줄여 주는 산정특례가 있으니 원무과에 물어보세요.</p>""",
+ [("국민건강보험공단", "https://www.nhis.or.kr"), ("대한민국 정책브리핑 · 본인부담률 7% 인하", "https://www.korea.kr/news/policyNewsView.do?newsId=148974989"), ("질병관리청 희귀질환 헬프라인", "https://helpline.kdca.go.kr")])}
+
+{res("cap", 4, "Out-of-pocket Cap", "본인부담상한제",
+ "한 해 동안 낸 건강보험 진료비 본인부담금이 소득에 따라 정해진 상한을 넘으면, 넘은 만큼을 공단이 돌려줘요.",
+ """<p class="first"><b>어떻게</b> 대상이 되면 공단이 안내문을 보내요. 따로 계산할 필요는 없고, 안내를 받으면 신청해 돌려받습니다. 비급여, 선별급여, 상급병실료 등은 빠져요.</p>
+<p><b>주의</b> 공단을 사칭한 환급 문자가 많아요. 문자 속 링크는 누르지 말고 공단 대표번호 1577-1000으로 직접 확인하세요.</p>""",
+ [("국민건강보험공단", "https://www.nhis.or.kr")])}
+
+{res("more", 5, "Elsewhere", "그 밖에 알아 둘 곳",
+ "우리 가족이 받을 수 있는 복지를 한 번에 찾거나, 약 부작용을 알리는 곳이에요.",
+ """<p class="first"><b>복지로</b> 나이, 소득, 장애, 질환을 넣으면 받을 수 있는 복지 서비스를 찾아 줘요. 장애인 등록(뇌병변 등)도 주민센터와 복지로에서 안내합니다.</p>
+<p><b>의약품 부작용 신고·피해구제</b> 약을 먹고 생긴 부작용을 알리거나, 정상적으로 쓴 약 때문에 생긴 심한 피해를 보상받는 제도를 한국의약품안전관리원에서 안내해요.</p>""",
+ [("복지로", "https://www.bokjiro.go.kr"), ("한국의약품안전관리원", "https://www.drugsafe.or.kr"), ("보건복지상담센터 129", "https://www.129.go.kr")])}
+
+<div class="box src">이 자료는 일반적인 안내예요. 실제 대상 여부와 금액은 기관의 판단을 따릅니다. 틀린 곳이나 더 필요한 자료가 있으면 <a href="../about/#report">알려 주세요</a>.</div>
 {ad_slot()}
 """
-page("share", "나누기", share, cur="share")
+page("share", "나누기 · 자료실", share, cur="share", desc="장기요양보험, 치매 지원, 산정특례 등 진단 뒤 환자와 가족에게 필요한 제도를 쉬운 말로 정리한 자료실.")
+
 
 # ---------- 의료진 ----------
 pro = f"""
