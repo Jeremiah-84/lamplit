@@ -60,3 +60,9 @@ footer.site{border-top:1px solid var(--line);margin-top:24px}
 footer.site .in{max-width:960px;margin:0 auto;padding:20px 16px 40px;color:var(--quiet);font-size:.85rem}
 footer.site a{display:inline-flex;min-height:48px;align-items:center;margin-right:14px}
 @media (max-width:640px){.sizebtn{order:2}nav.main{order:3;width:100%;justify-content:space-between}nav.main a{padding:0 8px}h1{font-size:1.5rem}}
+/* 설명 카드 본문 */
+#card p.urgent{border-left:4px solid #c0392b;background:#fff5f2;padding:12px 14px;border-radius:8px}
+#card p.src-note{font-size:.9rem;color:#5b6570}
+#card table.cmp{width:100%;border-collapse:collapse;margin:16px 0;font-size:.95rem}
+#card table.cmp th,#card table.cmp td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+#card table.cmp thead th{background:#f7f9fb}
