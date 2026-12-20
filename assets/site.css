@@ -1,0 +1,62 @@
+/* lamplit 뼈대 스타일 — 디자인은 나중에 다듬음. 원칙: 글씨 18px 이상, 누르는 곳 48px 이상 */
+:root{--ink:#1f2a37;--quiet:#4f5b6a;--line:#dfe3e8;--accent:#b5780f;--accent-soft:#fdf3df;--pro:#1d5f86;--bg:#fffdf8;--fs:19px}
+html[data-size="l"]{--fs:22px}
+html[data-size="xl"]{--fs:26px}
+*{box-sizing:border-box}
+html{font-size:var(--fs)}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;word-break:keep-all}
+a{color:inherit}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:9}
+header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+.top .in{max-width:960px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.15rem;text-decoration:none;margin-right:auto;min-height:48px;display:flex;align-items:center}
+.logo span{color:var(--accent);margin-left:.3em}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{min-height:48px;display:flex;align-items:center;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:600}
+nav.main a[aria-current="page"]{background:var(--accent-soft)}
+nav.main a.pro{color:var(--pro)}
+.sizebtn{min-height:48px;min-width:48px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:1rem;cursor:pointer;padding:0 10px}
+.sizebtn b{font-size:1.2em}
+main{max-width:960px;margin:0 auto;padding:28px 16px 48px}
+h1{font-size:1.75rem;line-height:1.3;margin:0 0 8px}
+h2{font-size:1.3rem;margin:36px 0 12px}
+.lead{color:var(--quiet);margin:0 0 24px}
+.slogan{font-size:1.35rem;font-weight:700;line-height:1.45;margin:8px 0 20px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+a.path{display:block;padding:22px;border:2px solid var(--line);border-radius:16px;background:#fff;text-decoration:none;min-height:48px}
+a.path:hover,a.path:focus{border-color:var(--accent)}
+a.path b{display:block;font-size:1.4rem}
+a.path span{color:var(--quiet)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.card{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;min-height:48px}
+a.card:hover,a.card:focus{border-color:var(--accent)}
+.card b{display:block}
+.card small{display:block;color:var(--quiet);font-size:.9rem}
+.tag{display:inline-block;font-size:.8rem;padding:2px 8px;border-radius:99px;background:#eef1f4;color:var(--quiet);margin-left:6px;vertical-align:middle;font-weight:600}
+.tag.soon{background:#f3f3f3}
+.tag.new{background:var(--accent-soft);color:#7a4f06}
+.search{display:flex;gap:8px;margin:0 0 8px}
+.search input{flex:1;min-width:0;min-height:56px;font-size:1.05rem;padding:0 16px;border:2px solid var(--line);border-radius:12px}
+.search input:focus{outline:none;border-color:var(--accent)}
+.search button,.btn{min-height:56px;padding:0 20px;font-size:1rem;border-radius:12px;border:0;background:var(--ink);color:#fff;cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+#hits{list-style:none;margin:0 0 8px;padding:0}
+#hits a{display:block;padding:12px 14px;min-height:48px;border-bottom:1px solid var(--line);text-decoration:none}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;margin:16px 0}
+.box.src{background:#f7f9fb;font-size:.92rem}
+.box.warn{border-color:#e7b4a8;background:#fff5f2}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:20px;color:var(--quiet);background:#fff;margin:16px 0}
+.ad{margin:40px 0 0;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafafa}
+.ad .label{display:inline-block;font-weight:800;font-size:.85rem;border:1px solid var(--quiet);border-radius:6px;padding:0 8px;margin-bottom:6px}
+.metoo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0}
+.metoo button{min-height:56px;padding:0 22px;font-size:1.05rem;border-radius:99px;border:2px solid var(--accent);background:#fff;cursor:pointer;font-weight:700}
+.metoo button[aria-pressed="true"]{background:var(--accent-soft)}
+.metoo small{color:var(--quiet);display:block;width:100%}
+.read{min-height:48px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:1rem;cursor:pointer}
+.crumb{font-size:.9rem;color:var(--quiet);margin-bottom:12px}
+.crumb a{min-height:48px;display:inline-flex;align-items:center}
+.pro-area{border-top:4px solid var(--pro)}
+footer.site{border-top:1px solid var(--line);margin-top:24px}
+footer.site .in{max-width:960px;margin:0 auto;padding:20px 16px 40px;color:var(--quiet);font-size:.85rem}
+footer.site a{display:inline-flex;min-height:48px;align-items:center;margin-right:14px}
+@media (max-width:640px){.sizebtn{order:2}nav.main{order:3;width:100%;justify-content:space-between}nav.main a{padding:0 8px}h1{font-size:1.5rem}}
