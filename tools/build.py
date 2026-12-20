@@ -74,7 +74,7 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
 {body}
 </main>
 <footer class="site"><div class="wrap">
-<a href="{base}about/">만든 사람과 원칙</a><a href="{P}privacy.html">개인정보처리방침</a><a href="{base}about/#report">오류 알리기</a><a href="{BLOG}" target="_blank" rel="noopener">블로그</a><a href="{INSTA}" target="_blank" rel="noopener">인스타그램</a><a href="{base}about/#credits">사진 출처</a><br>
+<a href="{base}about/">만든 사람과 원칙</a><a href="{base}privacy/">개인정보처리방침</a><a href="{base}about/#report">오류 알리기</a><a href="{BLOG}" target="_blank" rel="noopener">블로그</a><a href="{INSTA}" target="_blank" rel="noopener">인스타그램</a><a href="{base}about/#credits">사진 출처</a><br>
 이 사이트의 정보는 일반적인 안내이며 진료를 대신하지 않습니다. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요.<br>
 운영: 노트랩(NoteLab) · 감수: {e(REVIEWER)}
 </div></footer>
@@ -140,7 +140,6 @@ def kicker(no, en, ko):
 home = f"""
 <section class="band hero" id="hero" data-enter>
 <div class="wrap hero__grid">
-<figure class="hero__pic" data-part><img src="assets/hero-cover.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><figcaption>표지 · AI 생성 이미지</figcaption></figure>
 <div class="hero__words">
 <p class="issue" data-part><span>The Care Issue</span><span>2026 겨울</span></p>
 <p class="hero__pre" data-part>바쁜 진료실과 집 사이,</p>
@@ -156,6 +155,7 @@ home = f"""
 <li><a href="pro/"><span class="no">04</span><b>의료진</b><small>처방 화면 옆 도구</small></a></li>
 </ol>
 </div>
+<figure class="hero__pic" data-part><img src="assets/hero-cover.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><figcaption>표지 · AI 생성 이미지</figcaption></figure>
 </div>
 </section>
 
@@ -184,7 +184,7 @@ home = f"""
 </div>
 <p class="actions"><a class="btn" href="find/history/">약의 역사 보기</a></p>
 </div>
-<a class="story__pic" href="find/history/" data-move aria-label="약의 역사 타임라인 크게 보기"><img src="assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1440" height="560" loading="lazy"></a>
+<a class="story__pic" href="find/history/" data-move aria-label="약의 역사 타임라인 크게 보기"><img src="assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1200" height="467" loading="lazy"></a>
 </div>
 </div>
 </section>
@@ -289,7 +289,7 @@ find = f"""
 </div>
 <h2>약 이야기</h2>
 <a class="histcard" href="history/">
-<img src="../assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1440" height="560" loading="lazy">
+<img src="../assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1200" height="467" loading="lazy">
 <span><b>약의 역사, 허가일로 따라가기</b>아스피린부터 최신 약까지, 우리가 먹는 약이 언제 어떻게 세상에 나왔는지. 점을 누르면 개발 이야기가 나와요.<em>크게 보기 →</em></span>
 </a>
 {ad_slot()}
@@ -356,12 +356,20 @@ _sheet = _re.search(r"(<div id=\"sheetRoot\">.*?)\s*<script src=\"portal.js\">",
 _js = _re.search(r"<script src=\"portal.js\"></script>\s*<script>(.*?)</script>", _src, _re.S).group(1)
 _js = _js.replace("href=\"drug.html?id=", f"target=\"_blank\" rel=\"noopener\" href=\"{P}portal/drug.html?id=")
 # 점 색을 모두 빛나는 금색 하나로 (2026-12-20 사용자 요청)
-_js = _js.replace("g.fillStyle='rgba(233,240,237,.45)'", "g.fillStyle='rgba(240,196,92,.42)'").replace("rgba(76,201,166,.75)", "rgba(240,196,92,.8)")
+_js = _js.replace("g.fillStyle='rgba(233,240,237,.45)'", "g.fillStyle='rgba(214,160,52,.6)'").replace("rgba(76,201,166,", "rgba(240,196,92,")
+# 작은 점도 입체로: 금색 위에 왼쪽 위 반사광
+_js = _js.replace("g.fill();\n  TOPS=", "g.fill();g.fillStyle='rgba(255,243,210,.75)';g.beginPath();for(const h of hits){if(h[2]===hovX)continue;const hx=h[0]-r*.32,hy=h[1]-r*.32;g.moveTo(hx+r*.36,hy);g.arc(hx,hy,r*.36,0,7)}g.fill();\n  TOPS=")
+_js = _js.replace("g.fillStyle='#ffffff';g.beginPath();g.arc(h[0],h[1],r+extra,0,7)", "g.fillStyle='#ffe7a8';g.beginPath();g.arc(h[0],h[1],r+extra,0,7)")
+# 중요 약물(큰 점) 크기 절반 → 쌓는 간격도 줄임
+_js = _js.replace("STEP=W<640?18:21", "STEP=W<640?11:12").replace("const w=labels?p.lw+30:19", "const w=labels?p.lw+22:11").replace("q.x1>p.x-9", "q.x1>p.x-5").replace("x0:p.x-9", "x0:p.x-5")
 _style += """
 .stage{--gold:#f0c45c;--c-pain:var(--gold);--c-inf:var(--gold);--c-cv:var(--gold);--c-neuro:var(--gold);--c-meta:var(--gold);--c-onc:var(--gold);--c-gi:var(--gold);--c-etc:var(--gold);
  background:radial-gradient(120% 90% at 50% 110%,#3a2a0e 0,transparent 60%),var(--s-bg)}
 .hist{--c-pain:#b8892a;--c-inf:#b8892a;--c-cv:#b8892a;--c-neuro:#b8892a;--c-meta:#b8892a;--c-onc:#b8892a;--c-gi:#b8892a;--c-etc:#b8892a}
-.pt i{box-shadow:0 0 0 2px var(--s-bg),0 0 14px 4px rgba(240,196,92,.6),0 0 32px 6px rgba(240,196,92,.22)}
+.pt i{left:8.5px;top:8.5px;width:9px;height:9px;background:radial-gradient(circle at 34% 30%,#fff6d6 0,#f6cf6a 32%,#d39a2c 68%,#8a5a12 100%);
+ box-shadow:0 1px 2px rgba(0,0,0,.6),0 0 8px 2px rgba(240,196,92,.45),0 0 20px 4px rgba(240,196,92,.18)}
+.pt b{left:20px;top:4px}
+.pt:hover i,.pt:focus-visible i,.pt.on i{transform:scale(1.8)}
 .brush .m{box-shadow:0 0 4px rgba(240,196,92,.6)}
 """
 _js = _js.replace("fetch('history.json')", f"fetch('{P}portal/history.json')")
@@ -546,6 +554,46 @@ pro = f"""
 <div class="box src">환자 안내 문구 예: “집에 가셔서 네이버에 <b>램플릿 두통약</b>이라고 치시면 오늘 설명이 그대로 나와요.”</div>
 """
 page("pro", "의료진", pro, cur="pro")
+
+# ---------- 개인정보처리방침 (lamplit.kr 전용) ----------
+privacy = f"""
+<header class="mag-head">
+<p class="kicker"><span class="en">Privacy</span><span class="ko">개인정보처리방침</span></p>
+<h1>램플릿은 개인정보를 모으지 않습니다</h1>
+<p class="lead">회원 가입, 로그인, 입력 양식, 방문 통계, 광고 추적이 없습니다. 이 페이지는 lamplit.kr에만 적용됩니다.</p>
+<p class="meta">시행일 2026년 12월 20일 · 운영 노트랩(NoteLab) · 개인정보 보호책임자 {e(REVIEWER)}</p>
+</header>
+<div class="prose" style="max-width:860px">
+<h2>1. 모으는 개인정보</h2>
+<p>없습니다. 이름, 연락처, 나이, 병명, 먹는 약처럼 나를 알아볼 수 있는 정보를 받거나 저장하지 않습니다. 쿠키를 쓰지 않고, 방문 통계 도구(구글 애널리틱스 등)도 넣지 않았습니다.</p>
+<h2>2. 이 기기 안에만 남는 것</h2>
+<p>편하게 쓰도록 아래 두 가지를 <b>여러분의 브라우저 안</b>(로컬 저장소)에만 적어 둡니다. 운영자 서버로 보내지 않으며, 운영자는 볼 수 없습니다.</p>
+<ul class="steps">
+<li><b>글씨 크기</b> — 오른쪽 위 가가 버튼으로 고른 크기</li>
+<li><b>‘나도 그랬어요’를 누른 카드</b> — 같은 기기에서 두 번 세지 않기 위한 표시</li>
+</ul>
+<p>브라우저 설정에서 이 사이트의 데이터(사이트 데이터, 쿠키 및 사이트 데이터)를 지우면 함께 지워집니다.</p>
+<h2>3. 페이지를 여는 과정에서 다른 회사로 가는 정보</h2>
+<p>인터넷 페이지를 열면 기기의 IP 주소와 브라우저 종류가 그 파일을 보내 주는 곳에 자동으로 전달됩니다. 램플릿은 아래 서비스를 쓰며, 그 기록은 각 회사의 방침에 따라 처리됩니다. 운영자는 이 기록을 받지 않습니다.</p>
+<ul class="steps">
+<li><b>GitHub Pages</b> — 사이트 파일과 약 자료(jeremiah-84.github.io)를 보내 주는 곳</li>
+<li><b>Google Fonts</b> — 제목 글꼴</li>
+<li><b>위키백과</b> — 약 이야기에서 약을 눌러 관련 그림·영상 목록을 볼 때</li>
+</ul>
+<h2>4. 읽어주기</h2>
+<p>설명 카드의 ‘읽어주기’는 휴대폰·컴퓨터에 들어 있는 음성 기능을 씁니다. 램플릿 서버로 글을 보내지 않습니다. 다만 기기에 따라 음성 기능을 만든 회사(구글, 애플, 마이크로소프트 등)의 서비스를 거칠 수 있습니다.</p>
+<h2>5. 광고</h2>
+<p>지금은 광고 자리만 있고 광고 코드는 없습니다. 광고를 붙이게 되면 어떤 회사가 무엇을 처리하는지 이 방침에 먼저 적고 시행일을 바꿉니다.</p>
+<h2>6. 다른 사이트로 가는 링크</h2>
+<p>네이버 블로그, 인스타그램, 공공기관, 약 사전·내약노트·메디스캔 프로 같은 링크를 누르면 그 사이트의 방침이 적용됩니다. 내약노트와 메디스캔 프로는 <a href="{P}privacy.html" target="_blank" rel="noopener">별도 개인정보처리방침</a>을 따릅니다.</p>
+<h2>7. 상담·질문</h2>
+<p>램플릿은 개별 건강 상담이나 질문을 받지 않습니다. 내 몸에 대한 판단은 진료실에서 의사와 함께 하세요.</p>
+<h2>8. 바뀌는 경우</h2>
+<p>모으는 정보가 생기면(예: ‘나도 그랬어요’ 수를 서버에서 합산) 시작하기 전에 이 방침을 고치고, 바뀐 내용과 시행일을 이 페이지 맨 위에 적습니다.</p>
+</div>
+"""
+page("privacy", "개인정보처리방침", privacy, desc="lamplit.kr은 회원 가입·로그인·방문 통계가 없고 개인정보를 모으지 않습니다. 기기에 남는 것과 외부 서비스를 안내합니다.")
+
 
 # ---------- 만든 사람 ----------
 about = f"""
