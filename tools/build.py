@@ -140,7 +140,6 @@ def kicker(no, en, ko):
 home = f"""
 <section class="band hero" id="hero" data-enter>
 <div class="wrap hero__grid">
-<figure class="hero__pic" data-part><img src="assets/hero-cover.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><figcaption>표지 · AI 생성 이미지</figcaption></figure>
 <div class="hero__words">
 <p class="issue" data-part><span>The Care Issue</span><span>2026 겨울</span></p>
 <p class="hero__pre" data-part>바쁜 진료실과 집 사이,</p>
@@ -156,6 +155,7 @@ home = f"""
 <li><a href="pro/"><span class="no">04</span><b>의료진</b><small>처방 화면 옆 도구</small></a></li>
 </ol>
 </div>
+<figure class="hero__pic" data-part><img src="assets/hero-cover.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><figcaption>표지 · AI 생성 이미지</figcaption></figure>
 </div>
 </section>
 
@@ -184,7 +184,7 @@ home = f"""
 </div>
 <p class="actions"><a class="btn" href="find/history/">약의 역사 보기</a></p>
 </div>
-<a class="story__pic" href="find/history/" data-move aria-label="약의 역사 타임라인 크게 보기"><img src="assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1440" height="560" loading="lazy"></a>
+<a class="story__pic" href="find/history/" data-move aria-label="약의 역사 타임라인 크게 보기"><img src="assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1200" height="467" loading="lazy"></a>
 </div>
 </div>
 </section>
@@ -289,7 +289,7 @@ find = f"""
 </div>
 <h2>약 이야기</h2>
 <a class="histcard" href="history/">
-<img src="../assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1440" height="560" loading="lazy">
+<img src="../assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1200" height="467" loading="lazy">
 <span><b>약의 역사, 허가일로 따라가기</b>아스피린부터 최신 약까지, 우리가 먹는 약이 언제 어떻게 세상에 나왔는지. 점을 누르면 개발 이야기가 나와요.<em>크게 보기 →</em></span>
 </a>
 {ad_slot()}
@@ -356,12 +356,20 @@ _sheet = _re.search(r"(<div id=\"sheetRoot\">.*?)\s*<script src=\"portal.js\">",
 _js = _re.search(r"<script src=\"portal.js\"></script>\s*<script>(.*?)</script>", _src, _re.S).group(1)
 _js = _js.replace("href=\"drug.html?id=", f"target=\"_blank\" rel=\"noopener\" href=\"{P}portal/drug.html?id=")
 # 점 색을 모두 빛나는 금색 하나로 (2026-12-20 사용자 요청)
-_js = _js.replace("g.fillStyle='rgba(233,240,237,.45)'", "g.fillStyle='rgba(240,196,92,.42)'").replace("rgba(76,201,166,.75)", "rgba(240,196,92,.8)")
+_js = _js.replace("g.fillStyle='rgba(233,240,237,.45)'", "g.fillStyle='rgba(214,160,52,.6)'").replace("rgba(76,201,166,", "rgba(240,196,92,")
+# 작은 점도 입체로: 금색 위에 왼쪽 위 반사광
+_js = _js.replace("g.fill();\n  TOPS=", "g.fill();g.fillStyle='rgba(255,243,210,.75)';g.beginPath();for(const h of hits){if(h[2]===hovX)continue;const hx=h[0]-r*.32,hy=h[1]-r*.32;g.moveTo(hx+r*.36,hy);g.arc(hx,hy,r*.36,0,7)}g.fill();\n  TOPS=")
+_js = _js.replace("g.fillStyle='#ffffff';g.beginPath();g.arc(h[0],h[1],r+extra,0,7)", "g.fillStyle='#ffe7a8';g.beginPath();g.arc(h[0],h[1],r+extra,0,7)")
+# 중요 약물(큰 점) 크기 절반 → 쌓는 간격도 줄임
+_js = _js.replace("STEP=W<640?18:21", "STEP=W<640?11:12").replace("const w=labels?p.lw+30:19", "const w=labels?p.lw+22:11").replace("q.x1>p.x-9", "q.x1>p.x-5").replace("x0:p.x-9", "x0:p.x-5")
 _style += """
 .stage{--gold:#f0c45c;--c-pain:var(--gold);--c-inf:var(--gold);--c-cv:var(--gold);--c-neuro:var(--gold);--c-meta:var(--gold);--c-onc:var(--gold);--c-gi:var(--gold);--c-etc:var(--gold);
  background:radial-gradient(120% 90% at 50% 110%,#3a2a0e 0,transparent 60%),var(--s-bg)}
 .hist{--c-pain:#b8892a;--c-inf:#b8892a;--c-cv:#b8892a;--c-neuro:#b8892a;--c-meta:#b8892a;--c-onc:#b8892a;--c-gi:#b8892a;--c-etc:#b8892a}
-.pt i{box-shadow:0 0 0 2px var(--s-bg),0 0 14px 4px rgba(240,196,92,.6),0 0 32px 6px rgba(240,196,92,.22)}
+.pt i{left:8.5px;top:8.5px;width:9px;height:9px;background:radial-gradient(circle at 34% 30%,#fff6d6 0,#f6cf6a 32%,#d39a2c 68%,#8a5a12 100%);
+ box-shadow:0 1px 2px rgba(0,0,0,.6),0 0 8px 2px rgba(240,196,92,.45),0 0 20px 4px rgba(240,196,92,.18)}
+.pt b{left:20px;top:4px}
+.pt:hover i,.pt:focus-visible i,.pt.on i{transform:scale(1.8)}
 .brush .m{box-shadow:0 0 4px rgba(240,196,92,.6)}
 """
 _js = _js.replace("fetch('history.json')", f"fetch('{P}portal/history.json')")

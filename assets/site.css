@@ -107,7 +107,7 @@ a.path b{margin-top:2px}
 .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
 .card b .ic{display:inline-block;width:24px;height:24px;margin:0 8px -5px 0}
 .story__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
-.story__pic{display:block;border-radius:16px;overflow:hidden;background:#0b0f0e;aspect-ratio:1440/560;position:relative}
+.story__pic{display:block;border-radius:16px;overflow:hidden;background:#0b0f0e;aspect-ratio:1200/467;position:relative}
 .story__pic img{display:block;width:100%;height:calc(100% + 96px);object-fit:cover;margin-top:-48px;will-change:transform}
 .today .yr{display:inline-block;font-weight:800;color:#6a4405;background:var(--accent-soft);border-radius:8px;padding:0 10px;margin-right:8px}
 .today b.nm{font-size:1.2rem}
@@ -261,3 +261,18 @@ article.res .prose p{margin:0 0 14px}
  .mag-head h1{font-size:1.9rem}
  .logo{font-size:1.35rem}
 }
+/* 표지는 오른쪽, 글은 왼쪽 */
+.hero__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+@media (max-width:860px){.hero__grid{grid-template-columns:minmax(0,1fr)}}
+/* 카드: 종이가 살짝 떠 있는 입체 그림자 */
+:root{--lift:0 1px 1px rgba(35,32,28,.05),0 2px 4px rgba(35,32,28,.06),0 8px 18px rgba(35,32,28,.08),0 18px 36px -12px rgba(35,32,28,.14);
+ --lift-hi:0 2px 2px rgba(35,32,28,.06),0 6px 10px rgba(35,32,28,.08),0 16px 30px rgba(35,32,28,.12),0 30px 56px -16px rgba(35,32,28,.22)}
+.index{row-gap:20px;column-gap:24px}
+.index li a,.index li:nth-child(-n+3) a,.index.two li:nth-child(-n+2) a{border:1px solid #ece6db;border-top:3px solid var(--accent);background:#fff;padding:22px 22px 20px;box-shadow:var(--lift);transition:transform .35s var(--m-ease,ease),box-shadow .35s var(--m-ease,ease)}
+.index a:hover,.index a:focus{padding-left:22px;transform:translateY(-4px);box-shadow:var(--lift-hi)}
+.card,a.path{box-shadow:var(--lift);border-color:#ece6db;transition:transform .35s var(--m-ease,ease),box-shadow .35s var(--m-ease,ease)}
+a.card:hover,a.card:focus,a.path:hover{transform:translateY(-4px);box-shadow:var(--lift-hi)}
+.toc a{padding-left:0}
+.hero__pic img,.split__pic img{box-shadow:var(--lift-hi)}
+.pro-band .split__pic img{box-shadow:0 18px 40px -10px rgba(0,0,0,.6)}
+@media (max-width:860px){.index li a,.index li:first-child a,.index li:nth-child(-n+3) a,.index.two li:nth-child(-n+2) a{border-top:3px solid var(--accent)}.index{row-gap:14px}}
