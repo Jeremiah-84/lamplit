@@ -59,7 +59,7 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(d)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="{base}assets/site.css">
 <script>document.documentElement.classList.add('js');try{{var s=localStorage.getItem('lamplit.size');if(s)document.documentElement.setAttribute('data-size',s)}}catch(e){{}}</script>
 {extra_head}</head>

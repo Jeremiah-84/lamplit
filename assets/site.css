@@ -281,3 +281,4 @@ a.card:hover,a.card:focus,a.path:hover{transform:translateY(-4px);box-shadow:var
 .hero h1 .hero__pre{display:block;font-size:1.35rem;font-weight:400;color:var(--quiet);margin:0 0 12px;line-height:1.4}
 .hero h1 .hero__main{display:block;font-size:2.75rem;font-weight:400;color:var(--ink);line-height:1.25;letter-spacing:-.015em}
 @media (max-width:860px){.hero h1 .hero__pre{font-size:1.1rem;margin-bottom:6px}.hero h1 .hero__main{font-size:1.5rem}}
+.hero h1 .hero__pre,.hero h1 .hero__main{font-family:"Gowun Batang","Noto Serif KR",serif}
