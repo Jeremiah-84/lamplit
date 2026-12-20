@@ -19,6 +19,13 @@ INSTA = "https://www.instagram.com/neuro.md.kr/"
 SLOGAN = "바쁜 진료실과 집 사이,<br>다음 한 걸음을 비추다"
 REVIEWER = "신경과 전문의 김경우"  # 실명 공개 (2026-12-20 사용자 확인)
 
+import sys
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from easy import EASY  # 약봉투 읽어주기 쉬운 말 (tools/easy.py)
+with open(os.path.join(ROOT, "assets", "easy.json"), "w", encoding="utf-8") as _f:
+    json.dump(EASY, _f, ensure_ascii=False, separators=(",", ":"))
+
 ICONS = json.load(open(os.path.join(ROOT, "tools", "icons.json"), encoding="utf-8"))  # Lucide (ISC)
 
 
@@ -283,7 +290,8 @@ find = f"""
 {item(P + "portal/guides.html", "상황별 가이드", "약을 깜빡했을 때, 먹는 시간, 남은 약 버리기 등", ext=True)}
 {item(P + "portal/dependence.html", "약물 의존·중독", "수면제·진통제 등 의존이 생길 수 있는 약 바로 알기", ext=True)}
 {item(P + "portal/news.html", "안전 소식", "식약처 안전성 서한·허가 변경 소식", ext=True)}
-{item(P, "알약 모양 · 약봉투 사진 · 바코드", "모르는 알약을 모양으로, 약봉투는 사진으로 찾기", ext=True)}
+{item("../my/read/", "약봉투 읽어주기", "약봉투를 찍으면 무슨 약인지 쉬운 말로, 소리로", tag("새로", "new"))}
+{item(P, "알약 모양 · 바코드", "모르는 알약을 모양으로, 약 상자는 바코드로 찾기", ext=True)}
 {item("", "증상 신호등", "두통·어지럼·저림·떨림을 빨강(바로 119)·노랑·초록으로", SOON)}
 </div>
 <h2>약 이야기</h2>
@@ -453,6 +461,7 @@ my = f"""
 <p class="lead">내 약과 부모님 약을 한곳에. 로그인 없이 이 휴대폰에 저장됩니다.</p>
 <div class="grid">
 {item(P + "m/", "내약노트 · 복약 알림과 달력", "먹는 약을 적어 두고, 먹을 시간에 알림 받기", ext=True)}
+{item("read/", "약봉투 읽어주기", "약봉투를 찍으면 무슨 약인지 쉬운 말로 풀고 소리로 읽어 드려요", tag("새로", "new"))}
 {item("wallet/", "가족 약 지갑", "부모님 약을 사람별로 적어 두고 가족에게 링크로 보내기. 새 약을 넣으면 겹치는 약 바로 확인", tag("새로", "new"))}
 {item("", "다음 진료 질문 노트", "증상과 궁금한 점을 적어 두었다가 진료실에서 한 화면으로 보여 주기", SOON)}
 {item("", "오늘의 한 가지", "매일 1분, 약 이야기·퀴즈 한 개", SOON)}
@@ -480,6 +489,27 @@ wallet = f"""
 page("my/wallet", "가족 약 지갑", wallet, cur="my",
      desc="부모님 약과 내 약을 사람별로 적어 두고, 겹치는 약을 식약처 DUR 자료로 확인하고, 가족에게 링크로 보내는 가족 약 지갑. 로그인 없이 기기에만 저장.",
      extra_head='<link rel="stylesheet" href="../../assets/wallet.css">\n<script src="../../assets/wallet.js" defer></script>\n')
+
+
+# ---------- 약봉투 읽어주기 (assets/read.js, 사진은 기기 안에서만 읽음) ----------
+bag = f"""
+<p class="crumb"><a href="../">내 약</a> › 약봉투 읽어주기</p>
+<header class="mag-head">
+<p class="kicker"><span class="en">Read My Bag</span><span class="ko">약봉투 읽어주기</span></p>
+<h1>약봉투 읽어주기</h1>
+<p class="lead">약봉투나 약 상자를 찍으면 어떤 약인지 쉬운 말로 풀어 드리고, 소리로 읽어 드려요. 찾은 약은 가족 약 지갑에 바로 넣을 수 있어요.</p>
+<p class="meta">사진은 이 기기 안에서만 읽어요 · 저장하지도 보내지도 않아요</p>
+</header>
+<div id="bag" class="bag" data-base="{P}data/" data-ocr="{P}vendor/ocr/" data-portal="{P}portal/" data-easy="../../assets/easy.json">
+<noscript><div class="box warn">약봉투 읽어주기는 자바스크립트가 켜져 있어야 쓸 수 있어요.</div></noscript>
+</div>
+<div class="box warn">사진 속 글자를 기계가 읽기 때문에 <b>이름이 틀리거나 빠질 수 있어요.</b> 꼭 약봉투와 맞춰 보세요. 먹는 시간과 양은 약봉투에 적힌 대로 드시고, 약은 스스로 끊거나 바꾸지 마세요.</div>
+<div class="box src">약 이름·성분·분류는 <b>식품의약품안전처 의약품 허가정보</b>, 생길 수 있는 증상은 <b>식약처 허가사항의 이상반응</b>에서 가져와 매월 자동으로 갱신합니다. ‘무엇에 쓰는 약’과 증상의 쉬운 말은 <b>감수 중인 초안</b>이에요. 자세한 내용은 ‘부작용 자세히’에서 허가사항 원문으로 확인할 수 있어요. 글자 읽기에는 공개 프로그램 Tesseract(Apache 2.0)를 씁니다. · 감수: {e(REVIEWER)} (진행 중)</div>
+{ad_slot()}
+"""
+page("my/read", "약봉투 읽어주기", bag, cur="my",
+     desc="약봉투·약 상자 사진을 찍으면 어떤 약인지 쉬운 말로 풀고 소리로 읽어 주는 램플릿 약봉투 읽어주기. 사진은 기기 안에서만 읽고 보내지 않아요.",
+     extra_head='<link rel="stylesheet" href="../../assets/wallet.css">\n<link rel="stylesheet" href="../../assets/read.css">\n<script src="../../assets/read.js" defer></script>\n')
 
 
 # ---------- 나누기 = 환자·가족 자료실 ----------
@@ -593,6 +623,7 @@ privacy = f"""
 <li><b>가족 약 지갑에 적은 내용</b> — 사람 이름(예: 어머니), 약 이름·성분, 먹는 때, 메모. 약 이름 자료와 겹치는 약 확인 자료는 GitHub Pages에서 받아 와 <b>기기 안에서</b> 비교하며, 적은 내용을 밖으로 보내지 않습니다.</li>
 </ul>
 <p>브라우저 설정에서 이 사이트의 데이터(사이트 데이터, 쿠키 및 사이트 데이터)를 지우면 함께 지워집니다.</p>
+<p><b>약봉투 읽어주기의 사진</b>은 기기 안에서 글자로만 읽고 저장하지 않으며, 램플릿을 포함해 어디로도 보내지 않습니다. 글자 읽기 프로그램과 한글 글자 자료는 GitHub Pages에서 받아 와 기기에서 실행됩니다.</p>
 <h2>3. 페이지를 여는 과정에서 다른 회사로 가는 정보</h2>
 <p>인터넷 페이지를 열면 기기의 IP 주소와 브라우저 종류가 그 파일을 보내 주는 곳에 자동으로 전달됩니다. 램플릿은 아래 서비스를 쓰며, 그 기록은 각 회사의 방침에 따라 처리됩니다. 운영자는 이 기록을 받지 않습니다.</p>
 <ul class="steps">
@@ -603,7 +634,7 @@ privacy = f"""
 <h2>4. 가족에게 보내기와 백업 파일</h2>
 <p>가족 약 지갑의 ‘가족에게 보내기’는 약 목록을 링크 주소의 <b>#</b> 뒷부분에 담습니다. 이 부분은 인터넷 주소의 규칙상 사이트 서버로 전송되지 않아 램플릿과 GitHub는 받지 않습니다. 다만 링크를 보내는 카카오톡·문자 같은 메신저에는 링크가 그대로 남으니, 믿을 수 있는 가족에게만 보내세요. ‘백업 파일로 저장’은 기기에 파일 하나를 만들 뿐 어디로도 보내지 않습니다.</p>
 <h2>5. 읽어주기</h2>
-<p>설명 카드의 ‘읽어주기’는 휴대폰·컴퓨터에 들어 있는 음성 기능을 씁니다. 램플릿 서버로 글을 보내지 않습니다. 다만 기기에 따라 음성 기능을 만든 회사(구글, 애플, 마이크로소프트 등)의 서비스를 거칠 수 있습니다.</p>
+<p>설명 카드·약봉투 읽어주기·가족 약 지갑의 ‘읽어주기’는 휴대폰·컴퓨터에 들어 있는 음성 기능을 씁니다. 램플릿 서버로 글을 보내지 않습니다. 다만 기기에 따라 음성 기능을 만든 회사(구글, 애플, 마이크로소프트 등)의 서비스를 거칠 수 있습니다.</p>
 <h2>6. 광고</h2>
 <p>지금은 광고 자리만 있고 광고 코드는 없습니다. 광고를 붙이게 되면 어떤 회사가 무엇을 처리하는지 이 방침에 먼저 적고 시행일을 바꿉니다.</p>
 <h2>7. 다른 사이트로 가는 링크</h2>

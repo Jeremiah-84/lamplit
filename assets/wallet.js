@@ -183,6 +183,7 @@
       '<div class="w-qrow"><input id="w-q" class="w-input" type="search" enterkeyhint="search" placeholder="약 이름" aria-autocomplete="list" aria-controls="w-sugg">' +
       '<button type="submit" class="btn">찾기</button></div>' +
       '<div id="w-sugg" class="w-sugg" role="listbox" hidden></div>' +
+      '<p class="w-bagl"><a href="../read/">📷 약봉투 사진으로 한 번에 넣기 →</a></p>' +
       '</form>';
   }
 
