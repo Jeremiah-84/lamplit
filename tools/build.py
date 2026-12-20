@@ -259,7 +259,7 @@ home = f"""
 <div class="wrap colophon">
 <p class="kicker"><span class="en">Colophon</span><span class="ko">만든 사람과 근거</span></p>
 <blockquote>“누가 확인했는지 보이는 정보만 싣습니다.”</blockquote>
-<p>모든 카드와 약 정보에 출처·감수자·날짜를 적습니다. 근거: 식약처 의약품 허가정보 · 심평원 급여기준 · DUR. 감수: {e(REVIEWER)}.</p>
+<p>모든 카드와 약 정보에 출처·감수자·날짜를 적습니다.<br>근거: 식약처 의약품 허가정보 · 심평원 급여기준 · DUR.<br>감수: {e(REVIEWER)}.</p>
 <p class="actions"><a class="btn" href="cards/">설명 카드 찾기</a><a class="btn ghost" href="about/">만든 사람 보기</a></p>
 </div>
 </section>
