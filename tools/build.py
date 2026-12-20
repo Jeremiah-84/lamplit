@@ -19,7 +19,15 @@ INSTA = "https://www.instagram.com/neuro.md.kr/"
 SLOGAN = "바쁜 진료실과 집 사이,<br>약과 의료 정보의 바로 다음 한 걸음을 비추다"
 REVIEWER = "신경과 전문의 김경우"  # 실명 공개 (2026-12-20 사용자 확인)
 
+ICONS = json.load(open(os.path.join(ROOT, "tools", "icons.json"), encoding="utf-8"))  # Lucide (ISC)
+
+
+def icon(n, cls="ic"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONS[n]}</svg>'
+
+
 CARDS = json.load(open(os.path.join(ROOT, "tools", "cards.json"), encoding="utf-8"))
+CAT_ICON = {"약 먹는 법": "clock", "신경과 증상": "brain", "신경과 약": "pill", "만성질환 약": "pill-bottle", "노인·가족": "users", "검사·진료": "scan-line"}
 CATS = ["약 먹는 법", "신경과 증상", "신경과 약", "만성질환 약", "노인·가족", "검사·진료"]
 
 NAV = [("find", "찾기"), ("my", "내 약"), ("share", "나누기"), ("pro", "의료진")]
@@ -29,7 +37,7 @@ def e(s):
     return html.escape(s, quote=True)
 
 
-def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False):
+def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, home=False):
     depth = path.count("/") + 1 if path else 0
     base = "../" * depth
     nav = "".join(
@@ -51,20 +59,20 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False):
 <title>{e(full_title)}</title>
 <meta name="description" content="{e(d)}">
 <link rel="stylesheet" href="{base}assets/site.css">
-<script>try{{var s=localStorage.getItem('lamplit.size');if(s)document.documentElement.setAttribute('data-size',s)}}catch(e){{}}</script>
+<script>document.documentElement.classList.add('js');try{{var s=localStorage.getItem('lamplit.size');if(s)document.documentElement.setAttribute('data-size',s)}}catch(e){{}}</script>
 {extra_head}</head>
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
-<header class="top"><div class="in">
+<header class="top"><div class="wrap">
 <a class="logo" href="{base or './'}">램플릿 <span>Lamplit</span></a>
 <nav class="main" aria-label="주 메뉴">{nav}</nav>
 <button class="sizebtn" type="button" aria-label="글씨 크기 바꾸기">가<b>가</b></button>
 </div></header>
-<main id="main">
+<main id="main"{' class="home"' if home else ' class="page"'}>
 {body}
 </main>
-<footer class="site"><div class="in">
-<a href="{base}about/">만든 사람과 원칙</a><a href="{P}privacy.html">개인정보처리방침</a><a href="{base}about/#report">오류 알리기</a><a href="{BLOG}" target="_blank" rel="noopener">블로그</a><a href="{INSTA}" target="_blank" rel="noopener">인스타그램</a><br>
+<footer class="site"><div class="wrap">
+<a href="{base}about/">만든 사람과 원칙</a><a href="{P}privacy.html">개인정보처리방침</a><a href="{base}about/#report">오류 알리기</a><a href="{BLOG}" target="_blank" rel="noopener">블로그</a><a href="{INSTA}" target="_blank" rel="noopener">인스타그램</a><a href="{base}about/#credits">사진 출처</a><br>
 이 사이트의 정보는 일반적인 안내이며 진료를 대신하지 않습니다. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요.<br>
 운영: 노트랩(NoteLab) · 감수: {e(REVIEWER)}
 </div></footer>
@@ -97,9 +105,9 @@ def ad_slot():
             '<div class="slot" style="margin:0">광고 자리 (본문과 섞이지 않게 맨 아래에만)</div></aside>')
 
 
-def search_box(base):
+def search_box(base, label=""):
     return f"""<form id="cardsearch" class="search" role="search" data-base="{base}" autocomplete="off">
-<label for="q" class="skip">설명 카드 이름</label>
+{f'<label for="q" class="ask">{label}</label>' if label else '<label for="q" class="skip">설명 카드 이름</label>'}
 <input id="q" name="q" type="search" placeholder="카드 이름 (예: 두통약)">
 <button type="submit">찾기</button>
 </form>
@@ -120,57 +128,111 @@ def cards_list(base):
 
 
 # ---------- 첫 화면 ----------
+CAT_COUNT = {cat: sum(1 for c in CARDS if c["cat"] == cat) for cat in CATS}
 home = f"""
-<p class="slogan">{SLOGAN}</p>
-<p class="lead">신경과 전문의가 만들고 직접 감수하는 약·의료 정보입니다. 로그인 없이 바로 쓰세요.</p>
+<section class="band hero" id="hero" data-enter>
+<div class="wrap hero__grid">
+<div class="hero__words">
+<p class="hero__pre" data-part>바쁜 진료실과 집 사이,</p>
+<h1 data-part>약과 의료 정보의 바로 다음 한 걸음을 비추다</h1>
+<p class="lead" data-part>신경과 전문의가 직접 쓰고 감수합니다. 로그인 없이 바로 쓰세요.</p>
+<div data-part>
+{search_box("", "진료실에서 카드 이름을 들으셨나요?")}
+<p class="actions"><a class="btn" href="cards/">설명 카드 찾기</a><a class="btn ghost" href="find/">약 찾아보기</a></p>
+</div>
+</div>
+<figure class="hero__pic" data-part><img src="assets/lamp.svg" alt="불이 켜진 등불 그림" width="520" height="700"></figure>
+</div>
+</section>
 
-<h2 style="margin-top:8px">진료실에서 카드 이름을 들으셨나요?</h2>
-{search_box("")}
-
+<section class="band" id="paths">
+<div class="wrap">
 <h2>무엇을 하시겠어요?</h2>
-<div class="paths">
-<a class="path" href="find/"><b>🔎 찾기</b><span>설명 카드, 약 부작용, 같이 먹으면 안 되는 약, 약의 역사</span></a>
-<a class="path" href="my/"><b>💊 내 약</b><span>내 약과 부모님 약 목록, 복약 알림, 진료 전에 적어 둘 질문</span></a>
-<a class="path" href="share/"><b>🤝 나누기</b><span>'나도 그랬어요' — 같은 경험을 한 사람이 몇 명인지 보기</span></a>
+<div class="paths" data-reveal="stagger">
+<a class="path" href="find/">{icon("search")}<b>찾기</b><span>설명 카드, 약 부작용, 같이 먹으면 안 되는 약, 약의 역사</span></a>
+<a class="path" href="my/">{icon("pill")}<b>내 약</b><span>내 약과 부모님 약 목록, 복약 알림, 진료 전에 적어 둘 질문</span></a>
+<a class="path" href="share/">{icon("heart-handshake")}<b>나누기</b><span>'나도 그랬어요' — 같은 경험을 한 사람이 몇 명인지 보기</span></a>
 </div>
-
-<h2>설명 카드 둘러보기</h2>
-<div class="grid">
-{"".join(item(f"cards/#c{i}", cat, f"카드 {sum(1 for c in CARDS if c['cat'] == cat)}개") for i, cat in enumerate(CATS))}
 </div>
-<p><a class="btn ghost" href="cards/">설명 카드 전체 보기</a></p>
+</section>
 
+<section class="band" id="cards">
+<div class="wrap">
+<h2>진료실에서 들은 설명을 다시</h2>
+<p class="lead">의사가 자주 하는 설명을 큰 글씨 카드로 정리했어요. 분야를 골라 보세요.</p>
+<div class="grid cats">
+{"".join(f'<a class="card cat" href="cards/#c{i}">{icon(CAT_ICON[cat])}<b>{cat}</b><small>카드 {CAT_COUNT[cat]}개</small></a>' for i, cat in enumerate(CATS))}
+</div>
+<p class="actions"><a class="btn ghost" href="cards/">설명 카드 전체 보기</a></p>
+</div>
+</section>
+
+<section class="band story" id="story" data-signature data-own data-pin>
+<div class="story__stick">
+<div class="wrap story__grid">
+<div class="story__words">
 <h2>오늘의 약 이야기</h2>
-<div id="today" class="box today" data-src="{P}portal/history.json">
-<a href="find/history/">약의 역사 타임라인 보기 →</a>
+<div id="today" class="today" data-src="{P}portal/history.json">
+<p>약 하나가 점 하나. 우리가 먹는 약이 언제, 어떤 계기로 세상에 나왔는지 따라가 보세요.</p>
 </div>
+<p class="actions"><a class="btn" href="find/history/">약의 역사 보기</a></p>
+</div>
+<a class="story__pic" href="find/history/" data-move aria-label="약의 역사 타임라인 크게 보기"><img src="assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1728" height="701" loading="lazy"></a>
+</div>
+</div>
+</section>
 
+<section class="band" id="family">
+<div class="wrap split">
+<figure class="split__pic" data-reveal="up"><img src="assets/pill-organizer.webp" alt="요일별 약통에 담긴 알약들" width="1200" height="800" loading="lazy"></figure>
+<div>
 <h2>부모님 휴대폰에 램플릿 넣어 드리기</h2>
-<div class="box">
-<p style="margin-top:0">부모님 휴대폰에서 <b>네이버</b>를 열고 <b>“램플릿”</b>을 검색해 이 사이트에 들어온 뒤,</p>
-<ul>
-<li><b>갤럭시(삼성 인터넷·크롬):</b> 오른쪽 아래(또는 위) 메뉴 ☰ → <b>“현재 페이지 추가” 또는 “홈 화면에 추가”</b></li>
-<li><b>아이폰(사파리):</b> 아래 가운데 공유 버튼 → <b>“홈 화면에 추가”</b></li>
+<p>부모님 휴대폰에서 <b>네이버</b>를 열고 <b>“램플릿”</b>을 검색해 들어온 뒤,</p>
+<ul class="steps">
+<li><b>갤럭시:</b> 메뉴 ☰ → <b>“현재 페이지 추가”</b> 또는 <b>“홈 화면에 추가”</b></li>
+<li><b>아이폰:</b> 아래 가운데 공유 버튼 → <b>“홈 화면에 추가”</b></li>
 </ul>
-<p style="margin-bottom:0">홈 화면에 생긴 램플릿 아이콘을 누르면 바로 들어옵니다. 오른쪽 위 <b>가가</b> 버튼으로 글씨를 크게 할 수 있어요.</p>
+<p>홈 화면의 램플릿 아이콘을 누르면 바로 들어옵니다. 오른쪽 위 <b>가가</b> 버튼으로 글씨를 크게 할 수 있어요.</p>
+<p class="actions"><a class="btn ghost" href="cards/caregiver/">부모님 약 챙기기 카드</a></p>
 </div>
+</div>
+</section>
 
+<section class="band" id="more">
+<div class="wrap">
 <h2>신경과 전문의의 건강노트</h2>
-<p class="lead" style="margin-bottom:12px">같은 의사가 쓰는 블로그와 인스타그램이에요. 진료실에서 자주 받는 질문을 매주 쉬운 글과 그림으로 올립니다.</p>
-<div class="grid">
-{item(BLOG, "📝 네이버 블로그", "「신경과 전문의의 건강노트」 — 증상과 약 이야기를 길게, 차근차근", ext=True)}
-{item(INSTA, "📷 인스타그램 @neuro.md.kr", "한 장씩 넘겨 보는 그림 카드로 짧게", ext=True)}
+<p class="lead">같은 의사가 쓰는 블로그와 인스타그램이에요. 진료실에서 자주 받는 질문을 쉬운 글과 그림으로 올립니다.</p>
+<div class="grid two" data-reveal="stagger">
+{item(BLOG, icon("notebook-pen") + "네이버 블로그", "「신경과 전문의의 건강노트」 — 증상과 약 이야기를 차근차근", ext=True)}
+{item(INSTA, icon("camera") + "인스타그램 @neuro.md.kr", "한 장씩 넘겨 보는 그림 카드로 짧게", ext=True)}
 </div>
-
-<div class="box pro-area">
-<b>의료진이신가요?</b> 진료 중 쓰는 도구(약 부작용 확장프로그램, 급여체크, 설명 카드 화면 보기)는 따로 모아 두었습니다.
-<p style="margin-bottom:0"><a class="btn" href="pro/">의료진 영역으로</a></p>
 </div>
+</section>
 
-<div class="box src">근거: 식약처 의약품 허가정보 · 심평원 급여기준 · DUR · {e(REVIEWER)} 감수</div>
-{ad_slot()}
+<section class="band pro-band" id="pro">
+<div class="wrap split">
+<div>
+<h2>의료진이신가요?</h2>
+<p>처방 화면 옆에서 쓰는 약 부작용 확장프로그램, 급여체크, 진료실 모니터로 보여 주는 설명 카드를 따로 모아 두었습니다.</p>
+<p class="actions"><a class="btn" href="pro/">의료진 영역으로</a></p>
+</div>
+<figure class="split__pic" data-reveal="up"><img src="assets/stethoscope.webp" alt="청진기" width="1200" height="805" loading="lazy"></figure>
+</div>
+</section>
+
+<section class="band ad-band" aria-label="광고">
+<div class="wrap">{ad_slot()}</div>
+</section>
+
+<section class="band close" id="close">
+<div class="wrap">
+<h2>누가 확인했는지 보이는 정보</h2>
+<p>모든 카드와 약 정보에 출처·감수자·날짜를 적습니다. 근거: 식약처 의약품 허가정보 · 심평원 급여기준 · DUR. 감수: {e(REVIEWER)}.</p>
+<p class="actions"><a class="btn" href="cards/">설명 카드 찾기</a><a class="btn ghost" href="about/">만든 사람 보기</a></p>
+</div>
+</section>
 """
-page("", "", home, cards_js=True)
+page("", "", home, cards_js=True, home=True)
 
 # ---------- 찾기 ----------
 find = f"""
@@ -354,6 +416,12 @@ about = f"""
 <h2>하지 않는 것</h2>
 <ul>
 <li>개별 진료 상담, 병원 소개·예약 연결</li>
+</ul>
+<h2 id="credits">사진 출처</h2>
+<ul>
+<li>약통 사진: <a href="https://commons.wikimedia.org/wiki/File:Pill_Organizer_With_Vitamins_And_Medicines.jpg" target="_blank" rel="noopener">Stevepb</a>, 위키미디어 공용 (CC0)</li>
+<li>청진기 사진: <a href="https://commons.wikimedia.org/wiki/File:Black_Stethoscope.jpg" target="_blank" rel="noopener">~riley</a>, 위키미디어 공용 (CC BY-SA 3.0, 크기만 줄임)</li>
+<li>아이콘: Lucide (ISC 라이선스)</li>
 </ul>
 <h2 id="report">내용이 틀렸을 때</h2>
 <div class="slot">오류 알리기 창구 자리 (이메일 또는 양식 — 준비 중)</div>
