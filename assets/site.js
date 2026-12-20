@@ -1,4 +1,4 @@
-// lamplit 공통 동작: 글씨 크기, 읽어주기, 카드 이름 검색, '나도 그랬어요'(자리만)
+// lamplit 공통 동작: 글씨 크기, 읽어주기, 카드 이름 검색
 (function () {
   var html = document.documentElement;
   var SIZES = ['m', 'l', 'xl'], NAMES = { m: '보통', l: '크게', xl: '아주 크게' };
@@ -130,14 +130,11 @@
     move();
   }
 
-  // '나도 그랬어요': 지금은 이 기기에만 기억. 공감 수 집계(서버)는 다음 단계
-  document.querySelectorAll('.metoo button').forEach(function (b) {
-    var key = 'lamplit.metoo.' + b.getAttribute('data-id');
-    try { if (localStorage.getItem(key)) b.setAttribute('aria-pressed', 'true'); } catch (e) {}
-    b.addEventListener('click', function () {
-      var on = b.getAttribute('aria-pressed') !== 'true';
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      try { on ? localStorage.setItem(key, '1') : localStorage.removeItem(key); } catch (e) {}
-    });
-  });
+  // 예전 '나도 그랬어요' 버튼이 남긴 기기 안 표시를 지움 (기능 삭제, 2026-12)
+  try {
+    for (var k = localStorage.length - 1; k >= 0; k--) {
+      var name = localStorage.key(k);
+      if (name && name.indexOf('lamplit.metoo.') === 0) localStorage.removeItem(name);
+    }
+  } catch (e) {}
 })();

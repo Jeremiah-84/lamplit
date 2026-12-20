@@ -58,10 +58,6 @@ a.card:hover,a.card:focus{border-color:var(--accent)}
 .slot{border:2px dashed var(--line);border-radius:12px;padding:20px;color:var(--quiet);background:#fff;margin:16px 0}
 .ad{margin:40px 0 0;border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafafa}
 .ad .label{display:inline-block;font-weight:800;font-size:.85rem;border:1px solid var(--quiet);border-radius:6px;padding:0 8px;margin-bottom:6px}
-.metoo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:24px 0}
-.metoo button{min-height:56px;padding:0 22px;font-size:1.05rem;border-radius:99px;border:2px solid var(--accent);background:#fff;cursor:pointer;font-weight:700}
-.metoo button[aria-pressed="true"]{background:var(--accent-soft)}
-.metoo small{color:var(--quiet);display:block;width:100%}
 .read{min-height:48px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:1rem;cursor:pointer}
 .crumb{font-size:.9rem;color:var(--quiet);margin-bottom:12px}
 .crumb a{min-height:48px;display:inline-flex;align-items:center}
