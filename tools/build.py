@@ -199,7 +199,7 @@ home = f"""
 <div class="wrap">
 {kicker(3, "Family", "부모님과 함께")}
 <div class="split">
-<figure class="split__pic" data-reveal="up"><img src="assets/pill-organizer.webp" alt="저녁 햇살이 드는 나무 식탁 위 월요일부터 일요일까지 칸이 나뉜 약통, 찻잔과 안경, ‘약 챙겨드세요!’ 쪽지" width="1152" height="864" loading="lazy"><figcaption>요일별 약통 · AI 생성 이미지</figcaption></figure>
+<figure class="split__pic" data-reveal="up"><img src="assets/pill-organizer-2.webp" alt="저녁 햇살이 드는 나무 식탁 위 월요일부터 일요일까지 칸이 나뉜 약통, 찻잔과 안경, ‘약 챙겨드세요!’ 쪽지" width="1152" height="864" loading="lazy"><figcaption>요일별 약통 · AI 생성 이미지</figcaption></figure>
 <div class="prose">
 <h2>부모님 휴대폰에 램플릿 넣어 드리기</h2>
 <p class="first">부모님 휴대폰에서 <b>네이버</b>를 열고 <b>“램플릿”</b>을 검색해 들어온 뒤,</p>
