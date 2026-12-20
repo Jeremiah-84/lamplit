@@ -113,7 +113,10 @@ a.path b{margin-top:2px}
 .today b.nm{font-size:1.2rem}
 .today p{margin:10px 0}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.split__pic{margin:0;border-radius:16px;overflow:hidden}
+.split__pic{margin:0}
+.split__pic img{border-radius:16px}
+.split__pic figcaption{font-size:.8rem;margin-top:8px;text-align:right;color:var(--quiet)}
+.pro-band .split__pic figcaption{color:#b9c1cb}
 .split__pic img{display:block;width:100%;height:auto}
 .steps{padding-left:1.2em}
 .steps li{margin:6px 0}
