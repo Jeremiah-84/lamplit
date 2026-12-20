@@ -92,7 +92,7 @@ def item(href, name, sub, t="", ext=False):
 
 def ad_slot():
     return ('<aside class="ad" aria-label="광고"><span class="label">광고</span>'
-            '<div class="slot" style="margin:0">광고 자리 (본문과 섞이지 않게 맨 아래에만 · 의약품·건강기능식품·병원 광고는 싣지 않음)</div></aside>')
+            '<div class="slot" style="margin:0">광고 자리 (본문과 섞이지 않게 맨 아래에만)</div></aside>')
 
 
 def search_box(base):
@@ -318,7 +318,6 @@ about = f"""
 <h2>하지 않는 것</h2>
 <ul>
 <li>개별 진료 상담, 병원 소개·예약 연결</li>
-<li>의약품·건강기능식품·병원 광고</li>
 </ul>
 <h2 id="report">내용이 틀렸을 때</h2>
 <div class="slot">오류 알리기 창구 자리 (이메일 또는 양식 — 준비 중)</div>
