@@ -437,10 +437,6 @@ for c in CARDS:
 <div class="box warn">약은 스스로 끊거나 양을 바꾸지 마세요. 궁금한 점은 처방한 의사나 약사에게 먼저 물어보세요.<br>
 얼굴·팔다리에 힘이 빠지거나 말이 어눌해지면 바로 <b>119</b>.</div>
 </article>
-<div class="metoo">
-<button type="button" data-id="card-{c['slug']}" aria-pressed="false">🙋 나도 그랬어요</button>
-<small>같은 경험을 한 사람 수가 곧 여기에 보입니다. 이용자 공감 수이며 실제 부작용 빈도가 아닙니다.</small>
-</div>
 <p><a class="btn ghost" href="../">다른 카드 보기</a> <a class="btn ghost" href="../../about/#report">내용이 틀렸어요</a></p>
 <div class="box more"><b>더 읽을거리</b> — 같은 의사가 쓰는 <a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 「신경과 전문의의 건강노트」</a>와 <a href="{INSTA}" target="_blank" rel="noopener">인스타그램 @neuro.md.kr</a>에서 증상과 약 이야기를 더 볼 수 있어요.</div>
 {ad_slot()}
@@ -589,7 +585,6 @@ privacy = f"""
 <p>편하게 쓰도록 아래 두 가지를 <b>여러분의 브라우저 안</b>(로컬 저장소)에만 적어 둡니다. 운영자 서버로 보내지 않으며, 운영자는 볼 수 없습니다.</p>
 <ul class="steps">
 <li><b>글씨 크기</b> — 오른쪽 위 가가 버튼으로 고른 크기</li>
-<li><b>‘나도 그랬어요’를 누른 카드</b> — 같은 기기에서 두 번 세지 않기 위한 표시</li>
 <li><b>가족 약 지갑에 적은 내용</b> — 사람 이름(예: 어머니), 약 이름·성분, 먹는 때, 메모. 약 이름 자료와 겹치는 약 확인 자료는 GitHub Pages에서 받아 와 <b>기기 안에서</b> 비교하며, 적은 내용을 밖으로 보내지 않습니다.</li>
 </ul>
 <p>브라우저 설정에서 이 사이트의 데이터(사이트 데이터, 쿠키 및 사이트 데이터)를 지우면 함께 지워집니다.</p>
@@ -611,7 +606,7 @@ privacy = f"""
 <h2>8. 상담·질문</h2>
 <p>램플릿은 개별 건강 상담이나 질문을 받지 않습니다. 내 몸에 대한 판단은 진료실에서 의사와 함께 하세요.</p>
 <h2>9. 바뀌는 경우</h2>
-<p>모으는 정보가 생기면(예: ‘나도 그랬어요’ 수를 서버에서 합산) 시작하기 전에 이 방침을 고치고, 바뀐 내용과 시행일을 이 페이지 맨 위에 적습니다.</p>
+<p>모으는 정보가 생기면(예: 방문 통계를 넣거나 이용자 의견을 서버에 모으기) 시작하기 전에 이 방침을 고치고, 바뀐 내용과 시행일을 이 페이지 맨 위에 적습니다.</p>
 </div>
 """
 page("privacy", "개인정보처리방침", privacy, desc="lamplit.kr은 회원 가입·로그인·방문 통계가 없고 개인정보를 모으지 않습니다. 기기에 남는 것과 외부 서비스를 안내합니다.")
@@ -621,7 +616,7 @@ page("privacy", "개인정보처리방침", privacy, desc="lamplit.kr은 회원 
 about = f"""
 <h1>만든 사람과 원칙</h1>
 <div class="box" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
-<img src="../assets/kim-kyoungwoo.jpg" alt="신경과 전문의 김경우 (그림)" width="200" height="199" style="border-radius:12px;max-width:100%;height:auto">
+<img src="../assets/kim-kyoungwoo.jpg" alt="신경과 전문의 김경우 (그림)" width="200" height="200" style="border-radius:12px;max-width:100%;height:auto">
 <div style="flex:1;min-width:240px">
 <p style="margin-top:0;font-size:1.25rem"><b>신경과 전문의 김경우</b></p>
 <p>램플릿의 모든 설명 카드와 약 정보를 직접 쓰고 감수합니다. 진료실에서 다 못 한 설명을, 집에서 큰 글씨로 다시 볼 수 있게 만들고 있습니다.</p>
@@ -629,12 +624,12 @@ about = f"""
 </div>
 <h2>어떤 일을 해 왔나요</h2>
 <ul>
-<li>한림대학교 성심병원 신경과 수련, 신경과 전문의</li>
-<li>한림대학교 대학원 석사</li>
-<li>국군양주병원 신경과 과장(군의관)</li>
-<li>연세대학교 세브란스병원 신경과 전임의 (세부 전공: 말초신경·근육 질환)</li>
-<li>연세대학교 의과대학 신경과학교실 외래조교수</li>
 <li>2019년부터 서울의 종합병원 신경과에서 진료하고 있습니다.</li>
+<li>연세대학교 의과대학 신경과학교실 외래조교수</li>
+<li>연세대학교 세브란스병원 신경과 전임의 (세부 전공: 말초신경·근육 질환)</li>
+<li>국군양주병원 신경과 과장(군의관)</li>
+<li>한림대학교 대학원 석사</li>
+<li>한림대학교 성심병원 신경과 수련, 신경과 전문의</li>
 </ul>
 <h2>주로 보는 증상</h2>
 <p>두통·편두통, 어지럼증, 손발저림, 건망증·치매, 손떨림·파킨슨병, 뇌졸중, 안면마비, 뇌전증·실신</p>
@@ -653,23 +648,9 @@ about = f"""
 {item(BLOG, "📝 네이버 블로그", "「신경과 전문의의 건강노트」 (필명 신경노트)", ext=True)}
 {item(INSTA, "📷 인스타그램 @neuro.md.kr", "그림 카드로 보는 신경과·약 이야기", ext=True)}
 </div>
-<h2>세 가지 약속</h2>
-<ol>
-<li><b>출처가 보인다.</b> 모든 페이지에 출처·감수자·날짜를 적습니다.</li>
-<li><b>누구나 쓴다.</b> 큰 글씨, 세 번 누르기 안에 답.</li>
-<li><b>매일 올 이유가 있다.</b> 내 약, 오늘의 한 가지, 나도 그랬어요.</li>
-</ol>
-<h2>하지 않는 것</h2>
-<ul>
-<li>개별 진료 상담, 병원 소개·예약 연결</li>
-</ul>
-<h2 id="credits">사진 출처</h2>
-<ul>
-<li>첫 화면 표지, 약통, 펜라이트 그림: AI 생성 이미지</li>
-<li>아이콘: Lucide (ISC 라이선스)</li>
-</ul>
 <h2 id="report">내용이 틀렸을 때</h2>
 <div class="slot">오류 알리기 창구 자리 (이메일 또는 양식 — 준비 중)</div>
+<p id="credits" style="margin-top:40px;font-size:.85rem;color:var(--quiet)">그림: 첫 화면 표지·약통·펜라이트·프로필은 AI 생성 이미지 · 아이콘: Lucide (ISC 라이선스)</p>
 """
 page("about", "만든 사람과 원칙", about)
 
