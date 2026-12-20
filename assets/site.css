@@ -265,6 +265,7 @@ article.res .prose p{margin:0 0 14px}
  --lift-hi:0 2px 2px rgba(35,32,28,.06),0 6px 10px rgba(35,32,28,.08),0 16px 30px rgba(35,32,28,.12),0 30px 56px -16px rgba(35,32,28,.22)}
 .index{row-gap:20px;column-gap:24px}
 .index li a,.index li:nth-child(-n+3) a,.index.two li:nth-child(-n+2) a{border:1px solid #ece6db;border-top:3px solid var(--accent);background:#fff;padding:22px 22px 20px;box-shadow:var(--lift);transition:transform .35s var(--m-ease,ease),box-shadow .35s var(--m-ease,ease)}
+.index li{display:flex}.index li a{flex:1;align-content:start}
 .index a:hover,.index a:focus{padding-left:22px;transform:translateY(-4px);box-shadow:var(--lift-hi)}
 .card,a.path{box-shadow:var(--lift);border-color:#ece6db;transition:transform .35s var(--m-ease,ease),box-shadow .35s var(--m-ease,ease)}
 a.card:hover,a.card:focus,a.path:hover{transform:translateY(-4px);box-shadow:var(--lift-hi)}
