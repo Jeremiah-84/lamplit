@@ -49,13 +49,30 @@
       var r = find(input.value);
       hits.innerHTML = r.slice(0, 6).map(function (c) {
         return '<li><a href="' + base + 'cards/' + c.slug + '/"><b>' + c.short + ' 카드</b> · ' + c.title + '</a></li>';
-      }).join('') || (input.value.trim() ? '<li><a href="' + base + 'cards/">맞는 카드가 없어요. 카드 전체 보기 →</a></li>' : '');
+      }).join('') || (input.value.trim() ? '<li><a href="' + base + 'cards/">맞는 카드가 없어요. 카드 전체 보기 →</a></li>' +
+        '<li><a href="https://jeremiah-84.github.io/drug-adr/portal/drug.html">약 이름이라면 약 사전에서 찾아보기 →</a></li>' : '');
     });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var r = find(input.value);
       location.href = base + 'cards/' + (r.length ? r[0].slug + '/' : '');
     });
+  }
+
+  // 오늘의 약 이야기: 약의 역사 자료에서 날마다 한 편 (한국 날짜 기준)
+  var today = document.getElementById('today');
+  if (today && window.fetch) {
+    fetch(today.getAttribute('data-src')).then(function (r) { return r.json(); }).then(function (d) {
+      var list = (d.drugs || []).filter(function (x) { return x.bg && x.bg.length; });
+      if (!list.length) return;
+      var day = Math.floor((Date.now() + 9 * 3600e3) / 86400e3);
+      var x = list[day % list.length];
+      var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+      today.innerHTML = '<span class="yr">' + x.y + '년</span><b class="nm">' + esc(x.ko) + '</b> <small>' + esc(x.when || '') + '</small>' +
+        '<p>' + esc(x.bg[0]) + '</p>' +
+        '<a class="btn ghost" href="find/history/?id=' + encodeURIComponent(x.id) + '">이 약 이야기 더 보기</a> ' +
+        '<a class="btn ghost" href="find/history/">약의 역사 전체</a>';
+    }).catch(function () {});
   }
 
   // '나도 그랬어요': 지금은 이 기기에만 기억. 공감 수 집계(서버)는 다음 단계
