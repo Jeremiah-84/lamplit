@@ -11,7 +11,7 @@ a.skip:focus{width:auto;height:auto;clip:auto;clip-path:none;left:8px;top:8px;ba
 header.top{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
 .top .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .logo{font-weight:800;font-size:1.15rem;text-decoration:none;margin-right:auto;min-height:48px;display:flex;align-items:center}
-.logo span{color:var(--accent);margin-left:.3em}
+.logo span{color:var(--accent)}
 nav.main{display:flex;gap:4px;flex-wrap:wrap}
 nav.main a{min-height:48px;display:flex;align-items:center;padding:0 12px;border-radius:10px;text-decoration:none;font-weight:600}
 nav.main a[aria-current="page"]{background:var(--accent-soft)}
@@ -83,7 +83,6 @@ a.histcard span{display:block;padding:16px 20px;color:#d7dcda}
 a.histcard b{display:block;color:#fff;font-size:1.15rem;margin-bottom:4px}
 a.histcard em{display:block;font-style:normal;font-weight:700;color:#f3c76b;margin-top:8px}
 a.histcard:hover,a.histcard:focus{outline:3px solid var(--accent)}
-.histframe{display:block;width:100%;height:85vh;min-height:560px;border:1px solid var(--line);border-radius:12px;background:#111;margin-top:12px}
 .today .yr{display:inline-block;font-weight:800;color:#7a4f06;background:var(--accent-soft);border-radius:8px;padding:0 10px;margin-right:8px}
 .today b.nm{font-size:1.2rem}
 .today p{margin:10px 0}
@@ -148,7 +147,7 @@ a.path b{margin-top:2px}
 
 /* 큰 장면: 약의 역사 그림이 화면에 머물며 커진다 (PC, 움직임 허용일 때만) */
 @media (min-width:861px) and (prefers-reduced-motion:no-preference){
- .js .story[data-pin]{height:250vh;padding:0!important}
+ .js .story[data-pin]{height:300vh;padding:0!important}
  .js .story__stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
  .js .story__stick>.wrap{width:100%}
  .js .story__grid{grid-template-columns:minmax(0,1fr);gap:24px}
@@ -161,3 +160,6 @@ a.path b{margin-top:2px}
 .home #paths h2,.home #cards .lead,.home #more .lead{margin-bottom:56px}
 .home #family h2{margin-bottom:40px}
 @media (max-width:860px){.home #paths h2,.home #cards .lead,.home #more .lead,.home #family h2{margin-bottom:40px}}
+.hero__pic img{border-radius:16px}
+.hero__pic figcaption{font-size:.8rem;color:var(--quiet);margin-top:8px;text-align:right}
+@media (max-width:860px){.hero__pic{max-width:300px}}

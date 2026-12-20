@@ -27,8 +27,8 @@ def icon(n, cls="ic"):
 
 
 CARDS = json.load(open(os.path.join(ROOT, "tools", "cards.json"), encoding="utf-8"))
-CAT_ICON = {"약 먹는 법": "clock", "신경과 증상": "brain", "신경과 약": "pill", "만성질환 약": "pill-bottle", "노인·가족": "users", "검사·진료": "scan-line"}
-CATS = ["약 먹는 법", "신경과 증상", "신경과 약", "만성질환 약", "노인·가족", "검사·진료"]
+CAT_ICON = {"약 먹는 법": "clock", "신경과 증상": "brain", "신경과 약": "pill", "만성질환 약": "pill-bottle", "어르신·가족": "users", "검사·진료": "scan-line"}
+CATS = ["약 먹는 법", "신경과 증상", "신경과 약", "만성질환 약", "어르신·가족", "검사·진료"]
 
 NAV = [("find", "찾기"), ("my", "내 약"), ("share", "나누기"), ("pro", "의료진")]
 
@@ -64,7 +64,7 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
 <body>
 <a class="skip" href="#main">본문으로 바로 가기</a>
 <header class="top"><div class="wrap">
-<a class="logo" href="{base or './'}">램플릿 <span>Lamplit</span></a>
+<a class="logo" href="{base or './'}" aria-label="램플릿 Lamplit 처음으로"><span>Lamplit</span></a>
 <nav class="main" aria-label="주 메뉴">{nav}</nav>
 <button class="sizebtn" type="button" aria-label="글씨 크기 바꾸기">가<b>가</b></button>
 </div></header>
@@ -141,7 +141,7 @@ home = f"""
 <p class="actions"><a class="btn" href="cards/">설명 카드 찾기</a><a class="btn ghost" href="find/">약 찾아보기</a></p>
 </div>
 </div>
-<figure class="hero__pic" data-part><img src="assets/lamp.svg" alt="불이 켜진 등불 그림" width="520" height="700"></figure>
+<figure class="hero__pic" data-part><img src="assets/hero-doctor-patient.jpg" alt="병원 복도에서 의사가 태블릿을 비추며 할머니 환자에게 설명하는 모습" width="572" height="953"><figcaption>AI 생성 이미지</figcaption></figure>
 </div>
 </section>
 
@@ -216,7 +216,7 @@ home = f"""
 <p>처방 화면 옆에서 쓰는 약 부작용 확장프로그램, 급여체크, 진료실 모니터로 보여 주는 설명 카드를 따로 모아 두었습니다.</p>
 <p class="actions"><a class="btn" href="pro/">의료진 영역으로</a></p>
 </div>
-<figure class="split__pic" data-reveal="up"><img src="assets/stethoscope.webp" alt="청진기" width="1200" height="805" loading="lazy"></figure>
+<figure class="split__pic" data-reveal="up"><img src="assets/penlight.webp" alt="신경과 진찰에 쓰는 펜라이트" width="960" height="720" loading="lazy"></figure>
 </div>
 </section>
 
@@ -263,16 +263,96 @@ find = f"""
 page("find", "찾기", find, cur="find", cards_js=True)
 
 # ---------- 약 이야기 (약의 역사) ----------
+# drug-adr 포털의 약의 역사 페이지(tools/history/)를 램플릿 머리·꼬리 안으로 옮겨 그림.
+# 자료(json)는 drug-adr가 매월 갱신하는 것을 그대로 불러옴. 새로 바꾸려면 tools/history/ 세 파일을 다시 복사.
+import re as _re
+_HD = os.path.join(ROOT, "tools", "history")
+def _rd(n):
+    with open(os.path.join(_HD, n), encoding="utf-8") as f:
+        return f.read()
+
+def _blocks(css):
+    """CSS를 (머리말, 본문) 블록 목록으로 나눔 (한 단계 @media 중첩까지)."""
+    out, i, n = [], 0, len(css)
+    while i < n:
+        j = css.find("{", i)
+        if j < 0:
+            break
+        head = css[i:j].strip()
+        depth, k = 1, j + 1
+        while k < n and depth:
+            if css[k] == "{": depth += 1
+            elif css[k] == "}": depth -= 1
+            k += 1
+        out.append((head, css[j + 1:k - 1]))
+        i = k
+    return out
+
+def _scope(css, pre=".hist"):
+    css = _re.sub(r"/\*.*?\*/", "", css, flags=_re.S)
+    css = _re.sub(r"@import[^;]*;", "", css)
+    res = []
+    for head, body in _blocks(css):
+        if head.startswith("@media"):
+            if "prefers-color-scheme" in head:
+                continue
+            res.append(head + "{" + _scope(body, pre) + "}")
+        elif head.startswith("@"):
+            res.append(head + "{" + body + "}")
+        else:
+            sels = []
+            for s in head.split(","):
+                s = s.strip()
+                if not s:
+                    continue
+                if _re.match(r"^(:root|html|body)\b", s):
+                    s = pre + _re.sub(r"^(:root|html|body)(:not\([^)]*\))?", "", s)
+                else:
+                    s = pre + " " + s
+                sels.append(s)
+            body = _re.sub(r"font-family:[^;}]*;?", "", body)
+            res.append(",".join(sels) + "{" + body + "}")
+    return "".join(res)
+
+_src = _rd("history.html")
+_style = _re.search(r"<style>(.*?)</style>", _src, _re.S).group(1)
+_style = "".join(h + "{" + b + "}" for h, b in _blocks(_re.sub(r"/\*.*?\*/", "", _style, flags=_re.S)) if "prefers-color-scheme" not in h)
+_main = _re.search(r"<main><div class=\"wrap\">(.*?)</div></main>", _src, _re.S).group(1)
+_sheet = _re.search(r"(<div id=\"sheetRoot\">.*?)\s*<script src=\"portal.js\">", _src, _re.S).group(1)
+_js = _re.search(r"<script src=\"portal.js\"></script>\s*<script>(.*?)</script>", _src, _re.S).group(1)
+_js = _js.replace("href=\"drug.html?id=", f"target=\"_blank\" rel=\"noopener\" href=\"{P}portal/drug.html?id=")
+_js = _js.replace("fetch('history.json')", f"fetch('{P}portal/history.json')")
+_pjs = _rd("portal.js")
+_ic = _re.search(r"const IC=\{.*?\n\};", _pjs, _re.S).group(0)
+_shim = f"""(function(){{
+{_ic}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));
+const icon=(n,c='i')=>`<svg class="${{c}}" viewBox="0 0 24 24" aria-hidden="true">${{IC[n]||''}}</svg>`;
+document.querySelectorAll('.hist i[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i));
+const norm=s=>String(s).toLowerCase().replace(/[\\s\\-·()（）]/g,'');
+window.Portal={{DATA:'{P}data/',esc,norm,icon}};
+}})();"""
+with open(os.path.join(ROOT, "find", "history", "history.css"), "w", encoding="utf-8") as f:
+    f.write("/* 자동 생성: tools/build.py가 tools/history/portal.css를 .hist 안으로 가둔 것 */\n" + _scope(_rd("portal.css")) + "\n" + _style)
+
 history_page = f"""
 <div class="crumb"><a href="../">찾기</a> › 약 이야기</div>
 <h1>약의 역사, 허가일로 따라가기</h1>
-<p class="lead">점 하나가 약 하나예요. 큰 점은 세계에서 처음 허가·출시된 해, 작은 점은 국내 허가 기록입니다. 점을 누르면 개발 배경과 그 시절 이야기가 나와요.</p>
-<p><a class="btn" href="{P}portal/history.html" id="histopen" target="_blank" rel="noopener">새 창에서 크게 보기</a></p>
-<iframe id="histframe" class="histframe" src="{P}portal/history.html" title="약의 역사 타임라인" loading="lazy"></iframe>
-<div class="box src">출처: 식약처 의약품 제품 허가 목록(국내 첫 허가일), 세계 허가·출시 연도는 공개 자료 정리 · 감수 중</div>
-<script>(function(){{var id=new URLSearchParams(location.search).get('id');if(id&&/^[a-z0-9-]+$/.test(id)){{var u='{P}portal/history.html#'+id;document.getElementById('histframe').src=u;document.getElementById('histopen').href=u;}}}})();</script>
+<p class="lead">지금 우리가 먹는 약들이 언제, 어떤 계기로 세상에 나왔는지 시간 순서로 모았어요. 점 하나가 약 하나이고, 점을 누르면 개발 배경과 그 시절 이야기가 나와요.</p>
+<div class="hist">
+{_main}
+</div>
+<div class="hist">{_sheet}</div>
+<script>
+// ?id=약이름 으로 들어오면 그 약을 바로 엶
+(function(){{var id=new URLSearchParams(location.search).get('id');if(id&&/^[a-z0-9-]+$/.test(id)&&!location.hash)history.replaceState(null,'',location.pathname+location.search+'#'+id)}})();
+{_shim}
+</script>
+<script>{_js}</script>
 """
-page("find/history", "약 이야기 · 약의 역사", history_page, cur="find", desc="아스피린부터 최신 약까지, 우리가 먹는 약이 언제 어떻게 세상에 나왔는지 허가일 순서로 살펴보세요.")
+page("find/history", "약 이야기 · 약의 역사", history_page, cur="find",
+     desc="아스피린부터 최신 약까지, 우리가 먹는 약이 언제 어떻게 세상에 나왔는지 허가일 순서로 살펴보세요.",
+     extra_head='<link rel="stylesheet" href="history.css">\n')
 
 # ---------- 설명 카드 목록 ----------
 cards = f"""
@@ -420,7 +500,7 @@ about = f"""
 <h2 id="credits">사진 출처</h2>
 <ul>
 <li>약통 사진: <a href="https://commons.wikimedia.org/wiki/File:Pill_Organizer_With_Vitamins_And_Medicines.jpg" target="_blank" rel="noopener">Stevepb</a>, 위키미디어 공용 (CC0)</li>
-<li>청진기 사진: <a href="https://commons.wikimedia.org/wiki/File:Black_Stethoscope.jpg" target="_blank" rel="noopener">~riley</a>, 위키미디어 공용 (CC BY-SA 3.0, 크기만 줄임)</li>
+<li>펜라이트 사진: <a href="https://commons.wikimedia.org/wiki/File:Red_penlight.jpg" target="_blank" rel="noopener">Karl Weihmann</a>, 위키미디어 공용 (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ko" target="_blank" rel="noopener">CC BY-SA 4.0</a>, 파일 형식만 바꿈)</li>
 <li>아이콘: Lucide (ISC 라이선스)</li>
 </ul>
 <h2 id="report">내용이 틀렸을 때</h2>

@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>약의 역사 · 약 바로알기</title>
+<meta name="description" content="아스피린부터 비만 치료제까지, 우리가 먹는 약이 언제 어떻게 세상에 나왔는지 허가일 순서로 살펴보세요.">
+<meta name="theme-color" content="#0e7a63">
+<link rel="icon" href="../icon-192.png">
+<link rel="stylesheet" href="portal.css">
+<style>
+:root{--c-pain:#c8434f;--c-inf:#2f6aa3;--c-cv:#c25a12;--c-neuro:#7a4fc0;--c-meta:#0e7a63;--c-onc:#a87a00;--c-gi:#0f8496;--c-etc:#6b7571}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--c-pain:#f0848d;--c-inf:#8ab8e6;--c-cv:#f0a060;--c-neuro:#b99cf0;--c-meta:#4cc9a6;--c-onc:#e3bd52;--c-gi:#5fc9d9;--c-etc:#a4aeaa}}
+:root[data-theme="dark"]{--c-pain:#f0848d;--c-inf:#8ab8e6;--c-cv:#f0a060;--c-neuro:#b99cf0;--c-meta:#4cc9a6;--c-onc:#e3bd52;--c-gi:#5fc9d9;--c-etc:#a4aeaa}
+
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cats button{font:inherit;font-size:.84rem;font-weight:500;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer}
+.cats button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.cats button[aria-pressed="false"]{color:var(--muted);background:var(--bg2)}
+.cats button[aria-pressed="false"] i{background:none;box-shadow:inset 0 0 0 1.5px var(--c)}
+
+/* 점 타임라인 (histography 방식): 늘 어두운 무대 위에 약 하나가 점 하나 */
+.stage{--s-bg:#0a0f0e;--s-ink:#e9f0ed;--s-muted:#8b9a95;--s-line:rgba(233,240,237,.14);
+  --c-pain:#f0848d;--c-inf:#8ab8e6;--c-cv:#f0a060;--c-neuro:#b99cf0;--c-meta:#4cc9a6;--c-onc:#e3bd52;--c-gi:#5fc9d9;--c-etc:#b4bdb9;
+  position:relative;border-radius:var(--radius);overflow:hidden;color:var(--s-ink);user-select:none;-webkit-user-select:none;
+  background:radial-gradient(120% 90% at 50% 110%,#12302a 0,transparent 60%),var(--s-bg);box-shadow:var(--shadow-lg)}
+.plot{position:relative;height:420px;touch-action:pan-y;cursor:grab;overflow:hidden;overflow:clip}
+.plot.drag{cursor:grabbing}
+@media (max-width:640px){.plot{height:380px}}
+.plot canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.plot.hit{cursor:pointer}
+.era{position:absolute;top:0;bottom:0;border-left:1px dashed var(--s-line);pointer-events:none}
+.era span{position:absolute;top:48px;left:10px;font-size:.74rem;font-weight:600;color:var(--s-muted);white-space:nowrap;letter-spacing:.01em}
+.base{position:absolute;left:0;right:0;bottom:44px;height:1px;background:var(--s-line)}
+.tick{position:absolute;bottom:0;height:44px;transform:translateX(-50%);font-size:.72rem;color:var(--s-muted);font-variant-numeric:tabular-nums;pointer-events:none;padding-top:14px}
+.tick::before{content:"";position:absolute;left:50%;top:0;width:1px;height:6px;background:var(--s-line)}
+.pt{position:absolute;left:-13px;bottom:-13px;width:26px;height:26px;z-index:2;border:0;padding:0;background:none;cursor:pointer;will-change:transform;border-radius:50%}
+.pt i{position:absolute;left:5px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--s-bg);transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .25s,opacity .3s}
+.pt b{position:absolute;left:26px;top:3px;font-size:.76rem;font-weight:600;white-space:nowrap;color:var(--s-ink);opacity:0;transition:opacity .25s;pointer-events:none}
+.labels .pt b{opacity:1;background:rgba(10,15,14,.82);padding:0 6px;border-radius:6px;top:2px}
+.pt:hover i,.pt:focus-visible i,.pt.on i{transform:scale(1.5);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent),0 0 18px var(--c)}
+.pt:focus-visible{outline:none}
+.plot.hov .pt:not(:hover):not(.on) i{opacity:.35}
+.pt.off{pointer-events:none}.pt.off i{opacity:.08!important;transform:scale(.6)}.pt.off b{opacity:0!important}
+.pt.in i{animation:pop .6s cubic-bezier(.2,.9,.3,1.3) both;animation-delay:var(--d)}
+@keyframes pop{from{transform:translateY(30px) scale(0);opacity:0}}
+.evm{position:absolute;bottom:39px;width:10px;height:10px;margin-left:-5px;rotate:45deg;background:var(--s-ink);opacity:.55;border:0;padding:0;cursor:pointer;transition:opacity .2s,transform .2s}
+.evm:hover,.evm:focus-visible{opacity:1;transform:scale(1.3);outline:none}
+.tip{position:absolute;z-index:5;pointer-events:none;min-width:150px;max-width:240px;padding:10px 12px;border-radius:12px;background:rgba(18,26,24,.94);border:1px solid var(--s-line);box-shadow:0 10px 30px rgba(0,0,0,.4);font-size:.82rem;line-height:1.45;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+.tip.show{opacity:1;transform:none}
+.tip b{display:block;font-size:.98rem;color:var(--s-ink)}
+.tip small{color:var(--s-muted)}.tip small.br{display:block;color:inherit;opacity:.9;margin:2px 0}
+.tip .cat{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--c);font-size:.76rem}
+.tip .cat::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.zoom{position:absolute;right:12px;top:10px;display:flex;gap:6px;z-index:4}
+.zoom button{width:32px;height:32px;border-radius:10px;border:1px solid var(--s-line);background:rgba(255,255,255,.04);color:var(--s-ink);font:inherit;font-size:1.05rem;cursor:pointer;display:grid;place-items:center}
+.zoom button:hover{background:rgba(255,255,255,.1)}
+.zoom .fit{width:auto;padding:0 10px;font-size:.78rem;font-weight:600}
+.range{position:absolute;left:14px;top:14px;font-size:.78rem;font-weight:700;color:var(--s-ink);font-variant-numeric:tabular-nums;z-index:4;pointer-events:none}
+/* 찾기 */
+.find{position:absolute;left:50%;top:9px;transform:translateX(-50%);z-index:6;width:min(320px,calc(100% - 300px))}
+.find svg{position:absolute;left:11px;top:9px;width:16px;height:16px;stroke:var(--s-muted);fill:none;stroke-width:2;pointer-events:none}
+.find input{width:100%;height:34px;border-radius:10px;border:1px solid var(--s-line);background:rgba(255,255,255,.06);color:var(--s-ink);font:inherit;font-size:.88rem;padding:0 12px 0 34px;outline:none;transition:background .2s,border-color .2s}
+.find input::placeholder{color:var(--s-muted)}
+.find input:focus{background:rgba(255,255,255,.1);border-color:rgba(76,201,166,.6)}
+.fsugg{position:absolute;left:0;right:0;top:40px;background:rgba(16,23,21,.97);border:1px solid var(--s-line);border-radius:12px;padding:4px;box-shadow:0 16px 40px rgba(0,0,0,.5);max-height:300px;overflow:auto}
+.fsugg button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;color:var(--s-ink);font:inherit;font-size:.86rem;padding:8px 10px;border-radius:8px;cursor:pointer}
+.fsugg button.on,.fsugg button:hover{background:rgba(255,255,255,.08)}
+.fsugg i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.fsugg i.sm{width:5px;height:5px;margin:0 2px;background:#cfd8d4}
+.fsugg small{margin-left:auto;color:var(--s-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fsugg .none{padding:10px;color:var(--s-muted);font-size:.84rem}
+@media (max-width:640px){.find{left:14px;right:14px;top:50px;transform:none;width:auto}.stage .era span{top:96px}}
+.zoom button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+/* 전체 화면 */
+.stage.fs{position:fixed;inset:0;z-index:30;border-radius:0}
+.stage.fs .plot{height:calc(100vh - 47px);height:calc(100dvh - 47px)}
+body.fsmode{overflow:hidden}
+/* 아래 전체 미리보기 막대: 끌어서 이동, 양 끝을 끌어 확대 */
+.brush{position:relative;height:46px;border-top:1px solid var(--s-line);background:rgba(255,255,255,.02);touch-action:none;cursor:pointer}
+.brush .m{position:absolute;bottom:10px;width:3px;margin-left:-1.5px;border-radius:2px;background:var(--c);opacity:.8}
+.brush .win{position:absolute;top:4px;bottom:4px;border-radius:8px;border:1.5px solid rgba(233,240,237,.55);background:rgba(233,240,237,.07);cursor:grab}
+.brush .win::before,.brush .win::after{content:"";position:absolute;top:50%;width:4px;height:16px;margin-top:-8px;border-radius:2px;background:rgba(233,240,237,.7)}
+.brush .win::before{left:3px}.brush .win::after{right:3px}
+.brush .yl{position:absolute;top:4px;font-size:.66rem;color:var(--s-muted);transform:translateX(-50%);pointer-events:none}
+.tl-hint{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.84rem;margin:10px 2px 0}
+.tl-hint svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){.pt i,.tip{transition:none}.pt.in i{animation:none}}
+
+/* 상세 창 사진 */
+.media{margin-top:18px}
+.media .main{display:block;border-radius:12px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.media .main img{display:block;width:100%;max-height:260px;object-fit:contain;background:#fff}
+.media .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.media .thumbs button{padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;height:70px}
+.media .thumbs button[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
+.media .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.media .cap{color:var(--muted);font-size:.8rem;margin-top:6px;line-height:1.5}
+.media .cap a{color:var(--muted)}
+.mini .brief{margin:14px 0 0;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.mini .brief small{color:var(--muted);font-size:.8rem;margin-top:6px}.mini .brief p{margin:0;color:var(--ink2);font-size:.95rem;line-height:1.7;border-left:2px solid var(--line2);padding-left:10px}
+.mini .lead2{color:var(--ink2);font-size:.95rem;margin:14px 0 0}
+/* 세로 목록 */
+.list{display:flex;flex-direction:column;margin-top:8px}
+.decade{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.decade>h3{margin:2px 0 0;font-size:1.05rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.decade .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.item{display:flex;flex-direction:column;gap:2px;text-align:left;font:inherit;padding:14px 16px;border-radius:14px;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--paper);color:var(--ink);cursor:pointer;transition:box-shadow .15s,transform .15s}
+.item:hover{box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.item b{font-size:1rem;letter-spacing:-.02em}
+.item span{color:var(--muted);font-size:.84rem}
+.item .yr{font-variant-numeric:tabular-nums;color:var(--c);font-weight:700;font-size:.82rem}
+.item.evi{border-left-color:var(--ink2);background:var(--bg2);cursor:default}
+@media (max-width:560px){.decade{grid-template-columns:1fr;gap:8px}}
+
+/* 상세 */
+.sheet-bg{position:fixed;inset:0;background:rgba(8,14,12,.36);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(480px,100%);background:var(--paper);border-left:1px solid var(--line);box-shadow:var(--shadow-lg);z-index:41;transform:translateX(102%);transition:transform .25s ease;overflow-y:auto;overscroll-behavior:contain}
+.open .sheet{transform:none}.open .sheet-bg{opacity:1;pointer-events:auto}
+@media (max-width:640px){.sheet{top:auto;left:0;width:100%;max-height:86vh;border-left:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;transform:translateY(102%)}}
+.sheet .in{padding:24px 24px 40px}
+.sheet .x{position:sticky;top:0;float:right;margin:-8px -8px 0 0;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink2);font-size:1.2rem;cursor:pointer;z-index:1}
+.sheet h2{font-size:1.5rem;margin:8px 0 0}
+.sheet .en{color:var(--muted);font-size:.92rem}
+.sheet h3{font-size:.86rem;color:var(--muted);margin:22px 0 8px;font-weight:700}
+.sheet p{margin:0 0 10px;color:var(--ink2);font-size:.97rem}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.dates>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg2)}
+.dates small{display:block;color:var(--muted);font-size:.76rem;font-weight:700}
+.dates b{display:block;font-size:1.25rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.dates span{display:block;color:var(--muted);font-size:.8rem;line-height:1.45;margin-top:2px}
+.dates a{font-size:.8rem}
+.gapline{grid-column:1/-1;color:var(--muted);font-size:.84rem;text-align:center;padding:0;border:0!important;background:none!important}
+.links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.links a{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;text-decoration:none}
+.links a:hover{text-decoration:underline}
+.links svg{width:15px;height:15px}
+.sheet .fine{color:var(--muted);font-size:.8rem;margin-top:6px}
+.tagc{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+</style>
+</head>
+<body data-page="history" data-base="">
+<section class="page-head"><div class="wrap">
+  <div class="crumb"><a href="index.html">홈</a> / 약의 역사</div>
+  <h1>약의 역사, 허가일로 따라가기</h1>
+  <p class="lead" style="margin-bottom:0">지금 우리가 먹는 약들이 언제, 어떤 계기로 세상에 나왔는지 시간 순서로 모았어요. 약을 누르면 개발 배경과 그 시절 이야기, 당시 신문을 찾아볼 수 있는 링크가 나와요.</p>
+</div></section>
+
+<main><div class="wrap">
+  <p class="note"><i data-i="info"></i><span><span class="tag draft">감수 중</span> 세계 허가·출시 연도와 개발 배경은 널리 알려진 사실을 출처와 함께 정리한 초안이에요. 국내 허가 기록은 식약처 의약품 제품 허가 목록에서 그 성분이 든 품목 중 가장 이른 허가일(취소 품목 포함, 수출용 제외)이에요.</span></p>
+
+  <div class="section" style="margin-top:28px">
+    <div class="ctrl">
+      <span style="color:var(--muted);font-size:.9rem">점 하나가 약 하나예요 · 큰 점은 세계 첫 허가·출시 해, 작은 점은 국내 허가 기록 해</span>
+      <div class="cats" id="cats" aria-label="분야"></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="range" id="range"></div>
+      <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fq" type="search" placeholder="약 이름 찾기" autocomplete="off" aria-label="타임라인에서 약 찾기"><div class="fsugg" id="fsugg" hidden></div></div>
+      <div class="zoom"><button type="button" id="zIn" aria-label="확대">+</button><button type="button" id="zOut" aria-label="축소">−</button><button type="button" class="fit" id="zFit">전체</button><button type="button" class="fit" id="zFs" aria-pressed="false" aria-label="전체 화면"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+      <div class="plot" id="plot" aria-label="약의 역사 타임라인"></div>
+      <div class="brush" id="brush" aria-hidden="true"></div>
+      <div class="tip" id="tip" role="status"></div>
+    </div>
+    <p class="tl-hint"><i data-i="info"></i><span id="hint">큰 점은 이야기가 있는 약 38개, 작은 점은 약 사전의 나머지 성분이에요(작은 점은 국내 허가 기록 연도). 마우스를 올리면 이름이, 누르면 자세한 내용이 나와요. 끌어서 휙 밀면 미끄러지듯 움직이고, + 버튼·Ctrl+휠·두 손가락으로 확대해요. 전체 화면에서는 휠만으로 확대돼요.</span></p>
+  </div>
+
+  <div class="section">
+    <div class="sec-head"><div><span class="eyebrow"><i data-i="book"></i>연대별로 보기</span><h2>시대별 약 목록</h2></div></div>
+    <div class="list" id="list"></div>
+  </div>
+
+  <div class="section">
+    <div class="card" style="color:var(--ink2);font-size:.92rem">
+      <b style="display:block;margin-bottom:6px;color:var(--ink)">이 페이지의 자료</b>
+      세계 연도는 약마다 적은 출처(노벨상 공식 누리집, 위키백과 영문판과 그 인용 문헌)를 따랐어요. 처음 허가된 나라와 기준(첫 환자 치료, 출시, 허가)이 약마다 달라 함께 적었어요.
+      국내 허가 기록은 식품의약품안전처 의약품 제품 허가 목록(공공데이터포털)을 매월 받아 자동으로 계산해요. 회사 간 품목 양도나 재허가로 새 품목번호가 붙으면 예전 기록이 목록에 남지 않는 경우가 있어, 오래된 약일수록 실제 국내 도입보다 늦게 나올 수 있어요.
+      '당시 신문 찾아보기'는 신문사·포털의 기사 검색으로 연결될 뿐, 이 사이트가 기사 내용을 만들거나 고르지 않았어요.
+    </div>
+  </div>
+</div></main>
+
+<div id="sheetRoot">
+  <div class="sheet-bg" id="sheetBg"></div>
+  <aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sName" tabindex="-1"><div class="in" id="sheetIn"></div></aside>
+</div>
+
+<script src="portal.js"></script>
+<script>
+(function(){
+const {esc,icon}=Portal;
+const NO_DICT=new Set(['insulin','penicillin']);   // 약 사전(경구 위주)에 아직 없는 성분
+let H=null,KR={},BR={},cats={},sel=null,ALL=[],hovX=-1,hits=[];
+const $=id=>document.getElementById(id);
+const color=d=>`var(--c-${d.cat})`;
+const yearOf=d=>d.y;
+
+// ── 점 타임라인 ───────────────────────────────────────────
+const D0=1800,D1=2027,MINSPAN=12;           // 전체 범위와 가장 크게 확대했을 때 보이는 햇수
+let view={a:1815,b:2027},goal={a:1815,b:2027},pts=[],evs=[],W=0,PH=0,raf=0,last=0,vel=0,flyQ=[],fly=false,moreA=1,pulse=null,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const plot=$('plot'),brush=$('brush'),tip=$('tip'),stage=$('stage');
+const xOf=y=>(y-view.a)/(view.b-view.a)*W;
+const clampView=v=>{let s=Math.min(Math.max(v.b-v.a,MINSPAN),D1-D0),a=Math.min(Math.max(v.a,D0),D1-s);return{a,b:a+s}};
+function setGoal(v,now){goal=clampView(v);if(now||reduce)view={...goal};kick()}
+const ease=(c,t,k)=>{const d=t-c;if(Math.abs(d)>.25)busy=true;return Math.abs(d)<.05?t:c+d*k};
+function kick(){if(!raf)raf=requestAnimationFrame(step)}
+// 화면 갱신: 프레임 간격(dt)에 맞춘 지수 감속이라 기기 성능과 상관없이 같은 속도로 부드럽게 멈춤
+let busy=false;
+function step(ts){
+  raf=0;const dt=Math.min(.05,last?(ts-last)/1000:1/60);last=ts;
+  if(vel&&!drag){const s=vel*dt;goal=clampView({a:goal.a+s,b:goal.b+s});view={...goal};vel*=Math.exp(-dt*4);if(Math.abs(vel)*W/(goal.b-goal.a)<8||goal.a<=D0||goal.b>=D1)vel=0}   // 밀고 놓으면 관성으로 미끄러짐
+  const k=reduce?1:1-Math.exp(-dt*(fly?4.2:11)),da=goal.a-view.a,db=goal.b-view.b;
+  view.a+=da*k;view.b+=db*k;
+  const near=Math.abs(da)+Math.abs(db)<.004*(goal.b-goal.a);
+  if(near){view={...goal};if(flyQ.length){setGoal(flyQ.shift())}else if(fly){fly=false;arrived()}}
+  busy=false;layout(dt);
+  if(!near||vel||busy||flyQ.length)kick();else last=0;
+}
+function build(){
+  const items=H.drugs.slice().sort((a,b)=>a.y-b.y||a.cat.localeCompare(b.cat));
+  plot.innerHTML=H.eras.map((e,i)=>`<div class="era" data-era="${i}"><span>${esc(e.t)}</span></div>`).join('')+'<div class="base"></div><div id="ticks"></div><canvas id="cv"></canvas>'+
+    items.map((d,i)=>`<button type="button" class="pt in" data-id="${d.id}" style="--c:${color(d)};--d:${(i*22)}ms" aria-label="${esc(d.ko)}, ${d.y}년, ${esc(d.when)}"><i></i><b>${esc(d.ko)}</b></button>`).join('')+
+    H.events.map((e,i)=>`<button type="button" class="evm" data-ev="${i}" aria-label="${e.y}년 ${esc(e.t)}"></button>`).join('');
+  pts=[...plot.querySelectorAll('.pt')].map(el=>{const d=H.drugs.find(x=>x.id===el.dataset.id);return{el,d,cy:0,ty:0,lw:el.querySelector('b').offsetWidth||60}});
+  evs=[...plot.querySelectorAll('.evm')];
+  brush.innerHTML=H.drugs.map(d=>`<span class="m" style="--c:${color(d)};left:${(d.y-D0)/(D1-D0)*100}%;height:${10}px" data-c="${d.cat}"></span>`).join('')+
+    [1850,1900,1950,2000].map(y=>`<span class="yl" style="left:${(y-D0)/(D1-D0)*100}%">${y}</span>`).join('')+'<div class="win" id="win"></div>';
+  setTimeout(()=>pts.forEach(p=>p.el.classList.remove('in')),1600);
+  measure();
+}
+function measure(){W=plot.clientWidth;PH=plot.clientHeight;const c=$('cv');if(c){const r=devicePixelRatio||1;c.width=W*r;c.height=PH*r;c.getContext('2d').setTransform(r,0,0,r,0,0)}kick()}
+// 작은 점: 약 사전의 나머지 성분 (캔버스에 그려 1천 개가 넘어도 부드럽게)
+// 점마다 지금 높이(h)와 칸 중심까지의 어긋남(o)을 기억해 두고 목표로 천천히 옮김 → 확대할 때 점들이 흘러가듯 다시 쌓임
+let hovR=0,TOPS=new Map();
+// 큰 점이 그 해의 작은 점 더미 위에 올라앉도록: 지금(움직이는 중인) 더미 높이
+const topAt=x=>{if(!TOPS.bw||!cats.more)return 0;const b=Math.floor(x/TOPS.bw);let m=-1;for(let i=b-1;i<=b+1;i++){const v=TOPS.get(i);if(v!=null&&v>m)m=v}return m<0?0:(m+TOPS.r*2+10)*TOPS.a};
+function drawAll(ppy,dt){
+  const c=$('cv');if(!c)return;const g=c.getContext('2d');g.clearRect(0,0,W,PH);hits=[];
+  if(!ALL.length)return;
+  const k=reduce?1:1-Math.exp(-dt*9);
+  moreA=ease(moreA*100,cats.more?100:0,k)/100;if(moreA<.01)return;
+  const r=Math.max(1.7,Math.min(ppy*.2,3.6)),bw=r*2+1.3,bins=new Map();
+  for(let i=0;i<ALL.length;i++){const it=ALL[i];it.x=xOf(it.t);if(it.x<-40||it.x>W+40){it.vis=false;continue}it.vis=true;const b=Math.floor(it.x/bw);(bins.get(b)||bins.set(b,[]).get(b)).push(i)}
+  let max=1;bins.forEach(v=>max=Math.max(max,v.length));
+  const dy=Math.min(r*2+1.3,(PH-44-70)/max);
+  bins.forEach((v,b)=>{const cx=(b+.5)*bw;v.forEach((i,n)=>{const it=ALL[i];it.th=8+n*dy;it.to=cx-it.x})});
+  g.globalAlpha=moreA;g.fillStyle='rgba(233,240,237,.45)';g.beginPath();
+  for(let i=0;i<ALL.length;i++){const it=ALL[i];if(!it.vis)continue;
+    if(it.h==null){it.h=0;it.o=it.to}
+    it.h=ease(it.h,it.th,k*(it.h<1?.6:1));it.o=ease(it.o,it.to,k);
+    const x=it.x+it.o,y=PH-44-it.h;hits.push([x,y,i]);
+    if(i!==hovX&&!(pulse&&pulse.i===i)){g.moveTo(x+r,y);g.arc(x,y,r,0,7)}}
+  g.fill();
+  TOPS=new Map();TOPS.bw=bw;TOPS.r=r;for(const it of ALL){if(!it.vis)continue;const b=Math.floor((it.x+it.o)/bw);if(!(TOPS.get(b)>=it.h))TOPS.set(b,it.h)}TOPS.a=moreA;
+  hovR=ease(hovR*10,hovX>=0?25:0,k)/10;
+  const hi=(i,extra)=>{const h=hits.find(q=>q[2]===i);if(!h)return;g.fillStyle='#ffffff';g.beginPath();g.arc(h[0],h[1],r+extra,0,7);g.fill();g.strokeStyle='rgba(76,201,166,.75)';g.lineWidth=3;g.stroke()};
+  if(hovX>=0)hi(hovX,hovR);
+  if(pulse){const age=(performance.now()-pulse.t)/1000;const h=hits.find(q=>q[2]===pulse.i);
+    if(h){hi(pulse.i,2.5);if(age<2.4){busy=true;g.strokeStyle=`rgba(76,201,166,${1-age/2.4})`;g.lineWidth=2;g.beginPath();g.arc(h[0],h[1],r+4+age*18,0,7);g.stroke()}}}
+  g.globalAlpha=1;hits.r=r;
+}
+plot.addEventListener('scroll',()=>{plot.scrollLeft=0;plot.scrollTop=0});   // 포커스·검색으로 안쪽이 밀리지 않게
+function layout(dt=1/60){
+  const ppy=W/(view.b-view.a),labels=ppy>=22;          // 1년에 22px 넘게 벌어지면 이름을 늘 보여 줌
+  plot.classList.toggle('labels',labels);
+  // 가까운 점은 위로 쌓기 (이름이 보일 때는 이름 폭만큼 띄움)
+  drawAll(ppy,dt);
+  const placed=[],STEP=W<640?18:21,BASE=60;
+  for(const p of pts){
+    const on=cats[p.d.cat];p.el.classList.toggle('off',!on);
+    p.x=xOf(p.d.y);
+    if(!on){p.ty=BASE-10;continue}
+    // 작은 점 더미 위에서 시작해, 다른 큰 점(이름 폭 포함)과 겹치면 한 칸씩 위로
+    const w=labels?p.lw+30:19;let y=BASE+topAt(p.x),hit;
+    let guard=0;while(guard++<60&&(hit=placed.find(q=>q.x1>p.x-9&&q.x0<p.x+w&&Math.abs(q.y-y)<STEP-.5)))y=hit.y+STEP;
+    placed.push({x0:p.x-9,x1:p.x+w,y});p.ty=y;
+  }
+  const maxY=PH-56;for(const p of pts){p.ty=Math.min(p.ty,maxY);p.cy=ease(p.cy,p.ty,reduce?1:1-Math.exp(-dt*12));p.el.style.transform=`translate3d(${p.x}px,${-p.cy}px,0)`}
+  evs.forEach((e,i)=>e.style.left=xOf(H.events[i].y)+'px');
+  plot.querySelectorAll('.era').forEach(e=>{const r=H.eras[+e.dataset.era],x0=xOf(r.a),x1=xOf(r.b);e.style.left=x0+'px';e.style.width=Math.max(x1-x0,0)+'px';e.style.display=x1<0||x0>W?'none':'';e.firstChild.style.display=x1-Math.max(x0,0)<120?'none':'';e.firstChild.style.left=Math.max(10,-x0+10)+'px'});
+  // 눈금: 화면 폭에 맞춰 1·2·5·10·20·50년 간격
+  const step=[1,2,5,10,20,25,50,100].find(s=>s*ppy>=70)||100;
+  let t='';for(let y=Math.ceil(view.a/step)*step;y<=view.b;y+=step)t+=`<span class="tick" style="left:${xOf(y)}px">${y}</span>`;
+  $('ticks').innerHTML=t;
+  $('range').textContent=`${Math.round(view.a)} – ${Math.min(Math.round(view.b),2026)}`;
+  const win=$('win');if(win){win.style.left=(view.a-D0)/(D1-D0)*100+'%';win.style.width=(view.b-view.a)/(D1-D0)*100+'%'}
+  brush.querySelectorAll('.m').forEach(m=>m.style.opacity=cats[m.dataset.c]?.8:.15);
+}
+// 확대·축소: 기준점(year)을 화면의 같은 자리에 두고 범위만 바꿈
+function zoomAt(f,year){const g=goal,c=year??(g.a+g.b)/2;setGoal({a:c-(c-g.a)*f,b:c+(g.b-c)*f})}
+const yAt=px=>goal.a+px/W*(goal.b-goal.a);
+$('zIn').onclick=()=>{vel=0;zoomAt(.5)};$('zOut').onclick=()=>{vel=0;zoomAt(2)};$('zFit').onclick=()=>{vel=0;setGoal({a:1815,b:2027})};
+// 전체 화면: 무대를 화면 가득 채우고(상세 창은 그 위에 뜸), 되는 브라우저에서는 브라우저 테두리까지 숨김
+const isFs=()=>stage.classList.contains('fs');
+function setFs(on){
+  if(on===isFs())return;stage.classList.toggle('fs',on);document.body.classList.toggle('fsmode',on);$('zFs').setAttribute('aria-pressed',on);
+  $('zFs').innerHTML=on?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  $('zFs').setAttribute('aria-label',on?'전체 화면 끝내기':'전체 화면');
+  try{if(on&&!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen?.().catch(()=>{})}catch(e){}
+  requestAnimationFrame(measure);
+}
+$('zFs').onclick=()=>setFs(!isFs());
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&isFs())setFs(false)});
+// 찾기: 이름·영문명·대표 제품으로 찾고, 고르면 멀면 한 번 물러났다가 그 약으로 날아감
+const fq=$('fq'),fs=$('fsugg');let fItems=[],fOn=0,SIDX=null;
+function sIndex(){if(SIDX)return SIDX;const n=Portal.norm;
+  SIDX=H.drugs.map(d=>({big:true,id:d.id,ko:d.ko,y:d.y,c:color(d),k:[d.ko,d.en,d.id].map(n)})).concat(ALL.map((it,i)=>({big:false,i,id:it.id,ko:it.ko,y:+it.d.slice(0,4),k:[it.ko,it.id,it.brand].filter(Boolean).map(n)})));return SIDX}
+function fFind(q){const n=Portal.norm(q);if(!n)return[];const A=[],B=[];
+  for(const s of sIndex()){const i=s.k.findIndex(k=>k.startsWith(n));if(i>=0)A.push([s,i+(s.big?0:.5)]);else if(s.k.some(k=>k.includes(n)))B.push([s,9])}
+  return A.sort((a,b)=>a[1]-b[1]||a[0].ko.length-b[0].ko.length).concat(B).slice(0,8).map(x=>x[0])}
+function fDraw(){fs.hidden=!fq.value.trim();fs.innerHTML=fItems.length?fItems.map((s,j)=>`<button type="button" data-f="${j}" class="${j===fOn?'on':''}"><i class="${s.big?'':'sm'}" style="--c:${s.c||'#cfd8d4'}"></i>${esc(s.ko)}<small>${s.y}${s.big?'':' · 국내 기록'}</small></button>`).join(''):'<div class="none">찾는 약이 없어요</div>'}
+fq.addEventListener('input',()=>{fItems=fFind(fq.value);fOn=0;fDraw()});
+fq.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'){fOn=Math.min(fOn+1,fItems.length-1);fDraw();e.preventDefault()}
+  else if(e.key==='ArrowUp'){fOn=Math.max(fOn-1,0);fDraw();e.preventDefault()}
+  else if(e.key==='Enter'){e.preventDefault();if(fItems[fOn])flyTo(fItems[fOn])}
+  else if(e.key==='Escape'){fq.value='';fs.hidden=true;fq.blur();e.stopPropagation()}});
+fs.addEventListener('pointerdown',e=>e.stopPropagation());
+fs.addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){e.stopPropagation();flyTo(fItems[+b.dataset.f])}});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.find'))fs.hidden=true});
+let target=null;
+function flyTo(s){
+  fs.hidden=true;fq.blur();hideTip();vel=0;target=s;
+  if(s.big&&!cats[H.drugs.find(d=>d.id===s.id).cat]){Object.keys(cats).forEach(k=>cats[k]=true);cats_();render()}
+  if(!s.big&&!cats.more){cats.more=true;cats_()}
+  const t=s.big?s.y:ALL[s.i].t,span=Math.min(Math.max(goal.b-goal.a,MINSPAN),18),c=(goal.a+goal.b)/2,dist=Math.abs(t-c);
+  const end={a:t-span/2,b:t+span/2};flyQ=[];fly=true;
+  if(dist>(goal.b-goal.a)*.8){const lo=Math.min(goal.a,t-span),hi=Math.max(goal.b,t+span),pad=(hi-lo)*.08;setGoal({a:lo-pad,b:hi+pad});flyQ=[end]}   // 멀면 둘 다 보이게 물러났다가
+  else setGoal(end);
+}
+function arrived(){
+  const s=target;target=null;if(!s)return;
+  if(s.big){const p=pts.find(q=>q.d.id===s.id);if(!p)return;p.el.classList.add('on');setTimeout(()=>{if(sel!==s.id)p.el.classList.remove('on')},2600);
+    const d=p.d;setTimeout(()=>showTip(p.el,`<span class="cat">${esc(H.cats[d.cat])}</span><b>${esc(d.ko)}</b><small>${d.y} · ${esc(d.when)} · 누르면 자세히</small>`,color(d)),120)}
+  else{pulse={i:s.i,t:performance.now()};kick();setTimeout(()=>{const h=hits.find(q=>q[2]===s.i);const it=ALL[s.i];if(h)showTipAt(h[0],h[1],`<span class="cat" style="color:#cfd8d4">그 밖의 성분</span><b>${esc(it.ko)}</b>${brTip(it)}<small>국내 허가 기록 ${it.d.slice(0,4)} · 누르면 자세히</small>`)},450);
+    setTimeout(()=>{if(pulse&&pulse.i===s.i)pulse=null;kick()},6000)}
+}
+plot.addEventListener('wheel',e=>{
+  const r=plot.getBoundingClientRect(),y=yAt(e.clientX-r.left);
+  vel=0;
+  if(e.ctrlKey||e.metaKey||(isFs()&&Math.abs(e.deltaY)>=Math.abs(e.deltaX))){e.preventDefault();zoomAt(Math.exp(Math.max(-1,Math.min(1,e.deltaY*(e.deltaMode?.05:.0035)))),y)}   // 핀치·Ctrl+휠, 전체 화면에서는 휠만으로
+  else if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();const s=(goal.b-goal.a)/W*e.deltaX;setGoal({a:goal.a+s,b:goal.b+s},true)}
+},{passive:false});
+// 끌기(한 손가락·마우스)와 두 손가락 확대
+const ptrs=new Map();let drag=null,moved=false;
+plot.addEventListener('pointerdown',e=>{
+  ptrs.set(e.pointerId,e.clientX);moved=false;vel=0;fly=false;flyQ=[];
+  if(ptrs.size===1)drag={x:e.clientX,a:goal.a,b:goal.b,hist:[[performance.now(),e.clientX]]};
+  else if(ptrs.size===2){const xs=[...ptrs.values()],r=plot.getBoundingClientRect();drag={pinch:Math.abs(xs[0]-xs[1])||1,mid:yAt((xs[0]+xs[1])/2-r.left),a:goal.a,b:goal.b}}
+});
+addEventListener('pointermove',e=>{
+  if(!drag||!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,e.clientX);
+  if(drag.pinch&&ptrs.size===2){const xs=[...ptrs.values()],f=drag.pinch/(Math.abs(xs[0]-xs[1])||1),c=drag.mid;setGoal({a:c-(c-drag.a)*f,b:c+(drag.b-c)*f},true);moved=true;return}
+  const dx=e.clientX-drag.x;if(Math.abs(dx)>4){moved=true;plot.classList.add('drag');hideTip()}
+  if(moved){const s=-dx/W*(drag.b-drag.a);setGoal({a:drag.a+s,b:drag.b+s},true)}
+  if(drag.hist){drag.hist.push([performance.now(),e.clientX]);if(drag.hist.length>6)drag.hist.shift()}
+});
+const up=e=>{if(drag&&drag.hist&&moved&&ptrs.size===1){const h=drag.hist,a=h[0],b=h[h.length-1],t=(b[0]-a[0])/1000;if(t>0&&performance.now()-b[0]<80)vel=-(b[1]-a[1])/t/W*(goal.b-goal.a);kick()}
+  ptrs.delete(e.pointerId);if(!ptrs.size){drag=null;plot.classList.remove('drag')}else if(ptrs.size===1){const x=[...ptrs.values()][0];drag={x,a:goal.a,b:goal.b}}};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+plot.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault()}},true);
+// 아래 막대: 창 끌기 / 양 끝 끌기 / 빈 곳 누르면 그리로 이동
+brush.addEventListener('pointerdown',e=>{
+  const r=brush.getBoundingClientRect(),yr=D0+(e.clientX-r.left)/r.width*(D1-D0),win=$('win'),wr=win.getBoundingClientRect();
+  let kind='move';if(Math.abs(e.clientX-wr.left)<12)kind='l';else if(Math.abs(e.clientX-wr.right)<12)kind='r';
+  else if(e.clientX<wr.left||e.clientX>wr.right){const s=goal.b-goal.a;setGoal({a:yr-s/2,b:yr+s/2})}
+  const st={x:e.clientX,a:goal.a,b:goal.b,kind};brush.setPointerCapture(e.pointerId);
+  const mv=ev=>{const d=(ev.clientX-st.x)/r.width*(D1-D0);
+    if(st.kind==='move')setGoal({a:st.a+d,b:st.b+d},true);
+    else if(st.kind==='l')setGoal({a:Math.min(st.a+d,st.b-MINSPAN),b:st.b},true);
+    else setGoal({a:st.a,b:Math.max(st.b+d,st.a+MINSPAN)},true)};
+  const end=()=>{brush.removeEventListener('pointermove',mv);brush.removeEventListener('pointerup',end)};
+  brush.addEventListener('pointermove',mv);brush.addEventListener('pointerup',end);
+});
+// 말풍선
+function showTip(el,html,c){
+  tip.innerHTML=html;tip.style.setProperty('--c',c||'var(--s-ink)');
+  const s=stage.getBoundingClientRect(),r=el.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
+  let x=r.left-s.left+r.width/2-tw/2;x=Math.max(8,Math.min(x,s.width-tw-8));
+  let y=r.top-s.top-th-14;if(y<8)y=r.bottom-s.top+14;
+  tip.style.left=x+'px';tip.style.top=y+'px';tip.classList.add('show');
+}
+function hideTip(){tip.classList.remove('show');plot.classList.remove('hov')}
+plot.addEventListener('pointerover',e=>{
+  if(drag&&moved)return;
+  const p=e.target.closest('.pt');if(p){const d=H.drugs.find(x=>x.id===p.dataset.id);plot.classList.add('hov');
+    showTip(p,`<span class="cat">${esc(H.cats[d.cat])}</span><b>${esc(d.ko)}</b><small>${d.y} · ${esc(d.when)}</small>`,color(d));return}
+  const v=e.target.closest('.evm');if(v){const ev=H.events[+v.dataset.ev];showTip(v,`<span class="cat">국내외 제도</span><b>${ev.y} ${esc(ev.t)}</b><small>${esc(ev.d)}</small>`);return}
+});
+plot.addEventListener('pointerout',e=>{if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('.pt,.evm'))hideTip()});
+plot.addEventListener('focusin',e=>{const p=e.target.closest('.pt,.evm');if(!p)return;
+  const y=p.dataset.id?H.drugs.find(x=>x.id===p.dataset.id).y:H.events[+p.dataset.ev].y;
+  if(y<goal.a||y>goal.b){const s=goal.b-goal.a;setGoal({a:y-s/2,b:y+s/2},true)}
+  p.dispatchEvent(new PointerEvent('pointerover',{bubbles:true}))});
+plot.addEventListener('focusout',hideTip);
+plot.addEventListener('pointermove',e=>{
+  if(drag&&moved)return;
+  if(e.target.closest('.pt,.evm')){if(hovX>=0){hovX=-1;plot.classList.remove('hit');kick()}return}
+  const pr=plot.getBoundingClientRect(),mx=e.clientX-pr.left,my=e.clientY-pr.top,lim=(hits.r||2)+5;
+  let best=-1,bd=lim*lim;for(const h of hits){const dx=h[0]-mx,dy=h[1]-my,d=dx*dx+dy*dy;if(d<bd){bd=d;best=h[2]}}
+  if(best!==hovX){hovX=best;plot.classList.toggle('hit',best>=0);kick();
+    if(best>=0){const it=ALL[best],h=hits.find(q=>q[2]===best);showTipAt(h[0],h[1],`<span class="cat" style="color:#cfd8d4">그 밖의 성분</span><b>${esc(it.ko)}</b>${brTip(it)}<small>국내 허가 기록 ${it.d.slice(0,4)}${it.brand?' · '+esc(it.brand):''}</small>`)}else hideTip()}
+});
+plot.addEventListener('pointerleave',()=>{if(hovX>=0){hovX=-1;kick()}});
+plot.addEventListener('click',e=>{if(hovX>=0&&!e.target.closest('.pt,.evm'))openMini(ALL[hovX])});
+function showTipAt(px,py,html){
+  tip.innerHTML=html;tip.style.setProperty('--c','var(--s-ink)');
+  const tw=tip.offsetWidth,th=tip.offsetHeight,sw=stage.clientWidth;
+  let x=Math.max(8,Math.min(px-tw/2,sw-tw-8)),y=plot.offsetTop+py-th-14;if(y<8)y=plot.offsetTop+py+14;
+  tip.style.left=x+'px';tip.style.top=y+'px';tip.classList.add('show');
+}
+plot.addEventListener('click',e=>{const v=e.target.closest('.evm');if(v)window.open(H.events[+v.dataset.ev].u,'_blank','noopener')});
+
+function list(){
+  const by={},dk=y=>y<1900?1890:Math.floor(y/10)*10;
+  H.drugs.filter(d=>cats[d.cat]&&yearOf(d)!=null).forEach(d=>(by[dk(yearOf(d))]=by[dk(yearOf(d))]||[]).push(d));
+  H.events.forEach(e=>(by[dk(e.y)]=by[dk(e.y)]||[]).push({ev:e,y:e.y}));
+  const keys=Object.keys(by).map(Number).sort((a,b)=>a-b);
+  $('list').innerHTML=keys.map(k=>`<div class="decade"><h3>${k<1900?'1900년 이전':k+'년대'}</h3><div class="items">${by[k].sort((a,b)=>(a.ev?a.y:yearOf(a))-(b.ev?b.y:yearOf(b))).map(d=>d.ev
+    ?`<div class="item evi"><span class="yr" style="color:var(--ink2)">${d.y} · 제도</span><b>${esc(d.ev.t)}</b><span>${esc(d.ev.d)}</span></div>`
+    :`<button type="button" class="item" data-id="${d.id}" style="--c:${color(d)}"><span class="yr">${yearOf(d)} · ${esc(H.cats[d.cat])}</span><b>${esc(d.ko)}</b><span>${esc(d.when)}</span></button>`).join('')}</div></div>`).join('');
+}
+
+function nytUrl(q,y){return `https://www.nytimes.com/search?query=${encodeURIComponent(q)}&startDate=${y-1}0101&endDate=${y+1}1231&sort=oldest`}
+function naverLib(q,y){return 'https://newslibrary.naver.com/search/searchByKeyword.naver#'+encodeURIComponent(JSON.stringify({mode:1,sort:0,trans:'1',pageSize:10,keyword:q,status:'success',startDate:`${y-1}-01-01`,endDate:`${Math.min(y+2,1999)}-12-31`}))}
+function naverNews(q,y){return `https://search.naver.com/search.naver?where=news&query=${encodeURIComponent(q)}&nso=so:r,p:from${y}0101to${y+1}1231`}
+
+function open(id,push=true){
+  const d=H.drugs.find(x=>x.id===id);if(!d)return;
+  sel=id;document.querySelectorAll('.pt').forEach(c=>c.classList.toggle('on',c.dataset.id===id));
+  const k=KR[id],ky=k&&+k.date.slice(0,4),st=`--c:${color(d)}`;
+  const news=[`<li><a href="${nytUrl(d.q.en,d.y)}" target="_blank" rel="noopener">${icon('ext')}뉴욕타임스 기사 검색 · ${d.y-1}–${d.y+1}년</a></li>`];
+  const ny=ky||d.y;
+  if(ny<=1999)news.push(`<li><a href="${naverLib(d.q.ko,Math.max(ny,1921))}" target="_blank" rel="noopener">${icon('ext')}네이버 뉴스 라이브러리 (옛 국내 신문) · ${Math.max(ny,1921)-1}년 무렵</a></li>`);
+  else news.push(`<li><a href="${naverNews(d.q.ko,ny)}" target="_blank" rel="noopener">${icon('ext')}네이버 뉴스 검색 · ${ny}–${ny+1}년</a></li>`);
+  $('sheetIn').innerHTML=`<button class="x" type="button" aria-label="닫기" id="xBtn">×</button>
+  <span class="tag tagc" style="${st}">${esc(H.cats[d.cat])}</span>
+  <h2 id="sName">${esc(d.ko)}</h2><div class="en">${esc(d.en)}</div>
+  <div class="dates">
+    <div><small>세계 첫 허가·출시</small><b>${d.y}</b><span>${esc(d.when)}</span></div>
+    <div><small>국내 허가 기록 (가장 이른 품목)</small>${k?`<b>${esc(k.date.replace(/-/g,'.'))}</b><span>${esc(k.item||'')}${k.entp?' · '+esc(k.entp):''}${k.cancel?' (지금은 취소·취하된 품목)':''}</span><a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=${encodeURIComponent(k.seq)}" target="_blank" rel="noopener">의약품안전나라에서 보기</a>`:'<b style="color:var(--muted);font-size:1rem">자료 준비 중</b><span>식약처 제품 허가 목록에서 다음 데이터 갱신 때 채워져요.</span>'}</div>
+    ${k?`<div class="gapline">${ky>=d.y?`세계 첫 허가·출시 뒤 ${ky-d.y}년 만의 기록이에요. `:''}식약처 허가 목록에 남은 가장 이른 품목이라, 품목 양도·재허가로 번호가 바뀐 약은 실제 국내 도입보다 늦게 나올 수 있어요.</div>`:''}
+  </div>
+  <div class="media" id="media"></div>
+  <h3>개발 배경</h3>${d.bg.map(p=>`<p>${esc(p)}</p>`).join('')}
+  <h3>그 시절</h3><p>${esc(d.ctx)}</p>
+  <h3>당시 신문 찾아보기</h3><ul class="links">${news.join('')}</ul>
+  <p class="fine">기사 검색 결과로 연결돼요. 이 사이트가 기사 내용을 만들거나 고르지 않았어요.</p>
+  <h3>출처</h3><ul class="links">${d.src.map(s=>`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${icon('doc')}${esc(s.t)}</a></li>`).join('')}${k?`<li><a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=${encodeURIComponent(k.seq)}" target="_blank" rel="noopener">${icon('doc')}식품의약품안전처 의약품안전나라 (가장 이른 국내 허가 품목)</a></li>`:''}</ul>
+  ${NO_DICT.has(d.id)?'':`<p style="margin-top:22px"><a class="btn" href="drug.html?id=${encodeURIComponent(d.id)}">${icon('book')}약 사전에서 이상반응 보기</a></p>`}`;
+  document.body.classList.add('open');
+  $('xBtn').onclick=close;$('sheet').scrollTop=0;$('sheet').focus({preventScroll:true});
+  if(push)history.replaceState(null,'','#'+id);
+  loadMedia(d);
+}
+// 사진: 위키백과 문서에 실린 그림(대부분 위키미디어 공용)을 그대로 보여 주고 원본·저작권 정보로 연결
+const MEDIA={};
+function wikiTitle(d){const w=d.src.find(s=>/en\.wikipedia\.org\/wiki\//.test(s.u));return w?decodeURIComponent(w.u.split('/wiki/')[1]):null}
+async function loadMedia(d){
+  const box=$('media'),t=wikiTitle(d);if(!box||!t)return;
+  try{
+    if(!MEDIA[t])MEDIA[t]=fetch('https://en.wikipedia.org/api/rest_v1/page/media-list/'+encodeURIComponent(t)).then(r=>r.ok?r.json():{items:[]});
+    const items=((await MEDIA[t]).items||[]).filter(x=>x.type==='image'&&x.showInGallery!==false&&x.srcset&&x.srcset.length&&!/logo|icon|flag|symbol|\.svg$/i.test(x.title)).slice(0,3);
+    if(sel!==d.id||!items.length){if(sel===d.id)box.innerHTML=videoLinks(d);return}
+    const src=x=>{const u=(x.srcset.find(s=>s.scale==='2x')||x.srcset[0]).src;return u.startsWith('//')?'https:'+u:u};
+    const cap=x=>(x.caption&&x.caption.text||'').slice(0,160);
+    const show=i=>{const x=items[i];box.querySelector('.main img').src=src(x);box.querySelector('.main img').alt=cap(x)||d.ko;
+      box.querySelector('.cap').innerHTML=`${esc(cap(x))}${cap(x)?' · ':''}<a href="https://en.wikipedia.org/wiki/${encodeURIComponent(x.title)}" target="_blank" rel="noopener">원본과 저작권 정보</a> (위키백과·위키미디어 공용)`;
+      box.querySelectorAll('.thumbs button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+    box.innerHTML=`<h3 style="margin-top:0">사진</h3><a class="main" href="https://en.wikipedia.org/wiki/${encodeURIComponent(items[0].title)}" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer"></a>
+      ${items.length>1?`<div class="thumbs">${items.map((x,i)=>`<button type="button" data-m="${i}" aria-label="사진 ${i+1}"><img loading="lazy" referrerpolicy="no-referrer" src="${esc(src(x))}" alt=""></button>`).join('')}</div>`:''}
+      <div class="cap"></div>${videoLinks(d)}`;
+    box.querySelectorAll('.thumbs button').forEach(b=>b.onclick=e=>{e.stopPropagation();show(+b.dataset.m);box.querySelector('.main').href=`https://en.wikipedia.org/wiki/${encodeURIComponent(items[+b.dataset.m].title)}`});
+    show(0);
+  }catch(e){if(sel===d.id)box.innerHTML=videoLinks(d)}
+}
+function videoLinks(d){
+  const q=encodeURIComponent(`${d.en} history`),qk=encodeURIComponent(`${d.ko} 역사`);
+  return `<h3>관련 영상 찾아보기</h3><ul class="links">
+    <li><a href="https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=video&search=${encodeURIComponent(d.en)}" target="_blank" rel="noopener">${icon('ext')}위키미디어 공용 영상 (자유 이용 자료)</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">${icon('ext')}YouTube 검색 · ${esc(d.en)} history</a></li>
+    <li><a href="https://www.youtube.com/results?search_query=${qk}" target="_blank" rel="noopener">${icon('ext')}YouTube 검색 · ${esc(d.ko)} 역사</a></li></ul>`;
+}
+// 작은 점을 눌렀을 때: 이름·국내 허가 기록·약 사전 링크만
+// 작은 점의 짧은 소개: 식약처 허가정보의 약효 분류와 효능·효과 첫 부분 (원문 그대로, docs/data/brief.json)
+function brTip(it){const b=BR[it.id];if(!b)return'';const t=b[0]||b[1];return`<small class="br">${esc(t.length>60?t.slice(0,60)+'…':t)}</small>`}
+function brBox(it){const b=BR[it.id];if(!b)return'';return`<div class="brief">${b[0]?`<span class="tag">${esc(b[0])}</span>`:''}${b[1]?`<small>효능·효과 (식약처 허가정보 원문)</small><p>${esc(b[1])}</p>`:''}</div>`}
+function openMini(it){
+  sel=it.id;document.querySelectorAll('.pt.on').forEach(c=>c.classList.remove('on'));
+  const nd=`https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetail?itemSeq=${encodeURIComponent(it.seq)}`;
+  $('sheetIn').innerHTML=`<button class="x" type="button" aria-label="닫기" id="xBtn">×</button><div class="mini">
+  <span class="tag">약 사전 성분</span>
+  <h2 id="sName">${esc(it.ko)}</h2><div class="en">${esc(it.id)}${it.brand?' · 대표 제품 '+esc(it.brand):''}</div>
+  ${brBox(it)}
+  <div class="dates"><div style="grid-column:1/-1"><small>국내 허가 기록 (가장 이른 품목)</small><b>${esc(it.d.replace(/-/g,'.'))}</b><span>${esc(it.item)}</span><a href="${nd}" target="_blank" rel="noopener">의약품안전나라에서 보기</a></div>
+  <div class="gapline">식약처 허가 목록에 남은 가장 이른 품목이에요. 품목 양도·재허가로 번호가 바뀐 약은 실제 국내 도입보다 늦게 나올 수 있어요.</div></div>
+  <p style="margin-top:22px"><a class="btn" href="drug.html?id=${encodeURIComponent(it.id)}">${icon('book')}약 사전에서 이상반응 보기</a></p></div>`;
+  document.body.classList.add('open');$('xBtn').onclick=close;$('sheet').scrollTop=0;$('sheet').focus({preventScroll:true});
+  history.replaceState(null,'','#'+it.id);
+}
+function close(){document.body.classList.remove('open');sel=null;document.querySelectorAll('.pt.on').forEach(c=>c.classList.remove('on'));history.replaceState(null,'',location.pathname+location.search)}
+
+function cats_(){
+  $('cats').innerHTML=Object.entries(H.cats).map(([k,v])=>`<button type="button" data-c="${k}" aria-pressed="${cats[k]}" style="--c:var(--c-${k})"><i></i>${esc(v)}</button>`).join('')+
+    (ALL.length?`<button type="button" data-c="more" aria-pressed="${cats.more}" style="--c:var(--muted)"><i style="width:6px;height:6px"></i>그 밖의 성분 ${ALL.length.toLocaleString()}개</button>`:'');
+}
+function render(){list();kick()}
+
+fetch(Portal.DATA+'brief.json').then(r=>r.ok?r.json():{}).then(b=>{BR=b||{};if(sel&&document.body.classList.contains('open')){const it=ALL.find(x=>x.id===sel);if(it)openMini(it)}}).catch(()=>{});
+Promise.all([fetch('history.json').then(r=>r.json()),fetch(Portal.DATA+'history_kr.json').then(r=>r.ok?r.json():{}).catch(()=>({})),
+  fetch(Portal.DATA+'history_all.json').then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]}))]).then(([h,kr,all])=>{
+  H=h;KR=kr||{};Object.keys(H.cats).forEach(k=>cats[k]=true);cats.more=true;
+  const cur=new Set(H.drugs.map(d=>d.id));
+  ALL=(all.items||[]).filter(r=>!cur.has(r[0])&&+r[3].slice(0,4)>=D0).map(([id,ko,brand,d,item,seq])=>{const y=+d.slice(0,4),doy=(+d.slice(5,7)-1)*30.4+(+d.slice(8,10));return{id,ko,brand,d,item,seq,t:y+doy/366}});
+  cats_();build();render();
+  const id=decodeURIComponent(location.hash.slice(1));if(id){if(cur.has(id))open(id,false);else{const it=ALL.find(x=>x.id===id);if(it)openMini(it)}}
+});
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-id]');if(c&&!c.classList.contains('off')){open(c.dataset.id);return}
+  const k=e.target.closest('[data-c]');if(k){
+    const all=Object.values(cats).every(Boolean);
+    if(all){Object.keys(cats).forEach(x=>cats[x]=x===k.dataset.c)}           // 처음 누르면 그 분야만
+    else{cats[k.dataset.c]=!cats[k.dataset.c];if(!Object.values(cats).some(Boolean))Object.keys(cats).forEach(x=>cats[x]=true)}
+    cats_();render();return}
+  if(e.target.id==='sheetBg')close();
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(document.body.classList.contains('open'))close();else if(isFs())setFs(false)});
+addEventListener('resize',()=>H&&measure());
+})();
+</script>
+</body>
+</html>
