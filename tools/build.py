@@ -15,7 +15,7 @@ P = "https://jeremiah-84.github.io/drug-adr/"  # 기존 도구 주소는 바꾸�
 CHROME = "https://chromewebstore.google.com/detail/emhhmiaaeimebffdpeniddlafgbjkijo"
 EDGE = "https://microsoftedge.microsoft.com/addons/detail/oegapkabbhciakmphphaojkebpmddnbi"
 SLOGAN = "바쁜 진료실과 집 사이,<br>약과 의료 정보의 바로 다음 한 걸음을 비추다"
-REVIEWER = "신경과 전문의 [실명 자리]"  # 실명 공개로 결정됨 — 이름은 사용자 확인 후 넣기
+REVIEWER = "신경과 전문의 김경우"  # 실명 공개 (2026-12-20 사용자 확인)
 
 CARDS = json.load(open(os.path.join(ROOT, "tools", "cards.json"), encoding="utf-8"))
 CATS = ["약 먹는 법", "신경과 증상", "신경과 약", "만성질환 약", "노인·가족", "검사·진료"]
@@ -280,7 +280,35 @@ page("pro", "의료진", pro, cur="pro")
 # ---------- 만든 사람 ----------
 about = f"""
 <h1>만든 사람과 원칙</h1>
-<div class="slot">만든 사람 소개 자리 — 실명, 신경과 전문의, 사진, 만든 이유. (병원 이름은 병원 동의가 있을 때만)</div>
+<div class="box" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
+<img src="../assets/kim-kyoungwoo.jpg" alt="신경과 전문의 김경우 (그림)" width="200" height="199" style="border-radius:12px;max-width:100%;height:auto">
+<div style="flex:1;min-width:240px">
+<p style="margin-top:0;font-size:1.25rem"><b>신경과 전문의 김경우</b></p>
+<p>램플릿의 모든 설명 카드와 약 정보를 직접 쓰고 감수합니다. 진료실에서 다 못 한 설명을, 집에서 큰 글씨로 다시 볼 수 있게 만들고 있습니다.</p>
+</div>
+</div>
+<h2>어떤 일을 해 왔나요</h2>
+<ul>
+<li>한림대학교 성심병원 신경과 수련, 신경과 전문의</li>
+<li>한림대학교 대학원 석사</li>
+<li>국군양주병원 신경과 과장(군의관)</li>
+<li>연세대학교 세브란스병원 신경과 전임의 (세부 전공: 말초신경·근육 질환)</li>
+<li>연세대학교 의과대학 신경과학교실 외래조교수</li>
+<li>2019년부터 서울의 종합병원 신경과에서 진료하고 있습니다.</li>
+</ul>
+<h2>주로 보는 증상</h2>
+<p>두통·편두통, 어지럼증, 손발저림, 건망증·치매, 손떨림·파킨슨병, 뇌졸중, 안면마비, 뇌전증·실신</p>
+<h2>방송·언론</h2>
+<ul class="media">
+<li>2026.11 매일경제 — 쉴 때 떨리는 손, 파킨슨병 초기 신호 <a href="https://www.mk.co.kr/news/it/12194927" target="_blank" rel="noopener">기사 보기</a></li>
+<li>2026.03 메디소비자뉴스 — 힌트를 줘도 기억 못 한다면? 치매 초기 신호와 경도인지장애 <a href="https://www.medisobizanews.com/news/articleView.html?idxno=136108" target="_blank" rel="noopener">기사 보기</a></li>
+<li>2024.05 MBN 특집다큐H — 잘 자야 건강하다, 수면의 질과 멜라토닌 <a href="https://blog.naver.com/happydrh/223452151011" target="_blank" rel="noopener">보기</a></li>
+<li>2024.03 MBC 다큐프라임 — 알츠하이머형 치매와 베타아밀로이드 <a href="https://blog.naver.com/happydrh/223394507573" target="_blank" rel="noopener">보기</a></li>
+<li>2021.04 데일리팜 — 편두통 치료, CGRP 차단제 예방요법이 대세될 것 <a href="https://www.dailypharm.com/Users/News/NewsView.html?ID=274926" target="_blank" rel="noopener">기사 보기</a></li>
+<li>2021.04 메디칼타임즈 — 편두통 CGRP 억제제 등장으로 치료율 높아질 것 <a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1139780" target="_blank" rel="noopener">기사 보기</a></li>
+<li>2020.04 유튜브 「비온뒤」 — 두통, 오해와 진실 (만성두통·편두통 라이브) <a href="https://www.youtube.com/live/_bWhpCGUHhI" target="_blank" rel="noopener">영상 보기</a></li>
+</ul>
+<p>블로그: <a href="https://blog.naver.com/neuromdkr" target="_blank" rel="noopener">신경과 전문의의 건강노트</a></p>
 <h2>세 가지 약속</h2>
 <ol>
 <li><b>출처가 보인다.</b> 모든 페이지에 출처·감수자·날짜를 적습니다.</li>
