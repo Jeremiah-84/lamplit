@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko" data-size="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약 이야기 · 약의 역사 | 램플릿</title>
+<meta name="description" content="아스피린부터 최신 약까지, 우리가 먹는 약이 언제 어떻게 세상에 나왔는지 허가일 순서로 살펴보세요.">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>try{var s=localStorage.getItem('lamplit.size');if(s)document.documentElement.setAttribute('data-size',s)}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="top"><div class="in">
+<a class="logo" href="../../">램플릿 <span>Lamplit</span></a>
+<nav class="main" aria-label="주 메뉴"><a href="../../find/" aria-current="page">찾기</a><a href="../../my/">내 약</a><a href="../../share/">나누기</a><a href="../../pro/" class="pro">의료진</a></nav>
+<button class="sizebtn" type="button" aria-label="글씨 크기 바꾸기">가<b>가</b></button>
+</div></header>
+<main id="main">
+
+<div class="crumb"><a href="../">찾기</a> › 약 이야기</div>
+<h1>약의 역사, 허가일로 따라가기</h1>
+<p class="lead">점 하나가 약 하나예요. 큰 점은 세계에서 처음 허가·출시된 해, 작은 점은 국내 허가 기록입니다. 점을 누르면 개발 배경과 그 시절 이야기가 나와요.</p>
+<p><a class="btn" href="https://jeremiah-84.github.io/drug-adr/portal/history.html" id="histopen" target="_blank" rel="noopener">새 창에서 크게 보기</a></p>
+<iframe id="histframe" class="histframe" src="https://jeremiah-84.github.io/drug-adr/portal/history.html" title="약의 역사 타임라인" loading="lazy"></iframe>
+<div class="box src">출처: 식약처 의약품 제품 허가 목록(국내 첫 허가일), 세계 허가·출시 연도는 공개 자료 정리 · 감수 중</div>
+<script>(function(){var id=new URLSearchParams(location.search).get('id');if(id&&/^[a-z0-9-]+$/.test(id)){var u='https://jeremiah-84.github.io/drug-adr/portal/history.html#'+id;document.getElementById('histframe').src=u;document.getElementById('histopen').href=u;}})();</script>
+
+</main>
+<footer class="site"><div class="in">
+<a href="../../about/">만든 사람과 원칙</a><a href="https://jeremiah-84.github.io/drug-adr/privacy.html">개인정보처리방침</a><a href="../../about/#report">오류 알리기</a><a href="https://blog.naver.com/neuromdkr" target="_blank" rel="noopener">블로그</a><a href="https://www.instagram.com/neuro.md.kr/" target="_blank" rel="noopener">인스타그램</a><br>
+이 사이트의 정보는 일반적인 안내이며 진료를 대신하지 않습니다. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요.<br>
+운영: 노트랩(NoteLab) · 감수: 신경과 전문의 김경우
+</div></footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

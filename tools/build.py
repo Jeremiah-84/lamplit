@@ -14,6 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = "https://jeremiah-84.github.io/drug-adr/"  # 기존 도구 주소는 바꾸지 않고 링크만
 CHROME = "https://chromewebstore.google.com/detail/emhhmiaaeimebffdpeniddlafgbjkijo"
 EDGE = "https://microsoftedge.microsoft.com/addons/detail/oegapkabbhciakmphphaojkebpmddnbi"
+BLOG = "https://blog.naver.com/neuromdkr"
+INSTA = "https://www.instagram.com/neuro.md.kr/"
 SLOGAN = "바쁜 진료실과 집 사이,<br>약과 의료 정보의 바로 다음 한 걸음을 비추다"
 REVIEWER = "신경과 전문의 김경우"  # 실명 공개 (2026-12-20 사용자 확인)
 
@@ -62,7 +64,7 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False):
 {body}
 </main>
 <footer class="site"><div class="in">
-<a href="{base}about/">만든 사람과 원칙</a><a href="{P}privacy.html">개인정보처리방침</a><a href="{base}about/#report">오류 알리기</a><br>
+<a href="{base}about/">만든 사람과 원칙</a><a href="{P}privacy.html">개인정보처리방침</a><a href="{base}about/#report">오류 알리기</a><a href="{BLOG}" target="_blank" rel="noopener">블로그</a><a href="{INSTA}" target="_blank" rel="noopener">인스타그램</a><br>
 이 사이트의 정보는 일반적인 안내이며 진료를 대신하지 않습니다. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요.<br>
 운영: 노트랩(NoteLab) · 감수: {e(REVIEWER)}
 </div></footer>
@@ -127,7 +129,7 @@ home = f"""
 
 <h2>무엇을 하시겠어요?</h2>
 <div class="paths">
-<a class="path" href="find/"><b>🔎 찾기</b><span>설명 카드, 약 부작용, 알약 모양, 같이 먹으면 안 되는 약</span></a>
+<a class="path" href="find/"><b>🔎 찾기</b><span>설명 카드, 약 부작용, 같이 먹으면 안 되는 약, 약의 역사</span></a>
 <a class="path" href="my/"><b>💊 내 약</b><span>내 약과 부모님 약 목록, 복약 알림, 진료 전에 적어 둘 질문</span></a>
 <a class="path" href="share/"><b>🤝 나누기</b><span>'나도 그랬어요' — 같은 경험을 한 사람이 몇 명인지 보기</span></a>
 </div>
@@ -138,8 +140,10 @@ home = f"""
 </div>
 <p><a class="btn ghost" href="cards/">설명 카드 전체 보기</a></p>
 
-<h2>오늘의 한 가지</h2>
-<div class="slot">매일 바뀌는 약 이야기·퀴즈 한 개가 여기 들어옵니다. (내약노트의 50개를 가져올 예정 · 준비 중)</div>
+<h2>오늘의 약 이야기</h2>
+<div id="today" class="box today" data-src="{P}portal/history.json">
+<a href="find/history/">약의 역사 타임라인 보기 →</a>
+</div>
 
 <h2>부모님 휴대폰에 램플릿 넣어 드리기</h2>
 <div class="box">
@@ -149,6 +153,13 @@ home = f"""
 <li><b>아이폰(사파리):</b> 아래 가운데 공유 버튼 → <b>“홈 화면에 추가”</b></li>
 </ul>
 <p style="margin-bottom:0">홈 화면에 생긴 램플릿 아이콘을 누르면 바로 들어옵니다. 오른쪽 위 <b>가가</b> 버튼으로 글씨를 크게 할 수 있어요.</p>
+</div>
+
+<h2>신경과 전문의의 건강노트</h2>
+<p class="lead" style="margin-bottom:12px">같은 의사가 쓰는 블로그와 인스타그램이에요. 진료실에서 자주 받는 질문을 매주 쉬운 글과 그림으로 올립니다.</p>
+<div class="grid">
+{item(BLOG, "📝 네이버 블로그", "「신경과 전문의의 건강노트」 — 증상과 약 이야기를 길게, 차근차근", ext=True)}
+{item(INSTA, "📷 인스타그램 @neuro.md.kr", "한 장씩 넘겨 보는 그림 카드로 짧게", ext=True)}
 </div>
 
 <div class="box pro-area">
@@ -164,22 +175,42 @@ page("", "", home, cards_js=True)
 # ---------- 찾기 ----------
 find = f"""
 <h1>찾기</h1>
-<p class="lead">처음 오셨다면 여기서 시작하세요. 진료실에서 들은 설명, 내 약의 부작용, 모르는 알약을 찾습니다.</p>
+<p class="lead">처음 오셨다면 여기서 시작하세요. 진료실에서 들은 설명, 내 약의 부작용, 모르는 알약, 약 이야기를 찾습니다.</p>
 {search_box("../")}
 <h2>진료실 설명 카드</h2>
 <div class="grid">
 {item("../cards/", "설명 카드 전체", "의사가 진료실에서 자주 하는 설명을 큰 글씨로. 카드 이름으로 찾으세요.")}
 </div>
-<h2>약 찾기</h2>
+<h2>약 찾아보기</h2>
 <div class="grid">
 {item(P + "portal/drug.html", "약 사전 · 부작용", "약 이름을 넣으면 식약처 허가사항의 부작용을 쉬운 말로", ext=True)}
-{item(P + "portal/check.html", "같이 먹으면 안 되는 약", "먹는 약 여러 개를 넣고 병용금기·겹치는 약 확인", ext=True)}
+{item(P + "portal/check.html", "같이 먹어도 되나요?", "먹는 약 여러 개를 넣고 병용금기·겹치는 약 확인", ext=True)}
+{item(P + "portal/guides.html", "상황별 가이드", "약을 깜빡했을 때, 먹는 시간, 남은 약 버리기 등", ext=True)}
+{item(P + "portal/dependence.html", "약물 의존·중독", "수면제·진통제 등 의존이 생길 수 있는 약 바로 알기", ext=True)}
+{item(P + "portal/news.html", "안전 소식", "식약처 안전성 서한·허가 변경 소식", ext=True)}
 {item(P, "알약 모양 · 약봉투 사진 · 바코드", "모르는 알약을 모양으로, 약봉투는 사진으로 찾기", ext=True)}
 {item("", "증상 신호등", "두통·어지럼·저림·떨림을 빨강(바로 119)·노랑·초록으로", SOON)}
 </div>
+<h2>약 이야기</h2>
+<a class="histcard" href="history/">
+<img src="../assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1728" height="701" loading="lazy">
+<span><b>약의 역사, 허가일로 따라가기</b>아스피린부터 최신 약까지, 우리가 먹는 약이 언제 어떻게 세상에 나왔는지. 점을 누르면 개발 이야기가 나와요.<em>크게 보기 →</em></span>
+</a>
 {ad_slot()}
 """
 page("find", "찾기", find, cur="find", cards_js=True)
+
+# ---------- 약 이야기 (약의 역사) ----------
+history_page = f"""
+<div class="crumb"><a href="../">찾기</a> › 약 이야기</div>
+<h1>약의 역사, 허가일로 따라가기</h1>
+<p class="lead">점 하나가 약 하나예요. 큰 점은 세계에서 처음 허가·출시된 해, 작은 점은 국내 허가 기록입니다. 점을 누르면 개발 배경과 그 시절 이야기가 나와요.</p>
+<p><a class="btn" href="{P}portal/history.html" id="histopen" target="_blank" rel="noopener">새 창에서 크게 보기</a></p>
+<iframe id="histframe" class="histframe" src="{P}portal/history.html" title="약의 역사 타임라인" loading="lazy"></iframe>
+<div class="box src">출처: 식약처 의약품 제품 허가 목록(국내 첫 허가일), 세계 허가·출시 연도는 공개 자료 정리 · 감수 중</div>
+<script>(function(){{var id=new URLSearchParams(location.search).get('id');if(id&&/^[a-z0-9-]+$/.test(id)){{var u='{P}portal/history.html#'+id;document.getElementById('histframe').src=u;document.getElementById('histopen').href=u;}}}})();</script>
+"""
+page("find/history", "약 이야기 · 약의 역사", history_page, cur="find", desc="아스피린부터 최신 약까지, 우리가 먹는 약이 언제 어떻게 세상에 나왔는지 허가일 순서로 살펴보세요.")
 
 # ---------- 설명 카드 목록 ----------
 cards = f"""
@@ -219,6 +250,7 @@ for c in CARDS:
 <small>같은 경험을 한 사람 수가 곧 여기에 보입니다. 이용자 공감 수이며 실제 부작용 빈도가 아닙니다.</small>
 </div>
 <p><a class="btn ghost" href="../">다른 카드 보기</a> <a class="btn ghost" href="../../about/#report">내용이 틀렸어요</a></p>
+<div class="box more"><b>더 읽을거리</b> — 같은 의사가 쓰는 <a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 「신경과 전문의의 건강노트」</a>와 <a href="{INSTA}" target="_blank" rel="noopener">인스타그램 @neuro.md.kr</a>에서 증상과 약 이야기를 더 볼 수 있어요.</div>
 {ad_slot()}
 """
     page(f"cards/{c['slug']}", f"{c['short']} 카드", body, cur="find", desc=f"{c['title']} — {c['gist']}. 신경과 전문의 감수 설명 카드.")
@@ -308,7 +340,11 @@ about = f"""
 <li>2021.04 메디칼타임즈 — 편두통 CGRP 억제제 등장으로 치료율 높아질 것 <a href="https://www.medicaltimes.com/Main/News/NewsView.html?ID=1139780" target="_blank" rel="noopener">기사 보기</a></li>
 <li>2020.04 유튜브 「비온뒤」 — 두통, 오해와 진실 (만성두통·편두통 라이브) <a href="https://www.youtube.com/live/_bWhpCGUHhI" target="_blank" rel="noopener">영상 보기</a></li>
 </ul>
-<p>블로그: <a href="https://blog.naver.com/neuromdkr" target="_blank" rel="noopener">신경과 전문의의 건강노트</a></p>
+<h2>블로그와 인스타그램</h2>
+<div class="grid">
+{item(BLOG, "📝 네이버 블로그", "「신경과 전문의의 건강노트」 (필명 신경노트)", ext=True)}
+{item(INSTA, "📷 인스타그램 @neuro.md.kr", "그림 카드로 보는 신경과·약 이야기", ext=True)}
+</div>
 <h2>세 가지 약속</h2>
 <ol>
 <li><b>출처가 보인다.</b> 모든 페이지에 출처·감수자·날짜를 적습니다.</li>

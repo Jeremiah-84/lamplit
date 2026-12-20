@@ -30,7 +30,7 @@
 
 <h2>무엇을 하시겠어요?</h2>
 <div class="paths">
-<a class="path" href="find/"><b>🔎 찾기</b><span>설명 카드, 약 부작용, 알약 모양, 같이 먹으면 안 되는 약</span></a>
+<a class="path" href="find/"><b>🔎 찾기</b><span>설명 카드, 약 부작용, 같이 먹으면 안 되는 약, 약의 역사</span></a>
 <a class="path" href="my/"><b>💊 내 약</b><span>내 약과 부모님 약 목록, 복약 알림, 진료 전에 적어 둘 질문</span></a>
 <a class="path" href="share/"><b>🤝 나누기</b><span>'나도 그랬어요' — 같은 경험을 한 사람이 몇 명인지 보기</span></a>
 </div>
@@ -41,8 +41,10 @@
 </div>
 <p><a class="btn ghost" href="cards/">설명 카드 전체 보기</a></p>
 
-<h2>오늘의 한 가지</h2>
-<div class="slot">매일 바뀌는 약 이야기·퀴즈 한 개가 여기 들어옵니다. (내약노트의 50개를 가져올 예정 · 준비 중)</div>
+<h2>오늘의 약 이야기</h2>
+<div id="today" class="box today" data-src="https://jeremiah-84.github.io/drug-adr/portal/history.json">
+<a href="find/history/">약의 역사 타임라인 보기 →</a>
+</div>
 
 <h2>부모님 휴대폰에 램플릿 넣어 드리기</h2>
 <div class="box">
@@ -52,6 +54,13 @@
 <li><b>아이폰(사파리):</b> 아래 가운데 공유 버튼 → <b>“홈 화면에 추가”</b></li>
 </ul>
 <p style="margin-bottom:0">홈 화면에 생긴 램플릿 아이콘을 누르면 바로 들어옵니다. 오른쪽 위 <b>가가</b> 버튼으로 글씨를 크게 할 수 있어요.</p>
+</div>
+
+<h2>신경과 전문의의 건강노트</h2>
+<p class="lead" style="margin-bottom:12px">같은 의사가 쓰는 블로그와 인스타그램이에요. 진료실에서 자주 받는 질문을 매주 쉬운 글과 그림으로 올립니다.</p>
+<div class="grid">
+<a class="card" href="https://blog.naver.com/neuromdkr" target="_blank" rel="noopener"><b>📝 네이버 블로그</b><small>「신경과 전문의의 건강노트」 — 증상과 약 이야기를 길게, 차근차근</small></a>
+<a class="card" href="https://www.instagram.com/neuro.md.kr/" target="_blank" rel="noopener"><b>📷 인스타그램 @neuro.md.kr</b><small>한 장씩 넘겨 보는 그림 카드로 짧게</small></a>
 </div>
 
 <div class="box pro-area">
@@ -64,7 +73,7 @@
 
 </main>
 <footer class="site"><div class="in">
-<a href="about/">만든 사람과 원칙</a><a href="https://jeremiah-84.github.io/drug-adr/privacy.html">개인정보처리방침</a><a href="about/#report">오류 알리기</a><br>
+<a href="about/">만든 사람과 원칙</a><a href="https://jeremiah-84.github.io/drug-adr/privacy.html">개인정보처리방침</a><a href="about/#report">오류 알리기</a><a href="https://blog.naver.com/neuromdkr" target="_blank" rel="noopener">블로그</a><a href="https://www.instagram.com/neuro.md.kr/" target="_blank" rel="noopener">인스타그램</a><br>
 이 사이트의 정보는 일반적인 안내이며 진료를 대신하지 않습니다. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요.<br>
 운영: 노트랩(NoteLab) · 감수: 신경과 전문의 김경우
 </div></footer>
