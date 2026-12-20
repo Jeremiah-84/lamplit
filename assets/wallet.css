@@ -1,0 +1,119 @@
+/* 가족 약 지갑 — 잡지 콘셉트(네모·얇은 선)를 따르고, 누르는 곳 48px 이상 */
+.wallet{max-width:860px;margin:0 0 32px}
+.wallet .hint,.w-modal .hint{color:var(--quiet);font-size:.9rem}
+.wallet h2{margin:0}
+.w-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--ink);margin-bottom:28px}
+.w-tab{min-height:56px;padding:0 20px;font-size:1.05rem;background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;color:var(--ink);font-family:var(--serif)}
+.w-tab small{font-family:var(--latin);color:var(--quiet);font-size:.95rem;margin-left:2px}
+.w-tab[aria-selected="true"]{border-bottom-color:var(--ink);font-weight:600}
+.w-tab.add{color:var(--quiet);font-family:inherit;font-size:.95rem}
+.w-tab:hover{background:var(--accent-soft)}
+.w-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:16px}
+.w-head h2 small{display:block;font-family:var(--latin);font-style:italic;font-size:1rem;color:var(--quiet);margin-top:2px}
+.w-actions,.w-row,.w-quick,.w-morebody{display:flex;flex-wrap:wrap;gap:8px}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.btn.danger{border-color:#a3402c;color:#a3402c;background:#fff}
+.btn.danger:hover{background:#a3402c;color:#fff}
+button.btn.danger[type=submit]{background:#a3402c;color:#fff}
+/* 확인 결과 */
+.w-check{margin:0 0 20px}
+.w-ok{border-left:3px solid #4d7a52;background:#f4f8f3;padding:12px 16px;margin:0}
+.w-ok b{display:block}
+.w-ok small{display:block;color:var(--quiet);font-size:.88rem}
+.w-ok.quiet{border-left-color:var(--line);background:#faf9f6;color:var(--quiet);font-size:.92rem}
+.w-warn{border:1px solid #d9a08f;border-left:4px solid #b4472f;background:#fff6f2;padding:14px 18px}
+.w-warnhead{margin:0 0 6px;font-weight:600}
+.w-warnhead b{color:#a3402c}
+.w-warn ul{margin:0;padding-left:1.1em}
+.w-warn li{margin:6px 0}
+.w-warn li small{display:block;color:var(--quiet);font-size:.86rem}
+.w-warnfoot{margin:10px 0 0;font-size:.9rem;color:var(--quiet)}
+/* 약 넣기 */
+.w-add{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;margin:0 0 8px;position:relative}
+.w-lbl{display:block;margin-bottom:8px}
+.w-lbl small,.w-add legend small{color:var(--quiet);font-size:.88rem}
+.w-qrow{display:flex;gap:8px}
+.w-input{flex:1;min-width:0;width:100%;min-height:56px;font-size:1.05rem;padding:0 16px;border:1px solid #bdb5a8;border-radius:0;background:#fff;color:var(--ink);font-family:inherit}
+.w-input:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:var(--ink)}
+.w-sugg{position:absolute;left:0;right:0;z-index:4;background:#fff;border:1px solid var(--ink);box-shadow:0 12px 32px rgba(35,32,28,.14);max-height:60vh;overflow:auto;margin-top:4px}
+.w-sg{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;min-height:56px;padding:10px 16px;border:0;border-bottom:1px solid var(--line);background:#fff;cursor:pointer;font-size:1rem;color:var(--ink);font-family:inherit}
+.w-sg small{color:var(--quiet);font-size:.85rem}
+.w-sg em{font-style:normal;font-size:.8rem;border:1px solid var(--line);padding:0 6px;margin-left:4px;color:var(--quiet)}
+.w-sg.on,.w-sg:hover,.w-sg:focus{background:var(--accent-soft)}
+.w-sg.free{background:#faf9f6}
+.w-sg-msg{padding:14px 16px;color:var(--quiet);border-bottom:1px solid var(--line)}
+.w-picked{font-size:1.15rem;margin:0 0 12px}
+.w-picked small{display:block;font-size:.88rem;color:var(--quiet)}
+.w-add fieldset{border:0;padding:0;margin:0 0 14px}
+.w-add legend{padding:0;margin-bottom:8px}
+.w-chips{display:flex;flex-wrap:wrap;gap:8px}
+.w-chip{min-height:52px;min-width:72px;padding:0 16px;font-size:1rem;border:1px solid #bdb5a8;background:#fff;cursor:pointer;color:var(--ink);font-family:inherit}
+.w-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.w-chip[aria-pressed="true"]::before{content:"✓ "}
+.w-add #w-memo{margin-bottom:14px}
+/* 약 목록 */
+.w-list{list-style:none;margin:0;padding:0;counter-reset:w}
+.w-med{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line);counter-increment:w}
+.w-medmain{flex:1 1 320px;min-width:0;position:relative;padding-left:44px}
+.w-medmain::before{content:counter(w,decimal-leading-zero);position:absolute;left:0;top:-2px;font-family:var(--latin);font-size:1.35rem;color:var(--accent)}
+.w-name{font-size:1.15rem;font-family:var(--serif);font-weight:600}
+.w-cls{display:inline-block;margin-left:8px;font-size:.82rem;border:1px solid var(--line);padding:0 8px;color:var(--quiet);vertical-align:2px}
+.w-ing{display:block;color:var(--quiet);font-size:.9rem}
+.w-ing.nodata{color:#8a5a2b}
+.w-whens{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.w-when{font-size:.85rem;background:var(--accent-soft);padding:2px 10px}
+.w-memo{margin:6px 0 0;font-size:.95rem}
+.w-medbtn{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
+.w-medbtn a,.linkbtn{min-height:48px;display:inline-flex;align-items:center;padding:0 10px;font-size:.92rem;color:var(--ink)}
+.linkbtn{background:none;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:inherit}
+.w-empty{color:var(--quiet);padding:18px 0;margin:0}
+.w-more{margin-top:28px;border-top:1px solid var(--line)}
+.w-more summary{min-height:52px;display:flex;align-items:center;cursor:pointer;color:var(--quiet)}
+.w-morebody{padding:4px 0 8px}
+.w-morebody .hint{flex-basis:100%;margin:4px 0 0}
+.w-file{cursor:pointer}
+/* 처음 화면 */
+.w-start h2{margin-bottom:16px}
+.w-quick{margin-bottom:24px}
+.w-quick .btn{min-width:110px;justify-content:center;font-size:1.1rem}
+.w-how{padding-left:1.2em;margin:0 0 24px;color:var(--quiet)}
+.w-how li{margin:6px 0}
+.w-how b{color:var(--ink)}
+/* 대화상자 */
+.w-modal{position:fixed;inset:0;z-index:50;background:rgba(35,32,28,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.w-modalbox{background:#fff;max-width:520px;width:100%;padding:24px;border-top:3px solid var(--ink);max-height:90vh;overflow:auto}
+.w-modalbox h2{font-size:1.35rem;margin:0 0 12px}
+.w-modalbox .w-input{margin:4px 0 16px}
+.w-modalbox .w-row{margin-top:12px}
+.w-recv{margin:0;padding-left:1.1em}
+.w-recv small{color:var(--quiet)}
+/* 진료실에서 보여 주기 */
+.w-noscroll,.w-noscroll body{overflow:hidden}
+.w-show{position:fixed;inset:0;z-index:60;background:#fff;overflow:auto}
+.w-showbox{max-width:980px;margin:0 auto;padding:20px 20px 40px;font-size:1.2rem}
+.w-showtop{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.w-showbox h2{font-size:2rem;border-bottom:2px solid var(--ink);padding-bottom:8px;margin:0 0 8px}
+.w-showbox h2 small{font-size:1rem;color:var(--quiet);font-family:var(--latin);font-style:italic;margin-left:8px}
+.w-showtbl{width:100%;border-collapse:collapse}
+.w-showtbl th{text-align:left;font-size:.85rem;color:var(--quiet);font-weight:500;padding:8px 10px;border-bottom:1px solid var(--line)}
+.w-showtbl td{padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.w-showtbl td b{font-size:1.3rem}
+.w-showtbl td small{display:block;font-size:.9rem;color:var(--quiet)}
+.w-showwarn{margin:16px 0 0;padding:10px 14px;border-left:4px solid #b4472f;background:#fff6f2}
+.w-showfoot{margin-top:20px;color:var(--quiet);font-size:.85rem}
+@media (max-width:640px){
+ .w-showtbl thead{display:none}
+ .w-showtbl tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}
+ .w-showtbl td{display:block;border:0;padding:2px 4px}
+ .w-tab{padding:0 14px}
+}
+/* 알림 */
+.w-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:14px 20px;max-width:min(92vw,560px);z-index:70;transition:opacity .2s,transform .2s;font-size:1rem}
+.w-toast.on{opacity:1;transform:translate(-50%,0)}
+.w-toast.warn{background:#a3402c}
+@media (prefers-reduced-motion:reduce){.w-toast{transition:none}}
+@media print{
+ body>*:not(.w-show){display:none!important}
+ .w-show{position:static;overflow:visible}
+ .no-print{display:none!important}
+}
