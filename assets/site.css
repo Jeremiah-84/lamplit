@@ -188,6 +188,7 @@ h3{font-family:var(--serif);font-weight:600}
 .kicker .ko{letter-spacing:.12em}
 .spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;margin-bottom:48px}
 .spread h2,.spread .lead{margin:0}
+.home .spread h2,.home .spread .lead{margin-bottom:0!important}
 /* 버튼: 네모, 얇은 선 */
 .search button,.btn{border-radius:0;border-width:1px;font-weight:500;letter-spacing:.04em}
 .search input{border-radius:0;border-width:1px;border-color:#bdb5a8}
@@ -294,3 +295,5 @@ main.page .ad{margin-top:80px}
  main.page .grid{gap:16px}
  main.page .ad{margin-top:56px}
 }
+/* 부모님 칸 약통 그림: 첫 화면 표지처럼 조금 줄여 둘레 여백 (2026-12-20) */
+@media (min-width:861px){#family .split__pic{width:84%;justify-self:center;align-self:center}}
