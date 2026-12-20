@@ -88,16 +88,29 @@
   } else reveals.forEach(function (el) { el.classList.add('is-in'); });
   var pins = [].slice.call(document.querySelectorAll('[data-pin]'));
   if (!calm && pins.length) {
-    var pin = function () {
-      pins.forEach(function (sec) {
-        var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
-        var p = span > 0 ? Math.max(0, Math.min(1, -r.top / span)) : 1;
-        sec.style.setProperty('--p', p.toFixed(3));
-      });
+    // 스크롤 위치(target)를 바로 쓰지 않고 매 프레임 조금씩 따라가게(cur) 해서 부드럽게 커진다.
+    var cur = pins.map(function () { return 0; }), running = false;
+    var ease = function (t) { return t * t * (3 - 2 * t); }; // 시작과 끝을 천천히
+    var target = function (sec) {
+      var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
+      return span > 0 ? Math.max(0, Math.min(1, -r.top / span)) : 1;
     };
-    addEventListener('scroll', function () { requestAnimationFrame(pin); }, { passive: true });
-    addEventListener('resize', pin);
-    pin();
+    var step = function () {
+      var moving = false;
+      pins.forEach(function (sec, i) {
+        var t = target(sec), d = t - cur[i];
+        cur[i] = Math.abs(d) < 0.001 ? t : cur[i] + d * 0.08;
+        if (cur[i] !== t) moving = true;
+        sec.style.setProperty('--p', ease(cur[i]).toFixed(4));
+      });
+      running = moving;
+      if (moving) requestAnimationFrame(step);
+    };
+    var kick = function () { if (!running) { running = true; requestAnimationFrame(step); } };
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick);
+    pins.forEach(function (sec, i) { cur[i] = target(sec); });
+    kick();
   }
   var movers = [].slice.call(document.querySelectorAll('[data-move] img'));
   if (!calm && movers.length) {

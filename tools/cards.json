@@ -18,9 +18,9 @@
  {"slug": "kidney", "short": "콩팥과 약", "title": "콩팥이 약할 때 조심할 약", "gist": "용량을 줄이거나 피해야 하는 대표 약", "cat": "만성질환 약", "reviewed": "2026-12-20"},
  {"slug": "liver", "short": "간수치와 약", "title": "간수치가 올랐을 때 확인할 약", "gist": "간수치를 올릴 수 있는 흔한 약과 건강식품", "cat": "만성질환 약", "reviewed": "2026-12-20"},
  {"slug": "constipation", "short": "변비약", "title": "변비약 종류와 쓰는 법", "gist": "물·섬유질과 약의 종류별 차이", "cat": "만성질환 약", "reviewed": "2026-12-20"},
- {"slug": "too-many-pills", "short": "약이 너무 많을 때", "title": "어르신 약이 너무 많을 때", "gist": "약 정리 상담 받는 법", "cat": "노인·가족", "reviewed": "2026-12-20"},
- {"slug": "elderly-caution", "short": "어르신 조심할 약", "title": "어르신이 조심할 약", "gist": "졸림·낙상·기억력 저하를 부르는 약", "cat": "노인·가족", "reviewed": "2026-12-20"},
- {"slug": "caregiver", "short": "부모님 약 챙기기", "title": "부모님 약 대신 챙기는 법", "gist": "약 달력·약통·목록 공유", "cat": "노인·가족", "reviewed": "2026-12-20"},
+ {"slug": "too-many-pills", "short": "약이 너무 많을 때", "title": "어르신 약이 너무 많을 때", "gist": "약 정리 상담 받는 법", "cat": "어르신·가족", "reviewed": "2026-12-20"},
+ {"slug": "elderly-caution", "short": "어르신 조심할 약", "title": "어르신이 조심할 약", "gist": "졸림·낙상·기억력 저하를 부르는 약", "cat": "어르신·가족", "reviewed": "2026-12-20"},
+ {"slug": "caregiver", "short": "부모님 약 챙기기", "title": "부모님 약 대신 챙기는 법", "gist": "약 달력·약통·목록 공유", "cat": "어르신·가족", "reviewed": "2026-12-20"},
  {"slug": "mri-ct", "short": "MRI와 CT", "title": "MRI와 CT는 무엇이 다른가", "gist": "어떤 때 어떤 검사를 하는지", "cat": "검사·진료", "reviewed": "2026-12-20"},
  {"slug": "eeg-emg", "short": "뇌파·근전도", "title": "뇌파·근전도 검사 전 준비", "gist": "머리 감기, 약, 아픈 정도", "cat": "검사·진료", "reviewed": "2026-12-20"},
  {"slug": "before-visit", "short": "진료 전 메모", "title": "진료 전에 적어 갈 것", "gist": "언제·어디서·얼마나, 먹는 약 목록", "cat": "검사·진료", "reviewed": "2026-12-20"}
