@@ -80,7 +80,7 @@ async function showDrug(id,fromProduct){
   const date=r.date?`${r.date.slice(0,4)}.${r.date.slice(4,6)}.${r.date.slice(6,8)}`:'';
   const total=Object.values(groups).reduce((a,b)=>a+b.length,0);
   const dl=DEP_IDS.has(id)?depLines(r.txt):[];
-  const dep=DEP_IDS.has(id)?`<div class="note" style="margin-top:12px">${icon('warn')}<div><b>의존성 주의</b> <span class="tag draft">감수 중</span><div style="margin-top:4px">오래 먹으면 내성이나 의존이 생길 수 있는 약이에요. 처방받은 양과 기간을 지키고, 줄이거나 끊을 때는 스스로 갑자기 끊지 말고 처방한 의사와 먼저 상의하세요.</div>${dl.slice(0,2).map(t=>`<div class="q">“${esc(t.length>200?t.slice(0,200)+'…':t)}”</div>`).join('')}<a href="dependence.html" style="font-size:.88rem;display:inline-block;margin-top:6px">의존·중독 안내 보기 →</a></div></div>`:'';
+  const dep=DEP_IDS.has(id)?`<div class="note" style="margin-top:12px">${icon('warn')}<div><b>의존성 주의</b><div style="margin-top:4px">오래 먹으면 내성이나 의존이 생길 수 있는 약이에요. 처방받은 양과 기간을 지키고, 줄이거나 끊을 때는 스스로 갑자기 끊지 말고 처방한 의사와 먼저 상의하세요.</div>${dl.slice(0,2).map(t=>`<div class="q">“${esc(t.length>200?t.slice(0,200)+'…':t)}”</div>`).join('')}<a href="dependence.html" style="font-size:.88rem;display:inline-block;margin-top:6px">의존·중독 안내 보기 →</a></div></div>`:'';
   out.innerHTML=`<div class="layout"><div>
   <div class="alert">${icon('info')}<span>이상반응 목록은 "이런 일이 보고된 적이 있다"는 뜻이지, 누구에게나 생긴다는 뜻이 아니에요. 걱정되는 증상이 있어도 약을 스스로 끊지 말고 의사·약사와 먼저 상의하세요.</span></div>${dep}
   <h2 style="margin-top:32px">이상반응 <span style="color:var(--muted);font-weight:500;font-size:1rem">${total}개</span></h2>
