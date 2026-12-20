@@ -34,4 +34,15 @@
 .port article.post h2{font-family:var(--serif);font-weight:400}
 .port .q{font-size:.92rem}
 .port .card{padding:20px 22px}
+.port .about-drug{margin:0 0 32px;padding:24px 26px;background:#fff;border:1px solid #ece6db;border-top:3px solid var(--accent);box-shadow:var(--shadow)}
+.port .about-drug h2{margin:0 0 12px}
+.port .about-drug .easy{font-size:1.2rem;margin:0 0 6px}
+.port .about-drug .tip{color:var(--ink2);margin:0 0 14px}
+.port .about-drug .cls{margin:0 0 4px;color:var(--ink2)}.port .about-drug .cls span{color:var(--muted);margin-right:8px}
+.port .about-drug h3{font-size:1.15rem;margin:26px 0 10px;padding-top:18px;border-top:1px solid #ece6db}
+.port .about-drug .doc p{margin:0 0 8px;line-height:1.75}.port .about-drug .doc .st{font-weight:700;margin-top:12px}
+.port .about-drug .doc.clamp{max-height:15em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.port .about-drug .more{margin:6px 0 0;padding:10px 18px;min-height:44px;background:#fff;border:1px solid var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.port .about-drug .warn{background:#fff7e8;border-left:3px solid var(--accent);padding:10px 14px;margin:0 0 12px;font-size:.95rem}
+.port .about-drug .src{color:var(--muted);font-size:.86rem;margin:14px 0 0}
 .port .organ .card{padding:20px 22px}

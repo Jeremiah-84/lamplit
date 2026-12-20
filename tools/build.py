@@ -470,6 +470,17 @@ _PORT_CSS = _pscope(_prd("portal.css")) + """
 .port article.post h2{font-family:var(--serif);font-weight:400}
 .port .q{font-size:.92rem}
 .port .card{padding:20px 22px}
+.port .about-drug{margin:0 0 32px;padding:24px 26px;background:#fff;border:1px solid #ece6db;border-top:3px solid var(--accent);box-shadow:var(--shadow)}
+.port .about-drug h2{margin:0 0 12px}
+.port .about-drug .easy{font-size:1.2rem;margin:0 0 6px}
+.port .about-drug .tip{color:var(--ink2);margin:0 0 14px}
+.port .about-drug .cls{margin:0 0 4px;color:var(--ink2)}.port .about-drug .cls span{color:var(--muted);margin-right:8px}
+.port .about-drug h3{font-size:1.15rem;margin:26px 0 10px;padding-top:18px;border-top:1px solid #ece6db}
+.port .about-drug .doc p{margin:0 0 8px;line-height:1.75}.port .about-drug .doc .st{font-weight:700;margin-top:12px}
+.port .about-drug .doc.clamp{max-height:15em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.port .about-drug .more{margin:6px 0 0;padding:10px 18px;min-height:44px;background:#fff;border:1px solid var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.port .about-drug .warn{background:#fff7e8;border-left:3px solid var(--accent);padding:10px 14px;margin:0 0 12px;font-size:.95rem}
+.port .about-drug .src{color:var(--muted);font-size:.86rem;margin:14px 0 0}
 .port .organ .card{padding:20px 22px}
 """
 _pjs = _prd("portal.js")
@@ -518,7 +529,29 @@ def port_page(src, out, title, desc, crumb_t, sub=False):
     js = js.replace("C.innerHTML=`<a href=\"index.html\">홈</a> / <a href=\"drug.html\">약 사전</a>${crumb?' / '+esc(crumb):''}`",
                     "C.innerHTML=`<a href=\"/find/\">찾기</a> › <a href=\"/find/drug/\">약 사전</a>${crumb?' › '+esc(crumb):''}`")
     js = js.replace("C.innerHTML='<a href=\"index.html\">홈</a> / 약 사전'", "C.innerHTML='<a href=\"/find/\">찾기</a> › 약 사전'")
-    js = js.replace("location.pathname", "location.pathname")
+    if src == "drug.html":
+        # 부작용 위에 '이 약은' 설명: 쉬운 말(램플릿 easy.json, 감수 중) + 식약처 약효 분류·허가 효능·효과(brief.json, 원문)
+        js = js.replace('out.innerHTML=`<div class="layout"><div>', 'const AB=await aboutHtml(id,r);out.innerHTML=`<div class="layout"><div>${AB}', 1)
+        js += """
+let BRIEF=null,EASY=null;
+async function aboutHtml(id,x){
+  if(!BRIEF)BRIEF=fetch(DATA+'brief.json').then(r=>r.json()).catch(()=>({}));
+  if(!EASY)EASY=fetch('/assets/easy.json').then(r=>r.json()).catch(()=>({use:{}}));
+  const [b,e]=await Promise.all([BRIEF,EASY]);const br=b[id]||[],ez=(e.use||{})[id];
+  const ee=(x.ee||[]).filter(s=>s[0]||s[1].length),ud=(x.ud||[]).filter(s=>s[0]||s[1].length);
+  if(!br[0]&&!br[1]&&!ez&&!ee.length&&!ud.length)return '';
+  const doc=(secs,k)=>{const n=secs.reduce((a,s)=>a+s[0].length+s[1].join('').length,0);
+    const h=secs.map(([t,ps])=>(t?`<p class="st">${esc(t)}</p>`:'')+ps.map(p=>`<p>${esc(p)}</p>`).join('')).join('');
+    return n>420?`<div class="doc clamp" id="doc-${k}">${h}</div><button type="button" class="more" aria-expanded="false" aria-controls="doc-${k}" onclick="const d=document.getElementById('doc-${k}'),o=d.classList.toggle('clamp');this.setAttribute('aria-expanded',!o);this.textContent=o?'전체 보기':'접기'">전체 보기</button>`:`<div class="doc">${h}</div>`};
+  const ef=ee.length?doc(ee,'ee'):(br[1]?`<div class="doc"><p>${esc(br[1])}</p></div>`:'');
+  return `<section class="about-drug"><h2>이 약은</h2>
+  ${ez?`<p class="easy">${esc(ez.use)}</p>${ez.tip?`<p class="tip">${esc(ez.tip)}</p>`:''}`:''}
+  ${br[0]?`<p class="cls"><span>약효 분류</span> ${esc(br[0])}</p>`:''}
+  ${ef?`<h3>효능·효과</h3>${ef}`:''}
+  ${ud.length?`<h3>용법·용량</h3><p class="warn">실제로 먹는 양과 횟수는 처방과 약 봉투 안내를 따르세요. 아래는 허가된 일반 기준이에요.</p>${doc(ud,'ud')}`:''}
+  <p class="src">식약처 의약품 허가사항(대표 제품 ${esc(x.product||'')} 첨부문서) 원문이에요. 같은 성분이라도 제품마다 조금 다를 수 있어요.</p></section>`;
+}
+"""
     body = f"""
 {'<div class="crumb" id="crumb">' + _re.sub(r'^<div class="crumb">|</div>$', '', _crumb(crumb_t, sub)) + '</div>'}
 <div class="port">

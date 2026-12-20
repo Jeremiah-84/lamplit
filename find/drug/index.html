@@ -94,7 +94,7 @@ async function showDrug(id,fromProduct){
   const total=Object.values(groups).reduce((a,b)=>a+b.length,0);
   const dl=DEP_IDS.has(id)?depLines(r.txt):[];
   const dep=DEP_IDS.has(id)?`<div class="note" style="margin-top:12px">${icon('warn')}<div><b>의존성 주의</b> <span class="tag draft">감수 중</span><div style="margin-top:4px">오래 먹으면 내성이나 의존이 생길 수 있는 약이에요. 처방받은 양과 기간을 지키고, 줄이거나 끊을 때는 스스로 갑자기 끊지 말고 처방한 의사와 먼저 상의하세요.</div>${dl.slice(0,2).map(t=>`<div class="q">“${esc(t.length>200?t.slice(0,200)+'…':t)}”</div>`).join('')}<a href="/find/dependence/" style="font-size:.88rem;display:inline-block;margin-top:6px">의존·중독 안내 보기 →</a></div></div>`:'';
-  out.innerHTML=`<div class="layout"><div>
+  const AB=await aboutHtml(id,r);out.innerHTML=`<div class="layout"><div>${AB}
   <div class="alert">${icon('info')}<span>이상반응 목록은 "이런 일이 보고된 적이 있다"는 뜻이지, 누구에게나 생긴다는 뜻이 아니에요. 걱정되는 증상이 있어도 약을 스스로 끊지 말고 의사·약사와 먼저 상의하세요.</span></div>${dep}
   <h2 style="margin-top:32px">이상반응 <span style="color:var(--muted);font-weight:500;font-size:1rem">${total}개</span></h2>
   ${[4,3,2,1].filter(l=>groups[l].length).map(l=>`<div class="lvhead"><span class="lv lv${l}">${LV[l]}</span><small>${LVTXT[l]}</small><span class="cnt">${groups[l].length}개</span></div>
@@ -116,6 +116,25 @@ async function showDrug(id,fromProduct){
     <a class="tile" href="/find/check/"><span class="ico">${icon('layers')}</span>${icon('arrow')}<b>같이 먹어도 되나요?</b><span>다른 약과 성분이 겹치는지 확인</span></a>
   </aside></div>`;
   scrollTo({top:0});
+}
+
+let BRIEF=null,EASY=null;
+async function aboutHtml(id,x){
+  if(!BRIEF)BRIEF=fetch(DATA+'brief.json').then(r=>r.json()).catch(()=>({}));
+  if(!EASY)EASY=fetch('/assets/easy.json').then(r=>r.json()).catch(()=>({use:{}}));
+  const [b,e]=await Promise.all([BRIEF,EASY]);const br=b[id]||[],ez=(e.use||{})[id];
+  const ee=(x.ee||[]).filter(s=>s[0]||s[1].length),ud=(x.ud||[]).filter(s=>s[0]||s[1].length);
+  if(!br[0]&&!br[1]&&!ez&&!ee.length&&!ud.length)return '';
+  const doc=(secs,k)=>{const n=secs.reduce((a,s)=>a+s[0].length+s[1].join('').length,0);
+    const h=secs.map(([t,ps])=>(t?`<p class="st">${esc(t)}</p>`:'')+ps.map(p=>`<p>${esc(p)}</p>`).join('')).join('');
+    return n>420?`<div class="doc clamp" id="doc-${k}">${h}</div><button type="button" class="more" aria-expanded="false" aria-controls="doc-${k}" onclick="const d=document.getElementById('doc-${k}'),o=d.classList.toggle('clamp');this.setAttribute('aria-expanded',!o);this.textContent=o?'전체 보기':'접기'">전체 보기</button>`:`<div class="doc">${h}</div>`};
+  const ef=ee.length?doc(ee,'ee'):(br[1]?`<div class="doc"><p>${esc(br[1])}</p></div>`:'');
+  return `<section class="about-drug"><h2>이 약은</h2>
+  ${ez?`<p class="easy">${esc(ez.use)}</p>${ez.tip?`<p class="tip">${esc(ez.tip)}</p>`:''}`:''}
+  ${br[0]?`<p class="cls"><span>약효 분류</span> ${esc(br[0])}</p>`:''}
+  ${ef?`<h3>효능·효과</h3>${ef}`:''}
+  ${ud.length?`<h3>용법·용량</h3><p class="warn">실제로 먹는 양과 횟수는 처방과 약 봉투 안내를 따르세요. 아래는 허가된 일반 기준이에요.</p>${doc(ud,'ud')}`:''}
+  <p class="src">식약처 의약품 허가사항(대표 제품 ${esc(x.product||'')} 첨부문서) 원문이에요. 같은 성분이라도 제품마다 조금 다를 수 있어요.</p></section>`;
 }
 </script>
 <aside class="ad" aria-label="광고"><span class="label">광고</span><div class="slot" style="margin:0">광고 자리 (본문과 섞이지 않게 맨 아래에만)</div></aside>
