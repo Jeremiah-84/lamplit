@@ -184,7 +184,7 @@ home = f"""
 </div>
 <p class="actions"><a class="btn" href="find/history/">약의 역사 보기</a></p>
 </div>
-<a class="story__pic" href="find/history/" data-move aria-label="약의 역사 타임라인 크게 보기"><img src="assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1728" height="701" loading="lazy"></a>
+<a class="story__pic" href="find/history/" data-move aria-label="약의 역사 타임라인 크게 보기"><img src="assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1440" height="560" loading="lazy"></a>
 </div>
 </div>
 </section>
@@ -193,7 +193,7 @@ home = f"""
 <div class="wrap">
 {kicker(3, "Family", "부모님과 함께")}
 <div class="split">
-<figure class="split__pic" data-reveal="up"><img src="assets/pill-organizer.webp" alt="요일별 약통에 담긴 알약들" width="1200" height="800" loading="lazy"><figcaption>요일별 약통 · 사진 Stevepb (CC0)</figcaption></figure>
+<figure class="split__pic" data-reveal="up"><img src="assets/pill-organizer.webp" alt="저녁 햇살이 드는 나무 식탁 위 월요일부터 일요일까지 칸이 나뉜 약통, 찻잔과 안경, ‘약 챙겨드세요!’ 쪽지" width="1152" height="864" loading="lazy"><figcaption>요일별 약통 · AI 생성 이미지</figcaption></figure>
 <div class="prose">
 <h2>부모님 휴대폰에 램플릿 넣어 드리기</h2>
 <p class="first">부모님 휴대폰에서 <b>네이버</b>를 열고 <b>“램플릿”</b>을 검색해 들어온 뒤,</p>
@@ -289,7 +289,7 @@ find = f"""
 </div>
 <h2>약 이야기</h2>
 <a class="histcard" href="history/">
-<img src="../assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1728" height="701" loading="lazy">
+<img src="../assets/history-preview.jpg" alt="약의 역사 타임라인: 1815년부터 지금까지 약 하나가 점 하나로 쌓인 그림" width="1440" height="560" loading="lazy">
 <span><b>약의 역사, 허가일로 따라가기</b>아스피린부터 최신 약까지, 우리가 먹는 약이 언제 어떻게 세상에 나왔는지. 점을 누르면 개발 이야기가 나와요.<em>크게 보기 →</em></span>
 </a>
 {ad_slot()}
@@ -355,6 +355,15 @@ _main = _re.search(r"<main><div class=\"wrap\">(.*?)</div></main>", _src, _re.S)
 _sheet = _re.search(r"(<div id=\"sheetRoot\">.*?)\s*<script src=\"portal.js\">", _src, _re.S).group(1)
 _js = _re.search(r"<script src=\"portal.js\"></script>\s*<script>(.*?)</script>", _src, _re.S).group(1)
 _js = _js.replace("href=\"drug.html?id=", f"target=\"_blank\" rel=\"noopener\" href=\"{P}portal/drug.html?id=")
+# 점 색을 모두 빛나는 금색 하나로 (2026-12-20 사용자 요청)
+_js = _js.replace("g.fillStyle='rgba(233,240,237,.45)'", "g.fillStyle='rgba(240,196,92,.42)'").replace("rgba(76,201,166,.75)", "rgba(240,196,92,.8)")
+_style += """
+.stage{--gold:#f0c45c;--c-pain:var(--gold);--c-inf:var(--gold);--c-cv:var(--gold);--c-neuro:var(--gold);--c-meta:var(--gold);--c-onc:var(--gold);--c-gi:var(--gold);--c-etc:var(--gold);
+ background:radial-gradient(120% 90% at 50% 110%,#3a2a0e 0,transparent 60%),var(--s-bg)}
+.hist{--c-pain:#b8892a;--c-inf:#b8892a;--c-cv:#b8892a;--c-neuro:#b8892a;--c-meta:#b8892a;--c-onc:#b8892a;--c-gi:#b8892a;--c-etc:#b8892a}
+.pt i{box-shadow:0 0 0 2px var(--s-bg),0 0 14px 4px rgba(240,196,92,.6),0 0 32px 6px rgba(240,196,92,.22)}
+.brush .m{box-shadow:0 0 4px rgba(240,196,92,.6)}
+"""
 _js = _js.replace("fetch('history.json')", f"fetch('{P}portal/history.json')")
 _pjs = _rd("portal.js")
 _ic = _re.search(r"const IC=\{.*?\n\};", _pjs, _re.S).group(0)
@@ -586,7 +595,7 @@ about = f"""
 </ul>
 <h2 id="credits">사진 출처</h2>
 <ul>
-<li>약통 사진: <a href="https://commons.wikimedia.org/wiki/File:Pill_Organizer_With_Vitamins_And_Medicines.jpg" target="_blank" rel="noopener">Stevepb</a>, 위키미디어 공용 (CC0)</li>
+<li>첫 화면 표지, 약통, 펜라이트 그림: AI 생성 이미지</li>
 <li>아이콘: Lucide (ISC 라이선스)</li>
 </ul>
 <h2 id="report">내용이 틀렸을 때</h2>

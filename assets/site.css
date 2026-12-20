@@ -107,7 +107,7 @@ a.path b{margin-top:2px}
 .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
 .card b .ic{display:inline-block;width:24px;height:24px;margin:0 8px -5px 0}
 .story__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
-.story__pic{display:block;border-radius:16px;overflow:hidden;background:#0b0f0e;aspect-ratio:1728/701;position:relative}
+.story__pic{display:block;border-radius:16px;overflow:hidden;background:#0b0f0e;aspect-ratio:1440/560;position:relative}
 .story__pic img{display:block;width:100%;height:calc(100% + 96px);object-fit:cover;margin-top:-48px;will-change:transform}
 .today .yr{display:inline-block;font-weight:800;color:#6a4405;background:var(--accent-soft);border-radius:8px;padding:0 10px;margin-right:8px}
 .today b.nm{font-size:1.2rem}
