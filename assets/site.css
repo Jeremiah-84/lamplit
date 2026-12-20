@@ -150,7 +150,7 @@ a.path b{margin-top:2px}
 
 /* 큰 장면: 약의 역사 그림이 화면에 머물며 커진다 (PC, 움직임 허용일 때만) */
 @media (min-width:861px) and (prefers-reduced-motion:no-preference){
- .js .story[data-pin]{height:300vh;padding:0!important}
+ .js .story[data-pin]{height:180vh;padding:0!important}
  .js .story__stick{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
  .js .story__stick>.wrap{width:100%}
  .js .story__grid{grid-template-columns:minmax(0,1fr);gap:24px}
