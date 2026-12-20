@@ -107,7 +107,7 @@ a.path b{margin-top:2px}
 .grid.two{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
 .card b .ic{display:inline-block;width:24px;height:24px;margin:0 8px -5px 0}
 .story__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:center}
-.story__pic{display:block;border-radius:16px;overflow:hidden;background:#0b0f0e;aspect-ratio:1728/701;position:relative}
+.story__pic{display:block;border-radius:16px;overflow:hidden;background:#0b0f0e;aspect-ratio:1440/560;position:relative}
 .story__pic img{display:block;width:100%;height:calc(100% + 96px);object-fit:cover;margin-top:-48px;will-change:transform}
 .today .yr{display:inline-block;font-weight:800;color:#6a4405;background:var(--accent-soft);border-radius:8px;padding:0 10px;margin-right:8px}
 .today b.nm{font-size:1.2rem}
@@ -166,3 +166,98 @@ a.path b{margin-top:2px}
 .hero__pic img{border-radius:16px}
 .hero__pic figcaption{font-size:.8rem;color:var(--quiet);margin-top:8px;text-align:right}
 @media (max-width:860px){.hero__pic{max-width:300px}}
+
+/* ================= 잡지 콘셉트 (Kinfolk풍) =================
+   흰 바탕, 맨 위 메뉴만 따뜻한 미색. 제목은 명조(Noto Serif KR) + 영문 Cormorant Garamond,
+   본문은 읽기 쉬운 고딕. 꼭지마다 No. 번호와 영문 소제목, 얇은 선, 넉넉한 여백. */
+:root{--bg:#fff;--paper:#fffdf8;--ink:#23201c;--quiet:#5a544c;--line:#e4dfd6;--accent:#8a6a3b;--accent-soft:#f6efe3;
+ --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;--latin:"Cormorant Garamond","Noto Serif KR",Georgia,serif}
+body{background:#fff;color:var(--ink)}
+header.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--latin);font-weight:500;font-size:1.6rem;letter-spacing:.14em;text-transform:uppercase}
+.logo span{color:var(--ink)}
+nav.main a{font-weight:500;letter-spacing:.02em;border-radius:0}
+nav.main a[aria-current="page"]{background:transparent;box-shadow:inset 0 -2px 0 var(--ink)}
+nav.main a.pro{color:var(--ink)}
+.sizebtn{border-radius:0;border-width:1px}
+h1,h2,.hero__pre,blockquote{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h1{font-size:2.1rem;line-height:1.35}
+h2{font-size:1.65rem;line-height:1.4}
+h3{font-family:var(--serif);font-weight:600}
+.lead{color:var(--quiet)}
+/* 꼭지 머리: No. 01 · English · 한글 */
+.kicker{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;border-top:1px solid var(--ink);padding-top:14px;margin:0 0 40px;font-size:.85rem;color:var(--quiet)}
+.kicker .no{font-family:var(--latin);font-size:1.05rem;color:var(--ink);letter-spacing:.06em}
+.kicker .en{font-family:var(--latin);font-style:italic;font-size:1.15rem;color:var(--ink)}
+.kicker .ko{letter-spacing:.12em}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:end;margin-bottom:48px}
+.spread h2,.spread .lead{margin:0}
+/* 버튼: 네모, 얇은 선 */
+.search button,.btn{border-radius:0;border-width:1px;font-weight:500;letter-spacing:.04em}
+.search input{border-radius:0;border-width:1px;border-color:#bdb5a8}
+.search input:focus{border-color:var(--ink)}
+.box,.card,.slot,.ad,a.path,.read,a.histcard,.split__pic img,.hero__pic img,.story__pic{border-radius:0!important}
+.card{border-color:var(--line)}
+/* 차례 · 목록: 상자 대신 얇은 선과 번호 */
+ol.toc,ol.index,.toc ol{list-style:none;margin:0;padding:0}
+.toc a,.index a{display:grid;grid-template-columns:3.2rem minmax(0,1fr);column-gap:8px;align-items:baseline;padding:16px 0;min-height:48px;border-top:1px solid var(--line);text-decoration:none;transition:padding-left .3s var(--m-ease,ease)}
+.toc li:last-child a,.index li:last-child a{border-bottom:1px solid var(--line)}
+.toc a:hover,.index a:hover,.toc a:focus,.index a:focus{padding-left:8px}
+.toc .no,.index .no{font-family:var(--latin);font-size:1.25rem;color:var(--accent);grid-row:span 2}
+.toc b,.index b{font-family:var(--serif);font-weight:400;font-size:1.25rem}
+.toc small,.index small{grid-column:2;color:var(--quiet);font-size:.9rem}
+.index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px}
+.index.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.index li a{border-bottom:1px solid var(--line);border-top:0}
+.index li:nth-child(-n+3) a{border-top:1px solid var(--ink)}
+.index.two li:nth-child(-n+2) a{border-top:1px solid var(--ink)}
+/* 표지 */
+.hero{min-height:auto;padding:64px 0 96px!important;align-items:flex-start}
+.hero__grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:start}
+.hero__pic{max-width:none;justify-self:stretch}
+.hero__pic figcaption,.split__pic figcaption{font-family:var(--latin);font-style:italic;font-size:.95rem;text-align:left;color:var(--quiet);margin-top:10px}
+.issue{display:flex;justify-content:space-between;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 40px;font-family:var(--latin);font-size:1.05rem;letter-spacing:.12em;text-transform:uppercase}
+.hero__pre{font-size:1.35rem;color:var(--quiet);margin-bottom:10px}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:2.7rem;line-height:1.32;margin-bottom:24px}
+.hero .search{margin-top:8px}
+.hero .toc{margin-top:40px}
+/* 본문 글 */
+.steps li{margin:8px 0}
+blockquote{font-size:1.9rem;line-height:1.5;margin:0 0 24px;max-width:24em}
+.colophon{max-width:900px}
+.home .band{padding:112px 0}
+.home .band+.band:not(.pro-band):not(.ad-band){border-top:0}
+.pro-band{background:#23201c;color:#efe9df}
+.pro-band .kicker{border-top-color:#efe9df;color:#cfc6b8}
+.pro-band .kicker .no,.pro-band .kicker .en{color:#efe9df}
+.pro-band .btn{background:#efe9df;color:#23201c;border-color:#efe9df}
+.pro-band .split__pic figcaption{color:#cfc6b8}
+.story__pic{background:#0b0f0e}
+.today .yr{border-radius:0;background:var(--accent-soft);color:#6a4c22}
+/* 자료실 */
+.mag-head{max-width:860px;margin:0 0 48px}
+.mag-head h1{font-weight:300;font-size:2.5rem}
+.mag-head .meta{font-family:var(--latin);font-style:italic;color:var(--quiet);font-size:1rem}
+nav.toc{max-width:860px;margin:0 0 72px}
+article.res{max-width:860px;margin:0 0 88px}
+article.res .kicker{margin-bottom:20px}
+article.res h2{margin:0 0 12px;font-size:1.9rem}
+article.res .prose p{margin:0 0 14px}
+.reslinks{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:4px 24px}
+.reslinks a{display:inline-flex;align-items:center;min-height:48px;font-family:var(--serif);text-underline-offset:4px}
+@media (max-width:860px){
+ .spread{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:32px}
+ .index,.index.two{grid-template-columns:minmax(0,1fr)}
+ .index li a{border-top:0}
+ .index li:nth-child(-n+3) a,.index.two li:nth-child(-n+2) a{border-top:0}
+ .index li:first-child a{border-top:1px solid var(--ink)}
+ .hero{padding:32px 0 64px!important}
+ .hero__grid{grid-template-columns:minmax(0,1fr);gap:32px}
+ .issue{font-size:.85rem;letter-spacing:.08em}
+ .hero__pic{max-width:none;order:0}
+ .hero h1{font-size:1.9rem}
+ .home .band{padding:72px 0}
+ blockquote{font-size:1.45rem}
+ .mag-head h1{font-size:1.9rem}
+ .logo{font-size:1.35rem}
+}
