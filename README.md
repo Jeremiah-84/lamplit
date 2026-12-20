@@ -1,0 +1,9 @@
+# lamplit.kr
+
+램플릿 사이트 뼈대 (사업기획서 v2 기준: 찾기 · 내 약 · 나누기 + 의료진 영역).
+
+- 페이지는 `tools/build.py`가 만듭니다. 공통 머리·꼬리, 메뉴, 문구를 고칠 때는 이 파일을 고치고 `python3 tools/build.py`를 실행하세요.
+- 설명 카드 목록: `tools/cards.json` (짧은 이름·제목·요지·분야. 카드 번호는 쓰지 않음 — 주소는 slug).
+- 카드 본문: 감수가 끝난 카드는 `cards/<slug>/body.html`에 본문 HTML을 넣고 다시 빌드하면 '감수 중' 자리가 본문으로 바뀝니다. (`cards.json`에 `"reviewed": "2027-01-05"`처럼 날짜를 넣으면 출처 상자에 표시)
+- 감수자 실명은 `tools/build.py`의 `REVIEWER`에 넣습니다.
+- 기존 도구(약 사전, 내약노트, 급여체크 등)는 `jeremiah-84.github.io/drug-adr/` 주소 그대로 링크만 합니다.

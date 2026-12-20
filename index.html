@@ -1,50 +1,74 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-size="m">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lamplit 램프릿</title>
-<meta name="description" content="신경과 전문의가 만든 약·의료 정보 도구 모음. 의료를 환히 비추는 등불, Lamplit.">
-<style>
-:root{--ink:#1f2a37;--quiet:#5b6675;--line:#e3e6ea;--accent:#c98a1a;--bg:#fffdf8}
-*{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-main{max-width:880px;margin:0 auto;padding:48px 20px 64px}
-h1{font-size:40px;margin:0;letter-spacing:-.5px}
-h1 span{color:var(--accent)}
-.lead{font-size:18px;color:var(--quiet);margin:8px 0 40px}
-h2{font-size:20px;margin:36px 0 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-a.card{display:block;padding:18px;border:1px solid var(--line);border-radius:12px;background:#fff;color:inherit;text-decoration:none}
-a.card:hover{border-color:var(--accent)}
-.card b{display:block;font-size:16px;margin-bottom:4px}
-.card small{color:var(--quiet);font-size:14px}
-footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--quiet);font-size:13px}
-footer a{color:var(--quiet)}
-</style>
+<title>램플릿 Lamplit — 약과 의료 정보의 바로 다음 한 걸음</title>
+<meta name="description" content="신경과 전문의가 만들고 감수하는 약·의료 정보. 진료실에서 들은 설명을 집에서 다시 보는 곳, 램플릿.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{var s=localStorage.getItem('lamplit.size');if(s)document.documentElement.setAttribute('data-size',s)}catch(e){}</script>
 </head>
 <body>
-<main>
-<h1>Lamplit <span>램프릿</span></h1>
-<p class="lead">어려운 의료를 환히 비추는 등불. 신경과 전문의가 직접 만든 약·의료 정보 도구 모음입니다.</p>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="top"><div class="in">
+<a class="logo" href="./">램플릿 <span>Lamplit</span></a>
+<nav class="main" aria-label="주 메뉴"><a href="find/">찾기</a><a href="my/">내 약</a><a href="share/">나누기</a><a href="pro/" class="pro">의료진</a></nav>
+<button class="sizebtn" type="button" aria-label="글씨 크기 바꾸기">가<b>가</b></button>
+</div></header>
+<main id="main">
 
-<h2>누구나</h2>
-<div class="grid">
-<a class="card" href="https://jeremiah-84.github.io/drug-adr/portal/"><b>약 바로알기</b><small>내가 먹는 약의 부작용과 함께 먹으면 안 되는 약을 쉽게 찾아봐요.</small></a>
-<a class="card" href="https://jeremiah-84.github.io/drug-adr/m/"><b>내약노트</b><small>복용 중인 약과 복약 일정을 휴대폰에 기록해요.</small></a>
-<a class="card" href="https://blog.naver.com/neuromdkr"><b>건강노트 블로그</b><small>신경과 질환과 약 이야기를 쉬운 말로 풀어요.</small></a>
+<p class="slogan">바쁜 진료실과 집 사이,<br>약과 의료 정보의 바로 다음 한 걸음을 비추다</p>
+<p class="lead">신경과 전문의가 만들고 직접 감수하는 약·의료 정보입니다. 로그인 없이 바로 쓰세요.</p>
+
+<h2 style="margin-top:8px">진료실에서 카드 이름을 들으셨나요?</h2>
+<form id="cardsearch" class="search" role="search" data-base="" autocomplete="off">
+<label for="q" class="skip">설명 카드 이름</label>
+<input id="q" name="q" type="search" placeholder="카드 이름 (예: 두통약)">
+<button type="submit">찾기</button>
+</form>
+<ul id="hits" aria-live="polite"></ul>
+
+<h2>무엇을 하시겠어요?</h2>
+<div class="paths">
+<a class="path" href="find/"><b>🔎 찾기</b><span>설명 카드, 약 부작용, 알약 모양, 같이 먹으면 안 되는 약</span></a>
+<a class="path" href="my/"><b>💊 내 약</b><span>내 약과 부모님 약 목록, 복약 알림, 진료 전에 적어 둘 질문</span></a>
+<a class="path" href="share/"><b>🤝 나누기</b><span>'나도 그랬어요' — 같은 경험을 한 사람이 몇 명인지 보기</span></a>
 </div>
 
-<h2>의료진</h2>
+<h2>설명 카드 둘러보기</h2>
 <div class="grid">
-<a class="card" href="https://chromewebstore.google.com/detail/emhhmiaaeimebffdpeniddlafgbjkijo"><b>메디스캔 프로</b><small>처방 화면 옆에서 약 부작용·상호작용을 바로 확인하는 확장 프로그램.</small></a>
-<a class="card" href="https://jeremiah-84.github.io/drug-adr/criteria/"><b>급여체크</b><small>검사·약제 급여기준 원문 검색과 삭감 위험 참고 판정.</small></a>
+<a class="card" href="cards/#c0"><b>약 먹는 법</b><small>카드 4개</small></a><a class="card" href="cards/#c1"><b>신경과 증상</b><small>카드 6개</small></a><a class="card" href="cards/#c2"><b>신경과 약</b><small>카드 6개</small></a><a class="card" href="cards/#c3"><b>만성질환 약</b><small>카드 3개</small></a><a class="card" href="cards/#c4"><b>노인·가족</b><small>카드 3개</small></a><a class="card" href="cards/#c5"><b>검사·진료</b><small>카드 3개</small></a>
+</div>
+<p><a class="btn ghost" href="cards/">설명 카드 전체 보기</a></p>
+
+<h2>오늘의 한 가지</h2>
+<div class="slot">매일 바뀌는 약 이야기·퀴즈 한 개가 여기 들어옵니다. (내약노트의 50개를 가져올 예정 · 준비 중)</div>
+
+<h2>부모님 휴대폰에 램플릿 넣어 드리기</h2>
+<div class="box">
+<p style="margin-top:0">부모님 휴대폰에서 <b>네이버</b>를 열고 <b>“램플릿”</b>을 검색해 이 사이트에 들어온 뒤,</p>
+<ul>
+<li><b>갤럭시(삼성 인터넷·크롬):</b> 오른쪽 아래(또는 위) 메뉴 ☰ → <b>“현재 페이지 추가” 또는 “홈 화면에 추가”</b></li>
+<li><b>아이폰(사파리):</b> 아래 가운데 공유 버튼 → <b>“홈 화면에 추가”</b></li>
+</ul>
+<p style="margin-bottom:0">홈 화면에 생긴 램플릿 아이콘을 누르면 바로 들어옵니다. 오른쪽 위 <b>가가</b> 버튼으로 글씨를 크게 할 수 있어요.</p>
 </div>
 
-<footer>
-운영: 노트랩(NoteLab) · 이 사이트의 정보는 참고용이며 진료를 대신하지 않습니다.<br>
-<a href="https://jeremiah-84.github.io/drug-adr/privacy.html">개인정보처리방침</a>
-</footer>
+<div class="box pro-area">
+<b>의료진이신가요?</b> 진료 중 쓰는 도구(약 부작용 확장프로그램, 급여체크, 설명 카드 화면 보기)는 따로 모아 두었습니다.
+<p style="margin-bottom:0"><a class="btn" href="pro/">의료진 영역으로</a></p>
+</div>
+
+<div class="box src">근거: 식약처 의약품 허가정보 · 심평원 급여기준 · DUR · 신경과 전문의 김경우 감수</div>
+<aside class="ad" aria-label="광고"><span class="label">광고</span><div class="slot" style="margin:0">광고 자리 (본문과 섞이지 않게 맨 아래에만 · 의약품·건강기능식품·병원 광고는 싣지 않음)</div></aside>
+
 </main>
+<footer class="site"><div class="in">
+<a href="about/">만든 사람과 원칙</a><a href="https://jeremiah-84.github.io/drug-adr/privacy.html">개인정보처리방침</a><a href="about/#report">오류 알리기</a><br>
+이 사이트의 정보는 일반적인 안내이며 진료를 대신하지 않습니다. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요.<br>
+운영: 노트랩(NoteLab) · 감수: 신경과 전문의 김경우
+</div></footer>
+<script>window.LAMPLIT_CARDS=[{"slug": "alcohol", "short": "약과 술", "title": "약과 술", "gist": "수면제·진통제·당뇨약과 술이 만날 때"}, {"slug": "supplements", "short": "건강기능식품", "title": "건강기능식품과 약", "gist": "은행잎·오메가3·홍삼과 항혈전제를 같이 먹을 때"}, {"slug": "disposal", "short": "남은 약 버리기", "title": "남은 약 보관과 버리는 법", "gist": "폐의약품 수거함, 유효기간 보는 법"}, {"slug": "do-not-stop", "short": "끊으면 안 되는 약", "title": "마음대로 끊으면 안 되는 약", "gist": "항경련제·스테로이드·항우울제·혈압약을 갑자기 끊을 때"}, {"slug": "headache-overuse", "short": "두통약", "title": "두통약을 너무 자주 먹으면 생기는 두통", "gist": "약물과용두통의 신호와 줄이는 법"}, {"slug": "numbness", "short": "손발 저림", "title": "손발 저림의 세 가지 원인", "gist": "손목터널증후군, 당뇨 신경병증, 목 디스크"}, {"slug": "memory", "short": "건망증과 치매", "title": "건망증과 치매의 차이", "gist": "검사를 받아 봐야 할 신호"}, {"slug": "restless-legs", "short": "다리 근질거림", "title": "다리가 근질거려 잠 못 잘 때", "gist": "하지불안증후군과 철분 검사"}, {"slug": "facial-palsy", "short": "얼굴 마비", "title": "얼굴 마비(안면마비)", "gist": "처음 며칠 안의 치료가 중요한 이유"}, {"slug": "fainting", "short": "기절", "title": "기절(실신)한 뒤 확인할 것", "gist": "흔한 원인과 위험한 신호"}, {"slug": "epilepsy-drugs", "short": "뇌전증 약", "title": "뇌전증 약 꼬박꼬박 먹기", "gist": "운전·임신·술과 함께 알아야 할 것"}, {"slug": "parkinson-timing", "short": "파킨슨 약", "title": "파킨슨 약 먹는 시간과 식사", "gist": "단백질 식사와 약 효과가 떨어지는 시간"}, {"slug": "dementia-drugs", "short": "치매 약", "title": "치매 약의 흔한 부작용", "gist": "메스꺼움·입맛 없음·느린 맥"}, {"slug": "migraine-prevention", "short": "편두통 예방약", "title": "편두통 예방약을 왜 몇 달 먹나", "gist": "효과가 나타나는 데 걸리는 시간과 두통 일기"}, {"slug": "sleeping-pills", "short": "수면제", "title": "수면제·안정제 의존과 줄이는 법", "gist": "천천히 줄여야 하는 이유"}, {"slug": "pregabalin", "short": "신경통약", "title": "신경통약(프레가발린 등)의 어지럼·붓기", "gist": "처음 몇 주에 흔한 부작용과 낙상 주의"}, {"slug": "kidney", "short": "콩팥과 약", "title": "콩팥이 약할 때 조심할 약", "gist": "용량을 줄이거나 피해야 하는 대표 약"}, {"slug": "liver", "short": "간수치와 약", "title": "간수치가 올랐을 때 확인할 약", "gist": "간수치를 올릴 수 있는 흔한 약과 건강식품"}, {"slug": "constipation", "short": "변비약", "title": "변비약 종류와 쓰는 법", "gist": "물·섬유질과 약의 종류별 차이"}, {"slug": "too-many-pills", "short": "약이 너무 많을 때", "title": "어르신 약이 너무 많을 때", "gist": "약 정리 상담 받는 법"}, {"slug": "elderly-caution", "short": "어르신 조심할 약", "title": "어르신이 조심할 약", "gist": "졸림·낙상·기억력 저하를 부르는 약"}, {"slug": "caregiver", "short": "부모님 약 챙기기", "title": "부모님 약 대신 챙기는 법", "gist": "약 달력·약통·목록 공유"}, {"slug": "mri-ct", "short": "MRI와 CT", "title": "MRI와 CT는 무엇이 다른가", "gist": "어떤 때 어떤 검사를 하는지"}, {"slug": "eeg-emg", "short": "뇌파·근전도", "title": "뇌파·근전도 검사 전 준비", "gist": "머리 감기, 약, 아픈 정도"}, {"slug": "before-visit", "short": "진료 전 메모", "title": "진료 전에 적어 갈 것", "gist": "언제·어디서·얼마나, 먹는 약 목록"}];</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
