@@ -279,7 +279,13 @@ a.card:hover,a.card:focus,a.path:hover{transform:translateY(-4px);box-shadow:var
 .hero h1 .hero__main{display:block;font-size:2.75rem;font-weight:400;color:var(--ink);line-height:1.25;letter-spacing:-.015em}
 @media (max-width:860px){.hero h1 .hero__pre{font-size:1.1rem;margin-bottom:6px}.hero h1 .hero__main{font-size:1.5rem}}
 .hero h1 .hero__pre,.hero h1 .hero__main{font-family:"Gowun Batang","Noto Serif KR",serif}
-/* 하위 페이지 모바일 간격 넓히기 (2026-12-20) */
+/* 하위 페이지 간격 넓히기 (2026-12-20) */
+main.page{padding-top:64px}
+main.page h1{margin-bottom:18px}
+main.page .lead{margin-bottom:40px}
+main.page h2{margin-top:80px;margin-bottom:24px}
+main.page .grid{gap:24px}
+main.page .ad{margin-top:80px}
 @media (max-width:860px){
  main.page{padding-top:44px}
  main.page h1{margin-bottom:16px}
