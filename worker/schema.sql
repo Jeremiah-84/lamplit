@@ -47,3 +47,8 @@ CREATE TABLE IF NOT EXISTS login_fail (
   n INTEGER NOT NULL,
   until INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS resets (
+  token_hash TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);

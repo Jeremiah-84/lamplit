@@ -13,6 +13,7 @@ jobs:
     defaults: { run: { working-directory: worker } }
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      RESEND_KEY: ${{ secrets.RESEND_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -46,6 +47,9 @@ jobs:
         run: |
           set -o pipefail
           wrangler deploy 2>&1 | tee deploy.log
+      - name: 메일 발송 키 넣기 (Secrets에 RESEND_KEY가 있을 때만)
+        if: env.RESEND_KEY != ''
+        run: printf '%s' "$RESEND_KEY" | wrangler secret put RESEND_KEY
       - name: 동작 확인
         run: |
           U=$(grep -o 'https://[^ ]*workers\.dev' deploy.log | head -1); echo "$U"
