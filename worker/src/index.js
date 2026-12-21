@@ -177,6 +177,59 @@ async function changePw(req, env) {
   return json(req, { ok: true });
 }
 
+// ---------- 비밀번호 재설정 (이메일 링크) ----------
+const SITE = "https://lamplit.kr";
+async function sendMail(env, to, subject, text) {
+  if (!env.RESEND_KEY) throw new HttpError(503, "메일 보내기가 아직 준비되지 않았습니다. 운영자에게 알려 주세요.");
+  const r = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${env.RESEND_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ from: env.MAIL_FROM || "램플릿 <noreply@lamplit.kr>", to: [to], subject, text }),
+  });
+  if (!r.ok) { console.error("mail", r.status, await r.text()); throw new HttpError(502, "메일을 보내지 못했습니다. 조금 뒤에 다시 해 주세요."); }
+}
+
+async function forgot(req, env) {
+  const b = await body(req);
+  const email = (typeof b.email === "string" ? b.email : "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) bad("이메일 형식을 확인해 주세요.");
+  const ip = req.headers.get("CF-Connecting-IP") || "";
+  if ((await tooMany(env, "f:" + email)) || (ip && (await tooMany(env, "fi:" + ip))))
+    throw new HttpError(429, "요청이 너무 많습니다. 15분 뒤에 다시 해 주세요.");
+  await failed(env, "f:" + email);
+  if (ip) await failed(env, "fi:" + ip);
+  if (!env.RESEND_KEY) throw new HttpError(503, "메일 보내기가 아직 준비되지 않았습니다. 운영자에게 알려 주세요.");
+  const u = await env.DB.prepare("SELECT id, nick FROM users WHERE email=? AND status<>'rejected'").bind(email).first();
+  if (u) {
+    const token = rand(32);
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM resets WHERE user_id=? OR expires_at<?").bind(u.id, now()),
+      env.DB.prepare("INSERT INTO resets(token_hash,user_id,expires_at) VALUES(?,?,?)").bind(await sha256(token), u.id, now() + 1800),
+    ]);
+    await sendMail(env, email, "[램플릿] 비밀번호 다시 정하기",
+      `${u.nick} 님, 램플릿 의료진 공간 비밀번호를 다시 정하려면 30분 안에 아래 링크를 여세요.\n\n${SITE}/pro/login/#reset=${token}\n\n직접 요청하지 않았다면 이 메일은 무시하셔도 됩니다. 비밀번호는 바뀌지 않습니다.\n\n램플릿 (노트랩)`);
+  }
+  // 가입 여부를 알려 주지 않도록 항상 같은 답
+  return json(req, { ok: true });
+}
+
+async function resetPw(req, env) {
+  const b = await body(req);
+  const t = typeof b.token === "string" && /^[0-9a-f]{64}$/.test(b.token) ? b.token : "";
+  const pw = typeof b.password === "string" ? b.password : "";
+  if (pw.length < 8 || pw.length > 200) bad("비밀번호는 8자 이상으로 정해 주세요.");
+  const th = t ? await sha256(t) : "";
+  const r = th && await env.DB.prepare("SELECT user_id FROM resets WHERE token_hash=? AND expires_at>?").bind(th, now()).first();
+  if (!r) throw new HttpError(400, "링크가 만료되었거나 이미 쓰였습니다. 다시 요청해 주세요.");
+  const salt = rand(16);
+  await env.DB.batch([
+    env.DB.prepare("UPDATE users SET pw_hash=?, pw_salt=? WHERE id=?").bind(await hashPw(pw, salt), salt, r.user_id),
+    env.DB.prepare("DELETE FROM sessions WHERE user_id=?").bind(r.user_id),
+    env.DB.prepare("DELETE FROM resets WHERE user_id=?").bind(r.user_id),
+  ]);
+  return json(req, { ok: true });
+}
+
 async function listPosts(req, env, url) {
   await need(req, env);
   const board = url.searchParams.get("board");
@@ -289,6 +342,7 @@ async function cleanup(env) {
     env.DB.prepare("DELETE FROM users WHERE status='pending' AND created_at<?").bind(cut),
     env.DB.prepare("DELETE FROM sessions WHERE expires_at<?").bind(now()),
     env.DB.prepare("DELETE FROM login_fail WHERE until<?").bind(now()),
+    env.DB.prepare("DELETE FROM resets WHERE expires_at<?").bind(now()),
   ]);
 }
 
@@ -300,6 +354,8 @@ async function route(req, env) {
   if (M === "POST" && p === "/signup") return signup(req, env);
   if (M === "POST" && p === "/login") return login(req, env);
   if (M === "POST" && p === "/logout") return logout(req, env);
+  if (M === "POST" && p === "/forgot") return forgot(req, env);
+  if (M === "POST" && p === "/reset") return resetPw(req, env);
   if (M === "GET" && p === "/me") return json(req, { user: me(await need(req, env, { approved: false })) });
   if (M === "POST" && p === "/me/password") return changePw(req, env);
   if (M === "POST" && p === "/me/withdraw") return withdraw(req, env);

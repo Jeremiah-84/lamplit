@@ -66,7 +66,7 @@
       '<label>이메일<input name="email" type="email" required autocomplete="username"></label>' +
       '<label>비밀번호<input name="password" type="password" required autocomplete="current-password"></label>' +
       '<button class="btn" type="submit">로그인</button><p class="pmsg" id="mlogin" role="alert"></p></form>' +
-      '<p class="small">비밀번호를 잊었으면 <a href="' + BASE + 'about/#report">운영자에게 알려</a> 주세요. 확인 후 임시 비밀번호를 드려요.</p></section>' +
+      '<p class="small"><a href="' + BASE + 'pro/login/#forgot">비밀번호를 잊었어요</a></p></section>' +
       '<section class="pform"><h2>가입 신청</h2>' +
       '<p class="small">의사 면허가 있는 분만 가입할 수 있어요. 운영자가 면허번호와 근무 기관을 직접 확인한 뒤 승인합니다 (보통 1~3일).</p>' +
       '<form id="fjoin" autocomplete="on">' +
@@ -283,7 +283,7 @@
         '<label>이메일<input name="email" type="email" required autocomplete="username"></label>' +
         '<label>비밀번호<input name="password" type="password" required autocomplete="current-password"></label>' +
         '<button class="btn" type="submit">로그인</button></div><p class="pmsg" id="mlogin" role="alert"></p></form>' +
-        '<p class="small">처음이면 <a href="' + BASE + 'pro/login/#join">가입 신청</a> (의사 면허가 있는 분만, 운영자가 면허번호·근무 기관을 확인한 뒤 승인) · 비밀번호를 잊었으면 <a href="' + BASE + 'about/#report">운영자에게 알려</a> 주세요.</p></section>');
+        '<p class="small">처음이면 <a href="' + BASE + 'pro/login/#join">가입 신청</a> (의사 면허가 있는 분만, 운영자가 면허번호·근무 기관을 확인한 뒤 승인) · <a href="' + BASE + 'pro/login/#forgot">비밀번호를 잊었어요</a></p></section>');
       document.getElementById('flogin').addEventListener('submit', function (ev) {
         ev.preventDefault();
         var f = ev.target, m = document.getElementById('mlogin');
@@ -310,9 +310,47 @@
       function (e) { if (e.status === 401) { setToken(null); form(); } else form(e.message); });
   }
 
+  // ---------- 비밀번호 다시 정하기 ----------
+  function forgotView() {
+    show('<section class="pform"><h2>비밀번호 다시 정하기</h2>' +
+      '<p class="small">가입한 이메일을 넣으면 비밀번호를 다시 정하는 링크를 보내 드려요. 링크는 30분 동안 쓸 수 있어요. 메일이 안 보이면 스팸함도 확인해 주세요.</p>' +
+      '<form id="ffg"><label>가입한 이메일<input name="email" type="email" required autocomplete="email"></label>' +
+      '<button class="btn" type="submit">링크 받기</button><p class="pmsg" id="mfg" role="alert"></p></form>' +
+      '<p class="small"><a href="' + BASE + 'pro/login/" data-back>로그인으로 돌아가기</a></p></section>');
+    document.getElementById('ffg').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var f = ev.target, m = document.getElementById('mfg');
+      msg(m, '보내는 중…', true);
+      api('POST', '/forgot', { email: f.email.value }).then(function () {
+        msg(m, '가입된 이메일이면 링크를 보냈어요. 메일함을 확인해 주세요.', true);
+      }, function (e) { msg(m, e.message); });
+    });
+  }
+  function resetView(tok) {
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    show('<section class="pform"><h2>새 비밀번호 정하기</h2><form id="frs">' +
+      '<label>새 비밀번호 <small>8자 이상</small><input name="password" type="password" minlength="8" required autocomplete="new-password"></label>' +
+      '<label>한 번 더<input name="password2" type="password" minlength="8" required autocomplete="new-password"></label>' +
+      '<button class="btn" type="submit">저장</button><p class="pmsg" id="mrs" role="alert"></p></form></section>');
+    document.getElementById('frs').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var f = ev.target, m = document.getElementById('mrs');
+      if (f.password.value !== f.password2.value) return msg(m, '두 비밀번호가 다릅니다.');
+      api('POST', '/reset', { token: tok, password: f.password.value }).then(function () {
+        setToken(null);
+        loginView();
+        msg(document.getElementById('mlogin'), '비밀번호를 바꿨어요. 새 비밀번호로 로그인해 주세요.', true);
+      }, function (e) { msg(m, e.message); });
+    });
+  }
+
   if (VIEW === 'home') homeView();
   else if (VIEW === 'login') {
     if (!API) return show('<div class="box warn">의료진 공간 서버를 준비하고 있어요. 조금만 기다려 주세요.</div>');
+    var rm = location.hash.match(/^#reset=([0-9a-f]{64})$/);
+    if (rm) return resetView(rm[1]);
+    if (location.hash === '#forgot') return forgotView();
+    window.addEventListener('hashchange', function () { if (location.hash === '#forgot') forgotView(); else if (!location.hash) loginView(); });
     if (token) api('GET', '/me').then(function (j) { user = j.user; if (user.status === 'approved') location.replace(BASE + 'pro/lounge/'); else pendingView(); },
       function () { setToken(null); loginView(); });
     else loginView();
