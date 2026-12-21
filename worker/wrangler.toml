@@ -1,6 +1,7 @@
 # lamplit 의료진 공간 서버 (Cloudflare Workers + D1)
 # 로컬 시험:  npx wrangler d1 execute lamplit-pro --local --file schema.sql && npx wrangler dev
 name = "lamplit-pro"
+account_id = "4d6862974b5f00fed7e450daa217fedb"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
