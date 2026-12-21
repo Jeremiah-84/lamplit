@@ -571,7 +571,14 @@ port_page("check.html", "find/check", "같이 먹어도 되나요?", "먹는 약
 port_page("guides.html", "find/guides", "상황별 가이드", "약을 깜빡했을 때, 먹는 시간, 남은 약 버리기 등 생활 속 복약 안내.", "상황별 가이드")
 port_page("dependence.html", "find/dependence", "약물 의존·중독", "수면제·진통제 등 의존이 생길 수 있는 약과 도움받을 곳.", "약물 의존·중독")
 for _g, _t in [("acetaminophen", "감기약과 진통제, 같이 먹어도 될까?"), ("timing", "식전·식후·공복은 언제일까?"),
-               ("missed-dose", "약 먹는 걸 깜빡했어요"), ("disposal", "남은 약, 어디에 버리나요?")]:
+               ("missed-dose", "약 먹는 걸 깜빡했어요"), ("disposal", "남은 약, 어디에 버리나요?"),
+               ("otc", "감기·두통·속쓰림·알레르기, 일반약 고르기"),
+               ("pregnancy", "임신·수유 중 약, 아이 해열제"),
+               ("elderly", "어르신이 여러 약을 함께 드실 때"),
+               ("food", "술, 자몽주스, 커피와 같이 먹으면 안 되는 약"),
+               ("drowsy", "운전 전 졸릴 수 있는 약, 해외여행 상비약"),
+               ("antibiotics", "항생제를 끝까지 먹는 이유, 약 보관법과 유통기한"),
+               ("supplements", "영양제 Q&A: 오메가3, 비타민D, 유산균과 약")]:
     port_page(f"guide/{_g}.html", f"find/guides/{_g}", _t, _t, _t, sub=True)
 
 
