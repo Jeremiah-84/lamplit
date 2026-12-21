@@ -960,7 +960,7 @@ privacy = f"""
 <p class="kicker"><span class="en">Privacy</span><span class="ko">개인정보처리방침</span></p>
 <h1>램플릿은 개인정보를 모으지 않습니다</h1>
 <p class="lead">회원 가입, 로그인, 입력 양식, 방문 통계, 광고 추적이 없습니다. 이 페이지는 lamplit.kr에만 적용됩니다.</p>
-<p class="meta">시행일 2026년 12월 20일 · 운영 노트랩(NoteLab) · 개인정보 보호책임자 {e(REVIEWER)}</p>
+<p class="meta">시행일 2026년 12월 20일 · 운영 노트랩(NoteLab) · 개인정보 보호책임자 {e(REVIEWER)} · 연락 <a href="mailto:neuro.md.kr@gmail.com">neuro.md.kr@gmail.com</a></p>
 </header>
 <div class="prose" style="max-width:860px">
 <h2>1. 모으는 개인정보</h2>
@@ -989,7 +989,7 @@ privacy = f"""
 <h2>7. 다른 사이트로 가는 링크</h2>
 <p>네이버 블로그, 인스타그램, 공공기관, 약 사전·내약노트·메디스캔 프로 같은 링크를 누르면 그 사이트의 방침이 적용됩니다. 내약노트와 메디스캔 프로는 <a href="{P}privacy.html" target="_blank" rel="noopener">별도 개인정보처리방침</a>을 따릅니다.</p>
 <h2>8. 상담·질문</h2>
-<p>램플릿은 개별 건강 상담이나 질문을 받지 않습니다. 내 몸에 대한 판단은 진료실에서 의사와 함께 하세요.</p>
+<p>램플릿은 개별 건강 상담이나 질문을 받지 않습니다. 내 몸에 대한 판단은 진료실에서 의사와 함께 하세요. 이 방침이나 사이트 내용의 오류에 관한 문의는 <a href="mailto:neuro.md.kr@gmail.com">neuro.md.kr@gmail.com</a>로 보내 주세요. 보내 주신 메일은 답장과 오류 수정에만 쓰고, 처리가 끝나면 지웁니다.</p>
 <h2>9. 바뀌는 경우</h2>
 <p>모으는 정보가 생기면(예: 방문 통계를 넣거나 이용자 의견을 서버에 모으기) 시작하기 전에 이 방침을 고치고, 바뀐 내용과 시행일을 이 페이지 맨 위에 적습니다.</p>
 </div>
@@ -1034,7 +1034,7 @@ about = f"""
 {item(INSTA, "📷 인스타그램 @neuro.md.kr", "그림 카드로 보는 신경과·약 이야기", ext=True)}
 </div>
 <h2 id="report">내용이 틀렸을 때</h2>
-<div class="slot">오류 알리기 창구 자리 (이메일 또는 양식 — 준비 중)</div>
+<div class="box">카드·약 사전·가이드에서 틀린 내용이나 오래된 정보를 보셨다면 <a href="mailto:neuro.md.kr@gmail.com?subject=%5B%EB%9E%A8%ED%94%8C%EB%A6%BF%20%EC%98%A4%EB%A5%98%5D">neuro.md.kr@gmail.com</a>로 알려 주세요. 어느 페이지인지(주소)와 무엇이 틀렸는지 적어 주시면 확인해서 고칩니다. 개인 건강 상담에는 답하지 못해요.</div>
 <p id="credits" style="margin-top:40px;font-size:.85rem;color:var(--quiet)">그림: 첫 화면 표지·약통·펜라이트·프로필은 AI 생성 이미지 · 아이콘: Lucide (ISC 라이선스)</p>
 """
 page("about", "만든 사람과 원칙", about)
