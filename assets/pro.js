@@ -297,6 +297,8 @@
       if (user.status !== 'approved') {
         return show(bar() + '<div class="box">가입 신청을 확인하고 있어요. 승인되면 의료진 라운지와 삭감 사례 모음에 들어갈 수 있어요.</div>');
       }
+      var lk = document.getElementById('prolocked');
+      if (lk) lk.hidden = false;
       show('<section class="phome in">' + bar() + '<div class="grid">' +
         '<a class="card" href="' + BASE + 'pro/lounge/"><b>의료진 라운지</b><small>진료 팁 나누기</small></a>' +
         '<a class="card" href="' + BASE + 'pro/cut/"><b>삭감 사례 모음</b><small>삭감 사례와 피하는 법</small></a>' +
