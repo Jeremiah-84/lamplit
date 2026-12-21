@@ -833,7 +833,7 @@ pro = f"""
 page("pro", "의료진", pro, cur="pro")
 
 # 의료진 공간 (로그인 필요). 글은 저장소가 아니라 서버(worker/, Cloudflare D1)에만 있다.
-PRO_API = ""  # 예: https://lamplit-pro.<계정>.workers.dev  (비어 있으면 '준비 중' 안내)
+PRO_API = "https://lamplit-pro.kyoungwookim84.workers.dev"  # worker/ 배포 주소
 _PRO_HEAD = '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="../../assets/pro.css">\n'
 for _k, _t, _lead in [
     ("login", "의료진 로그인", "의료진 라운지와 삭감 사례 모음은 면허 확인을 거친 의사만 볼 수 있어요."),

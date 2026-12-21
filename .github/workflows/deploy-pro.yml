@@ -46,5 +46,10 @@ jobs:
         run: |
           set -o pipefail
           wrangler deploy 2>&1 | tee deploy.log
-      - name: 주소
-        run: grep -o 'https://[^ ]*workers\.dev' deploy.log | head -1
+      - name: 동작 확인
+        run: |
+          U=$(grep -o 'https://[^ ]*workers\.dev' deploy.log | head -1); echo "$U"
+          curl -sf "$U/" | grep -q '"ok":true'
+          curl -s -X OPTIONS -H "Origin: https://lamplit.kr" -D - -o /dev/null "$U/login" | grep -qi 'access-control-allow-origin: https://lamplit.kr'
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$U/posts?board=lounge")" = 401
+          echo "OK"
