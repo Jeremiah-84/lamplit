@@ -337,4 +337,4 @@ ol.bres li{display:block}
  .kicker{margin-bottom:28px}.kicker .en{font-size:1rem}
  .logo{font-size:1.25rem}
 }
-.port .search .box{max-width:100%}.port .search input{width:0}
+.port .search .box{max-width:100%}.port .search input{width:auto;flex:1 1 0;min-width:0}.port .search:not(.compact){width:100%}
