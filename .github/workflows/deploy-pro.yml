@@ -29,7 +29,22 @@ jobs:
           sed -i "s/^database_id = .*/database_id = \"$id\"/" wrangler.toml
       - name: 표 만들기 (이미 있으면 그대로)
         run: wrangler d1 execute lamplit-pro --remote --file schema.sql
+      - name: workers.dev 주소 확인(없으면 lamplit 으로 만들기)
+        run: |
+          A=$(sed -n 's/^account_id = "\(.*\)"/\1/p' wrangler.toml)
+          H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          sub=$(curl -s -H "$H" https://api.cloudflare.com/client/v4/accounts/$A/workers/subdomain | node -e 'const j=JSON.parse(require("fs").readFileSync(0));process.stdout.write((j.result&&j.result.subdomain)||"")')
+          if [ -z "$sub" ]; then
+            for n in lamplit lamplit-kr notelab-lamplit; do
+              r=$(curl -s -X PUT -H "$H" -H "Content-Type: application/json" -d "{\"subdomain\":\"$n\"}" https://api.cloudflare.com/client/v4/accounts/$A/workers/subdomain)
+              echo "$r" | grep -q '"success":true' && { sub=$n; break; }
+              echo "$n: $r"
+            done
+          fi
+          echo "workers.dev: $sub"
       - name: 서버 올리기
-        run: wrangler deploy 2>&1 | tee deploy.log
+        run: |
+          set -o pipefail
+          wrangler deploy 2>&1 | tee deploy.log
       - name: 주소
         run: grep -o 'https://[^ ]*workers\.dev' deploy.log | head -1
