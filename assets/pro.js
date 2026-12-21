@@ -351,7 +351,8 @@
     if (rm) return resetView(rm[1]);
     if (location.hash === '#forgot') return forgotView();
     window.addEventListener('hashchange', function () { if (location.hash === '#forgot') forgotView(); else if (!location.hash) loginView(); });
-    if (token) api('GET', '/me').then(function (j) { user = j.user; if (user.status === 'approved') location.replace(BASE + 'pro/lounge/'); else pendingView(); },
+    var nx = new URLSearchParams(location.search).get('next') || '';   // 확장의 급여 체크 버튼 → /pro/login/?next=/pro/criteria/
+    if (token) api('GET', '/me').then(function (j) { user = j.user; if (user.status === 'approved') location.replace(nx && /^\/pro\//.test(nx) ? nx : BASE + 'pro/lounge/'); else pendingView(); },
       function () { setToken(null); loginView(); });
     else loginView();
   } else if (VIEW === 'admin') guard(function () { adminView(); }, { admin: true });
