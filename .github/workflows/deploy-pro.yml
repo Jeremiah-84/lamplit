@@ -1,0 +1,55 @@
+# 의료진 공간 서버(worker/)를 Cloudflare에 올린다.
+# 필요한 저장소 Secrets: CLOUDFLARE_API_TOKEN (Workers Scripts Edit + D1 Edit)
+name: deploy-pro
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, claude/project-thread-bs0sdi]
+    paths: ["worker/**", ".github/workflows/deploy-pro.yml"]
+concurrency: deploy-pro
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: worker } }
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i -g wrangler@4
+      - name: D1 데이터베이스 찾기(없으면 만들기)
+        run: |
+          id=$(wrangler d1 list --json | node -e 'const a=JSON.parse(require("fs").readFileSync(0));const d=a.find(x=>x.name==="lamplit-pro");process.stdout.write(d?d.uuid:"")')
+          if [ -z "$id" ]; then
+            wrangler d1 create lamplit-pro
+            id=$(wrangler d1 list --json | node -e 'const a=JSON.parse(require("fs").readFileSync(0));process.stdout.write(a.find(x=>x.name==="lamplit-pro").uuid)')
+          fi
+          echo "D1 id: $id"
+          sed -i "s/^database_id = .*/database_id = \"$id\"/" wrangler.toml
+      - name: 표 만들기 (이미 있으면 그대로)
+        run: wrangler d1 execute lamplit-pro --remote --file schema.sql
+      - name: workers.dev 주소 확인(없으면 lamplit 으로 만들기)
+        run: |
+          A=$(sed -n 's/^account_id = "\(.*\)"/\1/p' wrangler.toml)
+          H="Authorization: Bearer $CLOUDFLARE_API_TOKEN"
+          sub=$(curl -s -H "$H" https://api.cloudflare.com/client/v4/accounts/$A/workers/subdomain | node -e 'const j=JSON.parse(require("fs").readFileSync(0));process.stdout.write((j.result&&j.result.subdomain)||"")')
+          if [ -z "$sub" ]; then
+            for n in lamplit lamplit-kr notelab-lamplit; do
+              r=$(curl -s -X PUT -H "$H" -H "Content-Type: application/json" -d "{\"subdomain\":\"$n\"}" https://api.cloudflare.com/client/v4/accounts/$A/workers/subdomain)
+              echo "$r" | grep -q '"success":true' && { sub=$n; break; }
+              echo "$n: $r"
+            done
+          fi
+          echo "workers.dev: $sub"
+      - name: 서버 올리기
+        run: |
+          set -o pipefail
+          wrangler deploy 2>&1 | tee deploy.log
+      - name: 동작 확인
+        run: |
+          U=$(grep -o 'https://[^ ]*workers\.dev' deploy.log | head -1); echo "$U"
+          curl -sf "$U/" | grep -q '"ok":true'
+          curl -s -X OPTIONS -H "Origin: https://lamplit.kr" -D - -o /dev/null "$U/login" | grep -qi 'access-control-allow-origin: https://lamplit.kr'
+          test "$(curl -s -o /dev/null -w '%{http_code}' "$U/posts?board=lounge")" = 401
+          echo "OK"
