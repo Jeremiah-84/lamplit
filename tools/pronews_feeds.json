@@ -1,5 +1,7 @@
 [
  {"name": "의협신문", "section": "med", "url": "https://www.doctorsnews.co.kr/rss/allArticle.xml"},
  {"name": "보건복지부", "section": "med", "url": "https://www.korea.kr/rss/dept_mw.xml"},
+ {"name": "AI타임스", "section": "ai", "url": "https://www.aitimes.com/rss/allArticle.xml"},
+ {"name": "npj Digital Medicine", "section": "ai", "url": "https://www.nature.com/npjdigitalmed.rss"},
  {"name": "매일경제 증권", "section": "stock", "url": "https://www.mk.co.kr/rss/50200011/"}
 ]
