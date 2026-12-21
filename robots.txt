@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /tools/
+Disallow: /worker/
+Disallow: /pro/account/
+Disallow: /pro/admin/
+Disallow: /pro/login/
+
+Sitemap: https://lamplit.kr/sitemap.xml
