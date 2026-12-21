@@ -947,9 +947,7 @@ pro = f"""
 {item(CHROME, "메디스캔 프로 (크롬)", "처방 화면 옆 사이드패널에서 약 부작용·상호작용 확인", ext=True)}
 {item(EDGE, "메디스캔 프로 (엣지)", "같은 확장프로그램, Microsoft Edge용", ext=True)}
 {item(P + "criteria/", "급여체크", "검사·약제 급여기준 원문 검색", ext=True)}
-{item("../cards/", "설명 카드 화면 보기", "진료실 모니터에 카드를 띄워 보여 주고, 환자에게는 “네이버에서 ‘램플릿 ○○’ 검색”이라고 안내")}
 </div>
-<div class="box src">환자 안내 문구 예: “집에 가셔서 네이버에 <b>램플릿 두통약</b>이라고 치시면 오늘 설명이 그대로 나와요.”</div>
 </div>
 """
 page("pro", "의료진", pro, cur="pro", extra_head='<link rel="stylesheet" href="../assets/pro.css">\n')
