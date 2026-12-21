@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메디스캔 프로 | 램플릿</title>
+<link rel="canonical" href="https://lamplit.kr/pro/mediscan/">
+<style>
+/* Layout: one narrow column, chart-sheet feel — inputs on top, verdict list below, organ panel last */
+:root{
+  /* 램플릿(lamplit.kr) 의료진 화면과 같은 색 */
+  --bg:#ffffff; --paper:#ffffff; --cream:#fffdf8; --ink:#23201c; --muted:#5a544c; --line:#e4dfd6; --line2:#bdb5a8;
+  --accent:#1d5f86; --accent-soft:#e6eef4;
+  --hi:#a33a20; --hi-soft:#fbeee9;
+  --mid:#7a5410; --mid-soft:#f6efe3;
+  --lo:#3f5f7a; --lo-soft:#eaf0f5;
+  --vlo:#6b665e; --vlo-soft:#f1efeb;
+  --f-head:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
+  --f-latin:"Cormorant Garamond","Noto Serif KR",Georgia,serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 32px}
+.wrap{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header h1{font-family:var(--f-head);font-size:1.2rem;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand-en{font-size:.75rem;font-weight:500;color:var(--muted);letter-spacing:0}
+.langbtn{font:inherit;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--accent);cursor:pointer;flex:none}
+.langbtn:hover{border-color:var(--accent)}
+header p{margin:4px 0 0;color:var(--muted);font-size:.78rem;line-height:1.5}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.label{font-family:var(--f-head);font-weight:600;font-size:.8rem;letter-spacing:.06em;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.search{position:relative}
+input[type=search]{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=search]:focus{outline:2px solid var(--accent);outline-offset:1px}
+.sugg{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--paper);border:1px solid var(--line);border-radius:8px;z-index:5;max-height:260px;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.sugg button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;font:inherit;padding:9px 12px;border:0;background:none;color:var(--ink);cursor:pointer}
+.sugg button:hover,.sugg button.on{background:var(--accent-soft)}
+.sugg small{color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.9rem;padding:5px 6px 5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chip button{border:0;background:none;color:var(--muted);font-size:1rem;cursor:pointer;padding:0 4px;line-height:1}
+.chip button:focus-visible,.pb:focus-visible,.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:.82rem;color:var(--muted)}
+.tabs{display:flex;gap:4px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.tab{font:inherit;font-size:.9rem;padding:7px 12px;border:0;background:none;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tab[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.pb{font:inherit;font-size:.88rem;padding:6px 11px;border-radius:7px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.pb[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.result h2{font-family:var(--f-head);font-size:1rem;margin:0;line-height:1.4}
+.items{display:flex;flex-direction:column;gap:8px}
+.item{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.item .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.item .name{font-weight:700}
+.item .freq{font-size:.82rem;color:var(--muted)}
+.badge{font-family:var(--f-head);font-weight:600;font-size:.78rem;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.l4{background:var(--hi-soft);color:var(--hi)} .l3{background:var(--mid-soft);color:var(--mid)}
+.l2{background:var(--lo-soft);color:var(--lo)} .l1{background:var(--vlo-soft);color:var(--vlo)}
+.l0{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+details summary{cursor:pointer;font-size:.82rem;color:var(--accent)}
+details blockquote{margin:6px 0 0;padding:8px 10px;background:var(--bg);border-radius:6px;font-size:.85rem;color:var(--ink);overflow-wrap:anywhere}
+a{color:var(--accent)}
+.none{font-size:.88rem;color:var(--muted)}
+.organ{display:grid;grid-template-columns:1fr;gap:8px}
+.og{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.og .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:5px}
+.t-금기{background:var(--hi-soft);color:var(--hi)} .t-용량{background:var(--mid-soft);color:var(--mid)}
+.t-주의{background:var(--lo-soft);color:var(--lo)} .t-불필요{background:var(--vlo-soft);color:var(--vlo)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.72rem;color:var(--muted)}
+.legend .badge{font-size:.68rem;padding:1px 7px}
+.result .none{font-size:.82rem}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+footer{font-size:.68rem;color:var(--muted);line-height:1.55}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+
+textarea{width:100%;font:inherit;font-size:.88rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical;min-height:64px}
+textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btn{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:7px;border:1px solid var(--accent);background:var(--accent);color:var(--paper);cursor:pointer}
+.btn.ghost{background:none;color:var(--accent)}
+mark{background:var(--mid-soft);color:inherit;padding:0 1px;border-radius:3px}
+#ft h3{font-size:.95rem;margin:14px 0 8px}
+#probq{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+#probq:focus{outline:2px solid var(--accent);outline-offset:1px}
+.intro{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.introcard{background:var(--paper);color:var(--ink);border-radius:12px;padding:18px;max-width:420px;display:flex;flex-direction:column;gap:10px}
+.introcard h2{margin:0;font-size:1.1rem}.introcard p{margin:0;font-size:.9rem}
+.tier2{font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+[hidden]{display:none!important}
+#adbox{margin:4px auto 0;max-width:720px}
+.camrow .btn{flex:1 1 auto}.caphead{display:flex;align-items:center;justify-content:space-between;gap:8px}.capfile{flex:none;font-size:1.1rem;line-height:1;padding:5px 8px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;cursor:pointer}.capfile:hover{border-color:#0e7a63;background:#eaf6f2}.capzone{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding:10px 12px;border:1.5px dashed #9bb5ad;border-radius:10px;cursor:text;font-size:.8rem;color:#475569;background:#f8fbfa}.capzone[hidden]{display:none}.capzone b{font-size:.86rem;color:#0f172a}.capzone.over,.capzone:focus,.capzone:focus-within{border-color:#0e7a63;background:#eaf6f2;outline:none}.capzone kbd{font:inherit;font-size:.72rem;padding:0 4px;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;background:#fff}.bcview{position:relative;width:100%;aspect-ratio:4/3;background:#000;border-radius:8px;overflow:hidden}.bcview video{width:100%;height:100%;object-fit:cover}.bcview .aim{position:absolute;left:12%;right:12%;top:30%;bottom:30%;border:2px solid #fff;border-radius:8px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+.pillopt{gap:4px}.pillopt .lb{font-size:.8rem;color:var(--muted,#666);min-width:2.6em}.pchip{font:inherit;font-size:.8rem;padding:3px 9px;border-radius:999px;border:1px solid var(--line,#ccc);background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px}.pchip[aria-pressed=true]{background:var(--accent);color:var(--paper);border-color:var(--accent)}.pchip i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}.pill{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line,#ddd)}.pill img{width:72px;height:40px;object-fit:contain;border-radius:4px;background:#fff;flex:none}.pill .pi{flex:1;min-width:0;font-size:.85rem}.pill .pi b{display:block}.pill .btn{flex:none}
+.ixn{display:inline-block;font-size:.72rem;font-weight:700;line-height:1.4;padding:0 6px;border-radius:999px;background:var(--hi);color:var(--paper);vertical-align:1px}.ixn.ef{background:var(--mid)}.ixg{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:.85rem;border:1px solid var(--hi);background:var(--hi-soft);color:var(--ink)}.ixg.ef{border-color:var(--mid);background:var(--mid-soft)}.ixg b.h{display:block;margin-bottom:2px}.ixg ul{margin:2px 0 0;padding-left:18px}.ixg li{margin:3px 0}.ixg .why{color:var(--muted);font-size:.8rem}
+.formsel{gap:4px 12px;font-size:.85rem}.formsel label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.linkbtn{font:inherit;background:none;border:0;padding:0;color:var(--accent);text-decoration:underline;cursor:pointer}
+.prolink{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;color:var(--accent);background:var(--accent-soft);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.86rem;font-weight:600}
+.prolink small{font-weight:400;color:var(--muted);font-size:.74rem;display:block}.prolink .go{flex:none;font-size:1rem}
+.byline{display:block;font-size:.74rem;font-weight:600;color:var(--muted);text-decoration:none;margin-top:1px;letter-spacing:.02em}
+.byline b{color:var(--accent);font-weight:700}.byline:hover b{text-decoration:underline}
+.critbtn{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--accent);color:var(--paper);text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.critbtn:hover{filter:brightness(1.08)}.critbtn:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+.critbtn .ic{font-size:1.5rem;line-height:1;flex:none}.critbtn .tx{flex:1;min-width:0}
+.critbtn b{display:block;font-size:1.05rem;letter-spacing:-.01em}.critbtn small{display:block;font-size:.76rem;opacity:.9;margin-top:2px;line-height:1.4}
+.critbtn .go{font-size:1.3rem;flex:none}
+footer a{color:var(--accent)}
+/* ---- 램플릿 디자인: 명조 제목, 네모 칸, 얇은 선, 의료진 파란 선 ---- */
+.wrap>header{border-top:4px solid var(--accent);padding-top:12px}
+header h1{font-weight:400;font-size:1.3rem}
+.brand-en{font-family:var(--f-latin);font-style:italic;font-size:.85rem;font-weight:400}
+.byline{font-family:var(--f-latin);font-weight:500;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.byline b{font-weight:500;letter-spacing:.08em}
+.langbtn{border-radius:0;border-color:var(--line2);color:var(--ink);background:#fff}
+.langbtn:hover{border-color:var(--ink)}
+.card,.item,.og,.sugg,.introcard,.prolink,.critbtn,.capzone,.ixg{border-radius:0!important}
+.card{background:#fff;border-color:var(--line)}
+.result{background:var(--cream)}
+.label{font-family:var(--f-head);font-weight:600;font-size:.95rem;letter-spacing:0;color:var(--ink)}
+.result h2{font-weight:600}
+input[type=search],#probq,textarea{border-radius:0!important;border-color:var(--line2);background:#fff;min-height:44px}
+input[type=search]:focus,#probq:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn{border-radius:0;border-color:var(--ink);background:var(--ink);color:#fff;letter-spacing:.02em;min-height:38px;transition:background .2s}
+.btn:hover{background:#000}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--ink);background:#fff}
+.pb{border-radius:0;border-color:var(--line2)}
+.pb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip{background:var(--cream);border-color:var(--line2)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.item{border-color:var(--line);background:#fff}
+details blockquote{border-radius:0;background:var(--cream);border-left:3px solid var(--line2);font-family:var(--f-head)}
+mark{background:#f3e3b5;border-radius:0}
+.tag{border-radius:0}
+.capfile{border-radius:0!important;border-color:var(--line2)!important}
+.capfile:hover{border-color:var(--ink)!important;background:#fff!important}
+.critbtn{background:var(--accent);box-shadow:none;border:1px solid var(--accent)}
+.critbtn:hover{filter:none;background:#164c6c}
+.critbtn b{font-family:var(--f-head);font-weight:600}
+.prolink{background:var(--cream);color:var(--ink);border-color:var(--line)}
+#adframe{border-radius:0!important}
+footer{border-top:1px solid var(--line);padding-top:12px}
+.capzone{border:1px dashed var(--line2)!important;background:var(--cream)!important;color:var(--muted)!important}
+.capzone b{color:var(--ink)!important}
+.capzone.over,.capzone:focus,.capzone:focus-within{border-color:var(--accent)!important;background:#fff!important}
+.badge,.tag{font-family:var(--f-body)}
+/* 웹: 램플릿 사이트 머리·꼬리 (build_extension.py 가 웹 페이지에만 넣음) */
+.lp-top{background:var(--cream);border-bottom:1px solid var(--line);margin:-12px calc(-1*max(16px,env(safe-area-inset-left,0px))) 8px;position:sticky;top:0;z-index:8}
+.lp-in{max-width:1200px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lp-logo{font-family:var(--f-latin);font-weight:500;font-size:1.45rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);margin-right:auto;min-height:48px;display:flex;align-items:center}
+.lp-nav{display:flex;gap:2px;flex-wrap:wrap}
+.lp-nav a{min-height:48px;display:flex;align-items:center;padding:0 12px;text-decoration:none;color:var(--ink);font-size:1rem;font-weight:500}
+.lp-nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--ink)}
+.lp-foot{border-top:1px solid var(--line);margin:40px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;color:var(--muted);font-size:.8rem;line-height:1.7}
+.lp-foot .lp-in{display:block;padding:16px 16px 0}
+.lp-foot a{color:var(--muted);margin-right:12px}
+.web-crumb{font-size:.82rem;color:var(--muted)}
+.web-crumb a{color:var(--muted)}
+@media (max-width:560px){.lp-nav{order:3;width:100%;justify-content:space-between}.lp-nav a{padding:0 6px}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@400;600&display=swap">
+</head>
+<body>
+<header class="lp-top"><div class="lp-in"><a class="lp-logo" href="https://lamplit.kr/" aria-label="램플릿 Lamplit 처음으로">Lamplit</a><nav class="lp-nav" aria-label="주 메뉴"><a href="https://lamplit.kr/find/">찾기</a><a href="https://lamplit.kr/my/">내 약</a><a href="https://lamplit.kr/share/">나누기</a><a href="https://lamplit.kr/pro/" aria-current="page">의료진</a></nav></div></header>
+<div class="wrap">
+<header>
+  <div class="hrow"><div><h1><span data-i18n="title">메디스캔 프로</span> <small class="brand-en">MediScan Pro</small></h1><a class="byline" id="byline" href="https://lamplit.kr/" target="_blank" rel="noopener">by <b>Lamplit</b></a></div><button class="langbtn" id="langBtn" type="button" aria-label="Switch language">English</button></div>
+  <p data-i18n="sub">처방창을 띄운 상태에서 "지금 보고 있는 화면에서 약 찾기"를 누르면 화면의 약을 읽어 추가합니다.</p>
+  <a class="critbtn" id="critbtn" target="_blank" rel="noopener" hidden><span class="ic" aria-hidden="true">💰</span><span class="tx"><b id="critT"></b><small id="critS"></small></span><span class="go" aria-hidden="true">›</span></a>
+</header>
+
+<section class="card" aria-labelledby="l-drugs">
+  <div class="label" id="l-drugs" data-i18n="drugs">복용 중인 약</div>
+  <div class="search">
+    <input id="drugq" type="search" data-i18n-ph="drugq" placeholder="성분명·제품명 (예: 아모잘탄, 리리카, 프레가발린)" autocomplete="off" aria-label="약 검색">
+    <div class="sugg" id="sugg" hidden></div>
+  </div>
+  <div class="row"><button class="btn" id="scan" type="button" data-i18n="scan">지금 보고 있는 화면에서 약 찾기</button></div>
+  <div class="row camrow" id="camrow" hidden><button class="btn" id="camText" type="button" data-i18n="camText">📷 처방전·약봉투 글자 찍기</button><button class="btn" id="camBar" type="button" data-i18n="camBar">▦ 약 상자 바코드 찍기</button>
+    <input type="file" id="photoIn" accept="image/*" hidden><input type="file" id="bcIn" accept="image/*" hidden><span class="hint" data-i18n="camPriv" style="flex-basis:100%">사진·캡처는 이 기기 안에서만 처리하고 어디에도 보내지 않습니다.</span></div>
+  <div class="capzone" id="capzone" tabindex="0" hidden><div class="caphead"><b data-i18n="capTitle">처방 창 캡처해서 붙여넣기</b><button class="capfile" id="capFile" type="button" data-i18n-title="capFile" title="그림 파일 고르기" aria-label="그림 파일 고르기">📁</button></div><span data-i18n-html="capHow">처방 창 부분만 캡처(<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>, 맥은 <kbd>⌘</kbd>+<kbd>Shift</kbd>+<kbd>4</kbd>)한 뒤 이 페이지에서 <kbd>Ctrl</kbd>+<kbd>V</kbd>. 그림 파일을 끌어다 놓거나 눌러서 골라도 됩니다.</span><input type="file" id="capIn" accept="image/*" hidden></div>
+  <div class="row formsel" id="formsel"><span class="hint" data-i18n="formsHint">화면·붙여넣기에서 찾을 약:</span>
+    <label><input type="checkbox" value="경구" checked> <span data-i18n="fOral">먹는 약</span></label>
+    <label><input type="checkbox" value="주사"> <span data-i18n="fInj">주사</span></label>
+    <label><input type="checkbox" value="외용"> <span data-i18n="fTop">외용(바르는·붙이는·눈약 등)</span></label></div>
+  <details id="pastebox"><summary data-i18n="pasteSum">처방 목록 붙여넣기</summary>
+    <textarea id="paste" data-i18n-ph="pastePh" placeholder="처방창 약 목록을 복사해서 붙여넣으면, 아는 약을 자동으로 찾아 추가합니다."></textarea>
+    <div class="row"><button class="btn" id="pasteGo" type="button" data-i18n="pasteGo">약 찾아서 추가</button><span class="hint" id="pasteMsg"></span></div>
+  </details>
+  <details id="pillbox"><summary data-i18n="pillSum">💊 알약 모양으로 찾기 (새긴 글자·모양·색)</summary>
+    <input id="pillq" type="search" data-i18n-ph="pillQ" placeholder="알약에 새긴 글자 (앞·뒤 아무거나, 예: YH)" autocomplete="off" style="margin-top:8px">
+    <div class="row pillopt" id="pillShape"></div><div class="row pillopt" id="pillColor"></div><div class="row pillopt" id="pillForm"></div>
+    <div class="hint" id="pillmsg"></div><div id="pillres"></div>
+  </details>
+  <details id="ixbox"><summary><span data-i18n="ixSum">⚠️ 약물 상호작용 (병용금기·효능군 중복)</span> <span class="ixn" id="ixn" hidden></span></summary>
+    <div class="hint" id="ixmsg" style="margin-top:8px"></div><div id="ixres"></div>
+  </details>
+  <div class="row" id="chips"></div>
+  <div class="row"><button class="btn ghost" id="clearAll" type="button" data-i18n="clearAll">새 환자 (모두 지우기)</button></div>
+  <div class="hint" id="drughint"></div>
+</section>
+
+<section class="card" aria-labelledby="l-prob">
+  <div class="label" id="l-prob" data-i18n="prob">새로 생긴 문제</div>
+  <input id="probq" type="search" data-i18n-ph="probq" placeholder="직접 입력 (예: eGFR 감소, 간수치, 다리 부음, 졸려요)" autocomplete="off" aria-label="문제 직접 입력">
+  <div class="row" id="pmatch"></div>
+  <details id="plist"><summary data-i18n="plist">목록에서 고르기</summary>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="row" id="probs" style="margin-top:8px"></div>
+  </details>
+</section>
+
+<section class="card result" aria-live="polite">
+  <h2 id="rtitle"></h2>
+  <div class="legend">
+    <span><span class="badge l4" data-lv="4">높음</span><span data-i18n="lg4">흔하게 (1% 이상)</span></span>
+    <span><span class="badge l3" data-lv="3">가능성 있음</span><span data-i18n="lg3">때때로, 또는 빈도 없이 기재</span></span>
+    <span><span class="badge l2" data-lv="2">낮음</span><span data-i18n="lg2">드물게</span></span>
+    <span><span class="badge l1" data-lv="1">매우 드묾</span><span data-i18n="lg1">매우 드물게</span></span>
+  </div>
+  <div class="items" id="items"></div>
+  <div id="ft"></div>
+</section>
+
+<section class="card" aria-labelledby="l-organ">
+  <div class="label" id="l-organ" data-i18n="organ">신기능·간기능이 떨어졌을 때</div>
+  <div class="hint" data-i18n="organHint">첨부문서 용법용량과 금기·신중투여 항목에서 찾은 내용입니다.</div>
+  <div class="tabs" role="tablist" id="otabs">
+    <button class="tab" role="tab" aria-selected="true" data-o="renal" data-i18n="renal">신기능 저하</button>
+    <button class="tab" role="tab" aria-selected="false" data-o="hepatic" data-i18n="hepatic">간기능 저하</button>
+  </div>
+  <div class="organ" id="organ"></div>
+</section>
+
+<a class="prolink" id="prolink" target="_blank" rel="noopener" hidden><span><span id="prolinkT"></span><small id="prolinkS"></small></span><span class="go" aria-hidden="true">›</span></a>
+
+<footer><span id="dataver"></span> 
+  <span data-i18n="foot">자료: 식품의약품안전처 의약품 제품 허가정보(첨부문서). 각 약은 대표 제품 1개의 첨부문서를 기준으로 하며, 문장 근거와 식약처 원문 링크를 함께 보여줍니다. 규칙 기반으로 자동 추출한 결과라 누락이나 오분류가 있을 수 있습니다. 진단이나 처방 변경은 의사·약사와 상의하세요.</span> <span id="counts"></span> <span data-i18n="privacy">검색한 약과 문제는 저장하지 않으며, 창이나 패널을 닫으면 지워집니다.</span><br><span id="statsState"></span> <button class="linkbtn" id="statsToggle" type="button">끄기</button> · <a id="feedback" target="_blank" rel="noopener" hidden data-i18n="feedback">의견 보내기</a>
+</footer>
+</div>
+
+<div id="adbox" hidden><div class="hint" style="margin:0 0 4px" data-i18n="ad">광고</div><iframe id="adframe" title="광고" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin" referrerpolicy="no-referrer" style="width:100%;height:90px;border:0;border-radius:8px;background:var(--paper)"></iframe></div>
+<div id="bcbox" class="intro" hidden><div class="introcard" style="width:100%"><h2 data-i18n="bcTitle">바코드를 네모 안에 비춰 주세요</h2><div class="bcview"><video id="bcvid" playsinline muted autoplay></video><div class="aim"></div></div><div class="hint" id="bcmsg"></div><div class="row"><button class="btn ghost" id="bcPhoto" type="button" data-i18n="bcPhoto">사진으로 고르기</button><button class="btn" id="bcClose" type="button" data-i18n="bcClose">다 찍었어요</button></div></div></div>
+<div id="intro" class="intro" hidden><div class="introcard"><h2 data-i18n="introH">시작하기 전에</h2><div data-i18n-html="intro" style="display:flex;flex-direction:column;gap:10px"><p>이 도구는 식약처 의약품 허가정보(첨부문서)에서 이상반응을 <b>규칙에 따라 자동으로 추출</b>해 보여줍니다. 누락이나 오분류가 있을 수 있으니 근거 문장과 원문을 확인하고, 진료 판단의 참고로만 사용하세요.</p><p>화면에서 약을 읽는 기능은 <b>이 컴퓨터 안에서만</b> 동작하며, 처방 내용이나 환자 정보를 어디에도 보내지 않습니다.</p><p style="font-size:.85rem">시험 기간에는 더 나은 도구를 만들기 위해 <b>익명 사용 통계</b>(사용 횟수, 검색한 성분, 고른 문제 항목 등)를 보냅니다. 화면에서 읽은 글자, 직접 쓴 문장, 환자 정보는 보내지 않습니다.</p></div><label style="font-size:.85rem;display:flex;gap:6px;align-items:center"><input type="checkbox" id="statsOk" checked> <span data-i18n="statsOk">익명 사용 통계 보내기 (나중에 아래에서 끌 수 있음)</span></label><button class="btn" id="introOk" type="button" data-i18n="introOk">확인하고 시작</button></div></div>
+<script>window.ADR_CONFIG={"mode": "web", "remote": "", "data": "https://jeremiah-84.github.io/drug-adr/data/", "vendor": "https://jeremiah-84.github.io/drug-adr/", "ad": "https://jeremiah-84.github.io/drug-adr/ad.html?theme=light"};</script>
+<script src="https://jeremiah-84.github.io/drug-adr/i18n.js"></script>
+<script src="https://jeremiah-84.github.io/drug-adr/app.js"></script>
+<footer class="lp-foot"><div class="lp-in"><a href="https://lamplit.kr/about/">만든 사람과 원칙</a><a href="https://lamplit.kr/privacy/">개인정보처리방침</a><a href="https://lamplit.kr/about/#report">오류 알리기</a><br>운영: 노트랩(NoteLab) · 감수: 신경과 전문의 김경우</div></footer>
+</body>
+</html>
