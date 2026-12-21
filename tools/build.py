@@ -372,6 +372,10 @@ _js = _js.replace("STEP=W<640?18:21", "STEP=W<640?11:12").replace("const w=label
 _style += """
 .stage{--gold:#f0c45c;--c-pain:var(--gold);--c-inf:var(--gold);--c-cv:var(--gold);--c-neuro:var(--gold);--c-meta:var(--gold);--c-onc:var(--gold);--c-gi:var(--gold);--c-etc:var(--gold);
  background:radial-gradient(120% 90% at 50% 110%,#3a2a0e 0,transparent 60%),var(--s-bg)}
+/* 바탕·글자·선 색을 지금 사이트(잡지 콘셉트) 색으로 (2026-12-21 사용자 요청: 예전 회색 바탕 → 현재 바탕) */
+.hist{--bg:#fff;--bg2:#fffdf8;--paper:#fff;--ink:#23201c;--ink2:#3a352f;--muted:#5a544c;--line:#e4dfd6;--line2:#cfc6b8;
+ --accent:#8a6a3b;--accent-2:#6f5430;--accent-ink:#fff;--accent-soft:#f6efe3;--accent-tint:#fffdf8;--rule:#e4dfd6;--strong:#23201c;
+ --warn:#8a6a3b;--warn-soft:#f6efe3}
 .hist{--c-pain:#b8892a;--c-inf:#b8892a;--c-cv:#b8892a;--c-neuro:#b8892a;--c-meta:#b8892a;--c-onc:#b8892a;--c-gi:#b8892a;--c-etc:#b8892a}
 .pt i{left:8.5px;top:8.5px;width:9px;height:9px;background:radial-gradient(circle at 34% 30%,#fff6d6 0,#f6cf6a 32%,#d39a2c 68%,#8a5a12 100%);
  box-shadow:0 1px 2px rgba(0,0,0,.6),0 0 8px 2px rgba(240,196,92,.45),0 0 20px 4px rgba(240,196,92,.18)}
