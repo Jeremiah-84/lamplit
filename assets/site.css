@@ -326,3 +326,15 @@ ol.bres li{display:block}
 .bview video{width:100%;display:block;background:#000}
 .bview .aim{position:absolute;left:15%;right:15%;top:30%;bottom:30%;border:3px solid #f0c45c;pointer-events:none}
 .bview .btn{margin-top:8px}
+/* 휴대폰: 표지 그림을 맨 위로, 글씨는 한 단계 작게 (글씨 크기 버튼은 그대로 동작) */
+@media (max-width:860px){.hero__pic{order:-1;margin-top:0!important}.hero .issue{margin-bottom:24px}}
+@media (max-width:640px){
+ :root{--fs:17px}html[data-size="l"]{--fs:20px}html[data-size="xl"]{--fs:23px}
+ h1{font-size:1.6rem}h2{font-size:1.35rem}
+ .hero h1 .hero__pre{font-size:1rem}.hero h1 .hero__main{font-size:1.4rem}
+ blockquote{font-size:1.2rem}.mag-head h1{font-size:1.6rem}
+ .toc b,.index b{font-size:1.1rem}.toc .no,.index .no{font-size:1.1rem}
+ .kicker{margin-bottom:28px}.kicker .en{font-size:1rem}
+ .logo{font-size:1.25rem}
+}
+.port .search .box{max-width:100%}.port .search input{width:0}
