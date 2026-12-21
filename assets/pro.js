@@ -80,6 +80,7 @@
       '<label class="chk"><input name="agree" type="checkbox" required> <span>개인정보 수집·이용에 동의합니다. 이메일·이름·면허번호·근무 기관·진료과를 회원 확인과 의료진 공간 운영에만 쓰고, 탈퇴하면 바로 지웁니다. 승인되지 않은 신청은 30일 뒤 지웁니다. <a href="' + BASE + 'privacy/#pro" target="_blank">자세히</a></span></label>' +
       '<button class="btn" type="submit">가입 신청</button><p class="pmsg" id="mjoin" role="alert"></p></form></section></div>'
     );
+    if (location.hash === '#join') { var jf = document.getElementById('fjoin'); jf.parentNode.id = 'join'; jf.parentNode.scrollIntoView(); }
     document.getElementById('flogin').addEventListener('submit', function (ev) {
       ev.preventDefault();
       var f = ev.target, m = document.getElementById('mlogin');
@@ -273,7 +274,42 @@
     });
   }
 
-  if (VIEW === 'login') {
+  // ---------- 의료진 영역 첫 화면: 바로 로그인 ----------
+  function homeView() {
+    if (!API) return;
+    function form(note) {
+      show('<section class="pform phome"><h2>의료진 로그인</h2>' + (note ? '<p class="pmsg">' + esc(note) + '</p>' : '') +
+        '<form id="flogin" autocomplete="on"><div class="prow">' +
+        '<label>이메일<input name="email" type="email" required autocomplete="username"></label>' +
+        '<label>비밀번호<input name="password" type="password" required autocomplete="current-password"></label>' +
+        '<button class="btn" type="submit">로그인</button></div><p class="pmsg" id="mlogin" role="alert"></p></form>' +
+        '<p class="small">처음이면 <a href="' + BASE + 'pro/login/#join">가입 신청</a> (의사 면허가 있는 분만, 운영자가 면허번호·근무 기관을 확인한 뒤 승인) · 비밀번호를 잊었으면 <a href="' + BASE + 'about/#report">운영자에게 알려</a> 주세요.</p></section>');
+      document.getElementById('flogin').addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var f = ev.target, m = document.getElementById('mlogin');
+        msg(m, '확인 중…', true);
+        api('POST', '/login', { email: f.email.value, password: f.password.value }).then(function (j) {
+          setToken(j.token); user = j.user; inView();
+        }, function (e) { msg(m, e.message); });
+      });
+    }
+    function inView() {
+      if (user.status !== 'approved') {
+        return show(bar() + '<div class="box">가입 신청을 확인하고 있어요. 승인되면 의료진 라운지와 삭감 사례 모음에 들어갈 수 있어요.</div>');
+      }
+      show('<section class="phome in">' + bar() + '<div class="grid">' +
+        '<a class="card" href="' + BASE + 'pro/lounge/"><b>의료진 라운지</b><small>진료 팁 나누기</small></a>' +
+        '<a class="card" href="' + BASE + 'pro/cut/"><b>삭감 사례 모음</b><small>삭감 사례와 피하는 법</small></a>' +
+        (user.role === 'admin' ? '<a class="card" href="' + BASE + 'pro/admin/"><b>가입 승인</b><small>새 신청 확인</small></a>' : '') +
+        '</div></section>');
+    }
+    if (!token) return form();
+    api('GET', '/me').then(function (j) { user = j.user; inView(); },
+      function (e) { if (e.status === 401) { setToken(null); form(); } else form(e.message); });
+  }
+
+  if (VIEW === 'home') homeView();
+  else if (VIEW === 'login') {
     if (!API) return show('<div class="box warn">의료진 공간 서버를 준비하고 있어요. 조금만 기다려 주세요.</div>');
     if (token) api('GET', '/me').then(function (j) { user = j.user; if (user.status === 'approved') location.replace(BASE + 'pro/lounge/'); else pendingView(); },
       function () { setToken(null); loginView(); });

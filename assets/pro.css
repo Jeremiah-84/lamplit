@@ -42,3 +42,9 @@
 .pact{display:flex;flex-wrap:wrap;gap:6px}
 .pact .btn{min-height:44px;padding:0 14px;font-size:.88rem}
 .card .tag.lock{background:#e6eef4;color:var(--pro)}
+.phome{border:1px solid var(--line);background:#fff;padding:20px 22px;margin:8px 0 8px}
+#proapp .phome h2,main.page #proapp .phome h2{margin:0 0 12px;font-size:1.15rem}
+.phome .prow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.phome .prow label{flex:1 1 220px}
+.phome .prow .btn{align-self:flex-end}
+.phome.in .pbar{margin-bottom:12px}

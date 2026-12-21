@@ -933,11 +933,14 @@ page("share", "나누기 · 자료실", share, cur="share", desc="장기요양�
 
 
 # ---------- 의료진 ----------
+PRO_API = "https://lamplit-pro.kyoungwookim84.workers.dev"  # worker/ 배포 주소
 pro = f"""
 <div class="pro-area" style="padding-top:12px">
 <h1>의료진 영역</h1>
 <p class="lead">진료 중 쓰는 도구입니다. 처방 화면 옆에서 빠르게, 근거는 식약처·심평원 원문으로.</p>
 </div>
+<div id="proapp" class="prohome" data-view="home" data-api="{e(PRO_API)}" data-base="../"><p class="small"><a href="login/">의료진 로그인 · 가입 신청</a></p></div>
+<script src="../assets/pro.js" defer></script>
 <h2>진료 도구</h2>
 <div class="grid">
 {item(CHROME, "메디스캔 프로 (크롬)", "처방 화면 옆 사이드패널에서 약 부작용·상호작용 확인", ext=True)}
@@ -950,13 +953,11 @@ pro = f"""
 {item("lounge/", "의료진 라운지", "면허 확인을 거친 의사끼리 진료 팁 나누기", tag("로그인", "lock"))}
 {item("cut/", "삭감 사례 모음", "실제 삭감 사례와 피하는 법을 함께 모으기", tag("로그인", "lock"))}
 </div>
-<p class="small" style="margin-top:10px">의사 면허가 있는 분만 들어올 수 있어요. <a href="login/">로그인 · 가입 신청</a> (운영자가 면허번호와 근무 기관을 직접 확인한 뒤 승인)</p>
 <div class="box src">환자 안내 문구 예: “집에 가셔서 네이버에 <b>램플릿 두통약</b>이라고 치시면 오늘 설명이 그대로 나와요.”</div>
 """
-page("pro", "의료진", pro, cur="pro")
+page("pro", "의료진", pro, cur="pro", extra_head='<link rel="stylesheet" href="../assets/pro.css">\n')
 
 # 의료진 공간 (로그인 필요). 글은 저장소가 아니라 서버(worker/, Cloudflare D1)에만 있다.
-PRO_API = "https://lamplit-pro.kyoungwookim84.workers.dev"  # worker/ 배포 주소
 _PRO_HEAD = '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="../../assets/pro.css">\n'
 for _k, _t, _lead in [
     ("login", "의료진 로그인", "의료진 라운지와 삭감 사례 모음은 면허 확인을 거친 의사만 볼 수 있어요."),
