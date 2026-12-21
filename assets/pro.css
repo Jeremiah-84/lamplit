@@ -48,3 +48,18 @@
 .phome .prow label{flex:1 1 220px}
 .phome .prow .btn{align-self:flex-end}
 .phome.in .pbar{margin-bottom:12px}
+/* 의료진 소식 (2026-12-22) */
+.pnhome{margin:8px 0 40px}
+.pnhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+main.page .pnhead h2{margin:0}
+.pnhead a{margin-left:auto}
+.pncols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.pncols h3{margin:8px 0 10px;font-size:1.1rem}
+.pncols h3 a{color:var(--pro);text-decoration:none}
+ol.nlist.pn li{grid-template-columns:3.4rem minmax(0,1fr);padding:14px 0}
+ol.nlist.pn .nd{color:var(--pro)}
+ol.nlist.pn a{font-size:1rem;line-height:1.5;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+ol.nlist.pn a:hover{text-decoration:underline}
+ol.nlist.pn a:visited{color:var(--quiet)}
+.pncols ol.nlist.pn li{grid-template-columns:2.8rem minmax(0,1fr)}
+@media (max-width:860px){.pncols{grid-template-columns:1fr;gap:24px}}

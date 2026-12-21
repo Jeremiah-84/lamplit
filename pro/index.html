@@ -28,8 +28,14 @@
 
 <div class="pro-area" style="padding-top:12px">
 <h1>의료진 영역</h1>
-<p class="lead">진료 중 쓰는 도구입니다. 처방 화면 옆에서 빠르게, 근거는 식약처·심평원 원문으로.</p>
+<p class="lead">의료계와 의료 AI, 증시 소식을 한눈에 보고, 진료 중 쓰는 도구를 엽니다.</p>
 </div>
+<section class="pnhome">
+<div class="pnhead"><h2>오늘의 소식</h2><span id="pnmeta" class="nmeta"></span><a href="news/">모두 보기</a></div>
+<div id="pronews" data-mode="home" data-src="https://raw.githubusercontent.com/Jeremiah-84/lamplit/news-data/news.json"><p class="nmeta">소식을 불러오는 중이에요…</p></div>
+</section>
+<script src="../assets/pronews.js" defer></script>
+<!-- 읽을거리 자리: /ai/pro/ 「의료진의 AI 첫걸음」 링크 -->
 <div id="proapp" class="prohome" data-view="home" data-api="https://lamplit-pro.kyoungwookim84.workers.dev" data-base="../"><p class="small"><a href="login/">의료진 로그인 · 가입 신청</a></p></div>
 <script src="../assets/pro.js" defer></script>
 <div id="prolocked" hidden>

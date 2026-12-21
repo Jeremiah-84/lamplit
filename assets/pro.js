@@ -1,4 +1,4 @@
-/* lamplit 의료진 공간: 로그인·가입·게시판·관리 (서버: worker/ 의 lamplit-pro) */
+/* lamplit 의료진 공간: 로그인·가입·관리 (서버: worker/ 의 lamplit-pro) */
 (function () {
   var root = document.getElementById('proapp');
   if (!root) return;
@@ -6,7 +6,6 @@
   var VIEW = root.getAttribute('data-view');
   var BASE = root.getAttribute('data-base') || '../../';
   var KEY = 'lamplit.pro.token';
-  var BOARD = { lounge: '의료진 라운지', cut: '삭감 사례 모음' };
   var token = null;
   try { token = localStorage.getItem(KEY); } catch (e) {}
   var user = null;
@@ -16,7 +15,6 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
-  function para(s) { return esc(s).replace(/\r?\n/g, '<br>'); }
   function when(t) {
     var d = new Date(t * 1000);
     return d.getFullYear() + '.' + (d.getMonth() + 1) + '.' + d.getDate();
@@ -72,11 +70,11 @@
       '<form id="fjoin" autocomplete="on">' +
       '<label>이메일 <small>로그인 아이디</small><input name="email" type="email" required autocomplete="email"></label>' +
       '<label>비밀번호 <small>8자 이상</small><input name="password" type="password" minlength="8" required autocomplete="new-password"></label>' +
-      '<label>이름 <small>실명, 승인 확인용 (다른 회원에게 안 보여요)</small><input name="name" required maxlength="30" autocomplete="name"></label>' +
+      '<label>이름 <small>실명, 승인 확인용</small><input name="name" required maxlength="30" autocomplete="name"></label>' +
       '<label>의사 면허번호 <small>숫자만</small><input name="license" required inputmode="numeric" maxlength="12"></label>' +
       '<label>근무 기관 <small>병원·의원 이름 (확인용)</small><input name="org" required maxlength="60" autocomplete="organization"></label>' +
       '<label>진료과 <small>선택</small><input name="specialty" maxlength="30" placeholder="예: 신경과"></label>' +
-      '<label>활동 이름 <small>글·댓글에 보이는 이름</small><input name="nick" required maxlength="20" placeholder="예: 서울 신경과"></label>' +
+      '<label>화면에 보일 이름<input name="nick" required maxlength="20" placeholder="예: 서울 신경과"></label>' +
       '<label class="chk"><input name="agree" type="checkbox" required> <span>개인정보 수집·이용에 동의합니다. 이메일·이름·면허번호·근무 기관·진료과를 회원 확인과 의료진 공간 운영에만 쓰고, 탈퇴하면 바로 지웁니다. 승인되지 않은 신청은 30일 뒤 지웁니다. <a href="' + BASE + 'privacy/#pro" target="_blank">자세히</a></span></label>' +
       '<button class="btn" type="submit">가입 신청</button><p class="pmsg" id="mjoin" role="alert"></p></form></section></div>'
     );
@@ -87,7 +85,7 @@
       msg(m, '확인 중…', true);
       api('POST', '/login', { email: f.email.value, password: f.password.value }).then(function (j) {
         setToken(j.token);
-        location.href = next && /^\/pro\//.test(next) ? next : BASE + 'pro/lounge/';
+        location.href = next && /^\/pro\//.test(next) ? next : BASE + 'pro/';
       }, function (e) { msg(m, e.message); });
     });
     document.getElementById('fjoin').addEventListener('submit', function (ev) {
@@ -126,94 +124,7 @@
     });
   }
 
-  // ---------- 게시판 ----------
-  function boardRoute() {
-    var h = location.hash.slice(1);
-    var m;
-    if (h === 'new') return editView(null);
-    if ((m = h.match(/^p=(\d+)$/))) return postView(+m[1]);
-    if ((m = h.match(/^edit=(\d+)$/))) return api('GET', '/posts/' + m[1]).then(function (j) { editView(j.post); }, fail);
-    listView(h.indexOf('q=') === 0 ? decodeURIComponent(h.slice(2)) : '', 0);
-  }
-  function fail(e) { show(bar() + '<div class="box warn">' + esc(e.message) + '</div><p><a href="#">목록으로</a></p>'); }
-
-  function listView(q, page) {
-    api('GET', '/posts?board=' + VIEW + '&page=' + page + (q ? '&q=' + encodeURIComponent(q) : '')).then(function (j) {
-      var rows = j.posts.map(function (p) {
-        return '<li><a href="#p=' + p.id + '"><b>' + esc(p.title) + '</b>' +
-          (p.item ? '<span class="tag">' + esc(p.item) + '</span>' : '') +
-          (p.ncom ? '<span class="pcount">댓글 ' + p.ncom + '</span>' : '') +
-          '<small>' + who(p) + ' · ' + when(p.created_at) + '</small></a></li>';
-      }).join('');
-      show(bar() +
-        '<div class="ptools"><form id="fq" class="search compact" role="search"><label for="pq" class="skip">글 찾기</label>' +
-        '<input id="pq" type="search" value="' + esc(q) + '" placeholder="' + (VIEW === 'cut' ? '검사·약제 이름, 사유' : '제목·내용') + '"><button type="submit">찾기</button></form>' +
-        '<a class="btn" href="#new">글쓰기</a></div>' +
-        (rows ? '<ul class="plist">' + rows + '</ul>' : '<div class="box">' + (q ? '찾는 글이 없어요.' : '아직 글이 없어요. 첫 글을 남겨 주세요.') + '</div>') +
-        '<p class="ppage">' + (page > 0 ? '<button type="button" class="btn ghost" data-pg="' + (page - 1) + '">이전</button>' : '') +
-        (j.more ? '<button type="button" class="btn ghost" data-pg="' + (page + 1) + '">다음</button>' : '') + '</p>');
-      document.getElementById('fq').addEventListener('submit', function (ev) {
-        ev.preventDefault();
-        var v = document.getElementById('pq').value.trim();
-        if (v) location.hash = 'q=' + encodeURIComponent(v); else if (location.hash) location.hash = ''; else listView('', 0);
-      });
-      root.querySelectorAll('[data-pg]').forEach(function (b) {
-        b.addEventListener('click', function () { listView(q, +b.getAttribute('data-pg')); window.scrollTo(0, 0); });
-      });
-    }, fail);
-  }
-
-  function postView(id) {
-    api('GET', '/posts/' + id).then(function (j) {
-      var p = j.post;
-      var cs = j.comments.map(function (c) {
-        return '<li><div class="pmeta">' + who(c) + ' · ' + when(c.created_at) +
-          (c.mine ? ' <button type="button" class="plink" data-delc="' + c.id + '">지우기</button>' : '') + '</div>' + para(c.body) + '</li>';
-      }).join('');
-      show(bar() + '<p><a href="#">← 목록</a></p><article class="ppost"><h2>' + esc(p.title) + '</h2>' +
-        (p.item ? '<p><span class="tag">' + esc(p.item) + '</span></p>' : '') +
-        '<div class="pmeta">' + who(p) + ' · ' + when(p.created_at) + (p.updated_at > p.created_at + 60 ? ' (고침)' : '') +
-        (p.mine ? ' · <a href="#edit=' + p.id + '">고치기</a> <button type="button" class="plink" data-delp="' + p.id + '">지우기</button>' : '') + '</div>' +
-        '<div class="pbody">' + para(p.body) + '</div></article>' +
-        '<section class="pcom"><h3>댓글 ' + j.comments.length + '</h3><ul>' + cs + '</ul>' +
-        '<form id="fc"><label for="cb" class="skip">댓글</label><textarea id="cb" rows="3" maxlength="3000" required placeholder="댓글을 남겨 주세요"></textarea>' +
-        '<button class="btn" type="submit">댓글 달기</button><p class="pmsg" id="mc" role="alert"></p></form></section>');
-      document.getElementById('fc').addEventListener('submit', function (ev) {
-        ev.preventDefault();
-        api('POST', '/posts/' + id + '/comments', { body: document.getElementById('cb').value })
-          .then(function () { postView(id); }, function (e) { msg(document.getElementById('mc'), e.message); });
-      });
-      root.querySelectorAll('[data-delc]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          if (b.dataset.sure) api('DELETE', '/comments/' + b.getAttribute('data-delc')).then(function () { postView(id); }, fail);
-          else { b.dataset.sure = 1; b.textContent = '정말 지우기'; }
-        });
-      });
-      var dp = root.querySelector('[data-delp]');
-      if (dp) dp.addEventListener('click', function () {
-        if (dp.dataset.sure) api('DELETE', '/posts/' + id).then(function () { location.hash = ''; }, fail);
-        else { dp.dataset.sure = 1; dp.textContent = '정말 지우기'; }
-      });
-    }, fail);
-  }
-
-  function editView(p) {
-    var cut = VIEW === 'cut';
-    show(bar() + '<p><a href="' + (p ? '#p=' + p.id : '#') + '">← 돌아가기</a></p><section class="pform wide"><h2>' + (p ? '글 고치기' : '글쓰기') + '</h2>' +
-      '<div class="box warn small">환자 이름·주민번호·등록번호 등 환자를 알아볼 수 있는 정보는 적지 마세요.</div>' +
-      '<form id="fp"><label>제목<input name="title" required maxlength="100" value="' + esc(p ? p.title : '') + '"></label>' +
-      (cut ? '<label>검사·약제 이름 <small>예: 뇌 MRI, 경동맥 초음파, 도네페질</small><input name="item" maxlength="60" value="' + esc(p ? p.item : '') + '"></label>' : '') +
-      '<label>내용' + (cut ? ' <small>어떤 상황에서, 무슨 사유로 삭감됐고, 어떻게 하면 피할 수 있는지</small>' : '') +
-      '<textarea name="body" rows="14" required maxlength="20000">' + esc(p ? p.body : (cut ? '상황: \n삭감 사유(심사 결과 문구): \n관련 기준: \n피하는 법: ' : '')) + '</textarea></label>' +
-      '<button class="btn" type="submit">' + (p ? '고친 내용 저장' : '올리기') + '</button><p class="pmsg" id="mp" role="alert"></p></form></section>');
-    document.getElementById('fp').addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var f = ev.target;
-      var d = { board: VIEW, title: f.title.value, body: f.body.value, item: f.item ? f.item.value : '' };
-      api('POST', p ? '/posts/' + p.id : '/posts', d).then(function (j) { location.hash = 'p=' + j.id; },
-        function (e) { msg(document.getElementById('mp'), e.message); });
-    });
-  }
+  function fail(e) { show(bar() + '<div class="box warn">' + esc(e.message) + '</div>'); }
 
   // ---------- 관리 ----------
   function adminView(status) {
@@ -254,7 +165,7 @@
       '<label>지금 비밀번호<input name="old" type="password" required autocomplete="current-password"></label>' +
       '<label>새 비밀번호 <small>8자 이상</small><input name="password" type="password" minlength="8" required autocomplete="new-password"></label>' +
       '<button class="btn" type="submit">바꾸기</button><p class="pmsg" id="mpw" role="alert"></p></form></section>' +
-      '<section class="pform"><h2>탈퇴</h2><p class="small">이메일·이름·면허번호·근무 기관을 바로 지웁니다. 쓴 글과 댓글은 ‘탈퇴한 회원’ 이름으로 남아요. 지우고 싶은 글은 탈퇴 전에 지워 주세요.</p><form id="fwd">' +
+      '<section class="pform"><h2>탈퇴</h2><p class="small">이메일·이름·면허번호·근무 기관을 바로 지웁니다.</p><form id="fwd">' +
       '<label>비밀번호 확인<input name="password" type="password" required autocomplete="current-password"></label>' +
       '<button class="btn ghost" type="submit">탈퇴하기</button><p class="pmsg" id="mwd" role="alert"></p></form></section></div>');
     document.getElementById('fpw').addEventListener('submit', function (ev) {
@@ -295,15 +206,13 @@
     }
     function inView() {
       if (user.status !== 'approved') {
-        return show(bar() + '<div class="box">가입 신청을 확인하고 있어요. 승인되면 의료진 라운지와 삭감 사례 모음에 들어갈 수 있어요.</div>');
+        return show(bar() + '<div class="box">가입 신청을 확인하고 있어요. 승인되면 급여체크 등 진료 도구를 쓸 수 있어요.</div>');
       }
       var lk = document.getElementById('prolocked');
       if (lk) lk.hidden = false;
-      show('<section class="phome in">' + bar() + '<div class="grid">' +
-        '<a class="card" href="' + BASE + 'pro/lounge/"><b>의료진 라운지</b><small>진료 팁 나누기</small></a>' +
-        '<a class="card" href="' + BASE + 'pro/cut/"><b>삭감 사례 모음</b><small>삭감 사례와 피하는 법</small></a>' +
-        (user.role === 'admin' ? '<a class="card" href="' + BASE + 'pro/admin/"><b>가입 승인</b><small>새 신청 확인</small></a>' : '') +
-        '</div></section>');
+      show('<section class="phome in">' + bar() +
+        (user.role === 'admin' ? '<div class="grid"><a class="card" href="' + BASE + 'pro/admin/"><b>가입 승인</b><small>새 신청 확인</small></a></div>' : '') +
+        '</section>');
     }
     if (!token) return form();
     api('GET', '/me').then(function (j) { user = j.user; inView(); },
@@ -352,13 +261,9 @@
     if (location.hash === '#forgot') return forgotView();
     window.addEventListener('hashchange', function () { if (location.hash === '#forgot') forgotView(); else if (!location.hash) loginView(); });
     var nx = new URLSearchParams(location.search).get('next') || '';   // 확장의 급여 체크 버튼 → /pro/login/?next=/pro/criteria/
-    if (token) api('GET', '/me').then(function (j) { user = j.user; if (user.status === 'approved') location.replace(nx && /^\/pro\//.test(nx) ? nx : BASE + 'pro/lounge/'); else pendingView(); },
+    if (token) api('GET', '/me').then(function (j) { user = j.user; if (user.status === 'approved') location.replace(nx && /^\/pro\//.test(nx) ? nx : BASE + 'pro/'); else pendingView(); },
       function () { setToken(null); loginView(); });
     else loginView();
   } else if (VIEW === 'admin') guard(function () { adminView(); }, { admin: true });
   else if (VIEW === 'account') guard(accountView, { anyStatus: true });
-  else if (BOARD[VIEW]) {
-    guard(boardRoute);
-    window.addEventListener('hashchange', function () { if (user) { boardRoute(); window.scrollTo(0, 0); } });
-  }
 })();
