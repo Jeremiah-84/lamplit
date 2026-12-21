@@ -292,7 +292,7 @@ find = f"""
 {item("news/", "안전 소식", "식약처가 발표한 의약품 회수·판매중지 소식")}
 {item("../my/read/", "약봉투 읽어주기", "약봉투를 찍으면 무슨 약인지 쉬운 말로, 소리로", tag("새로", "new"))}
 {item("pill/", "알약 모양 · 바코드", "모르는 알약을 모양으로, 약 상자는 바코드로 찾기")}
-{item("", "증상 신호등", "두통·어지럼·저림·떨림을 빨강(바로 119)·노랑·초록으로", SOON)}
+{item("signal/", "증상 신호등", "두통·어지럼·저림·떨림을 빨강(바로 119)·노랑·초록으로", tag("새로", "new"))}
 </div>
 <h2>약 이야기</h2>
 <a class="histcard" href="history/">
@@ -571,7 +571,14 @@ port_page("check.html", "find/check", "같이 먹어도 되나요?", "먹는 약
 port_page("guides.html", "find/guides", "상황별 가이드", "약을 깜빡했을 때, 먹는 시간, 남은 약 버리기 등 생활 속 복약 안내.", "상황별 가이드")
 port_page("dependence.html", "find/dependence", "약물 의존·중독", "수면제·진통제 등 의존이 생길 수 있는 약과 도움받을 곳.", "약물 의존·중독")
 for _g, _t in [("acetaminophen", "감기약과 진통제, 같이 먹어도 될까?"), ("timing", "식전·식후·공복은 언제일까?"),
-               ("missed-dose", "약 먹는 걸 깜빡했어요"), ("disposal", "남은 약, 어디에 버리나요?")]:
+               ("missed-dose", "약 먹는 걸 깜빡했어요"), ("disposal", "남은 약, 어디에 버리나요?"),
+               ("otc", "감기·두통·속쓰림·알레르기, 일반약 고르기"),
+               ("pregnancy", "임신·수유 중 약, 아이 해열제"),
+               ("elderly", "어르신이 여러 약을 함께 드실 때"),
+               ("food", "술, 자몽주스, 커피와 같이 먹으면 안 되는 약"),
+               ("drowsy", "운전 전 졸릴 수 있는 약, 해외여행 상비약"),
+               ("antibiotics", "항생제를 끝까지 먹는 이유, 약 보관법과 유통기한"),
+               ("supplements", "영양제 Q&A: 오메가3, 비타민D, 유산균과 약")]:
     port_page(f"guide/{_g}.html", f"find/guides/{_g}", _t, _t, _t, sub=True)
 
 
@@ -617,6 +624,89 @@ q.addEventListener('input',draw);
 """
 page("find/news", "안전 소식", news_page, cur="find", desc="식약처가 발표한 의약품 회수·판매중지 소식을 매주 모아 쉬운 말로 보여 드려요.")
 
+# ---------- 증상 신호등 (정적, 신경과 4가지 증상) ----------
+SIG = [
+ ("headache", "두통", [
+   "갑자기 시작해 1분 안에 가장 심해진, 살면서 가장 심한 두통 (벼락두통)",
+   "두통과 함께 한쪽 팔다리 힘 빠짐·저림, 말이 어눌함, 얼굴 한쪽 처짐, 물체가 둘로 보임",
+   "두통과 함께 열이 나고 목이 뻣뻣함, 또는 정신이 흐려지거나 경련",
+   "머리를 부딪친 뒤 점점 심해지는 두통, 계속 토함, 졸려서 깨우기 힘듦",
+  ], [
+   "50세 넘어 처음 생긴 두통, 또는 평소와 양상이 확 달라진 두통",
+   "몇 주에 걸쳐 점점 심해지는 두통, 새벽에 두통으로 깨거나 아침에 토함",
+   "기침·힘주기·눕기 등 자세에 따라 심해지는 두통",
+   "항암치료·면역억제제를 받는 중이거나 임신·출산 직후의 새 두통",
+   "진통제를 한 달에 10~15일 넘게 먹고 있음 (약물과용두통일 수 있어요)",
+  ], [
+   "평소와 같은 양상의 편두통·긴장형 두통이 진통제나 쉬면 나아짐",
+   "잠 부족, 끼니 거름, 스트레스 뒤에 오고 하루 안에 가라앉음",
+  ]),
+ ("dizzy", "어지럼", [
+   "어지럼과 함께 말이 어눌함, 한쪽 힘 빠짐·저림, 물체가 둘로 보임, 얼굴 처짐",
+   "갑자기 걷거나 서지 못할 만큼 비틀거림, 심한 두통·목 통증이 함께 옴",
+   "가슴 통증, 숨참, 심장이 매우 빠르거나 느리게 뜀, 정신을 잃음",
+  ], [
+   "처음 겪는 심한 빙빙 도는 어지럼이 하루 넘게 계속됨",
+   "한쪽 귀가 갑자기 안 들리거나 귀울림·먹먹함이 함께 옴 (돌발성 난청은 빨리 치료할수록 좋아요)",
+   "자주 반복되거나, 넘어질 뻔한 적이 있음",
+   "새 약(혈압약·수면제·신경안정제 등)을 시작하거나 바꾼 뒤 생김",
+  ], [
+   "누웠다 일어나거나 고개를 돌릴 때 잠깐(1분 안) 빙빙 돌고 가라앉음",
+   "앉았다 일어날 때 잠깐 핑 도는 느낌 (천천히 일어나기, 물 충분히 마시기)",
+  ]),
+ ("numb", "저림", [
+   "갑자기 한쪽 얼굴·팔·다리가 저리거나 힘이 빠짐, 말이 어눌함 (뇌졸중 의심)",
+   "양쪽 다리 힘이 빠르게 빠지면서 소변·대변 조절이 안 됨",
+   "며칠 사이에 손발 저림이 위로 올라오며 힘이 빠지고 걷기 힘들어짐",
+  ], [
+   "몇 주 동안 계속되거나 점점 넓어지는 저림",
+   "밤에 손이 저려 깨고 엄지~넷째 손가락이 저림 (손목터널증후군일 수 있어요)",
+   "목·허리 통증이 팔다리로 뻗치며 저림",
+   "당뇨가 있으면서 발끝부터 저림·화끈거림이 생김",
+  ], [
+   "한 자세로 오래 있다가 생기고 자세를 바꾸면 몇 분 안에 풀림",
+  ]),
+ ("tremor", "떨림", [
+   "떨림과 함께 갑자기 의식이 흐려지거나, 경련, 한쪽 마비가 옴",
+   "고열·땀·혼동과 함께 온몸이 떨리고 근육이 뻣뻣해짐 (새 약을 먹은 뒤라면 특히)",
+   "술이나 수면제를 갑자기 끊은 뒤 심한 떨림·환각·혼동",
+  ], [
+   "가만히 있을 때 한쪽 손이 떨리고 움직임이 느려지거나 걸음이 작아짐",
+   "새 약(구토약·위장약·정신과 약 등)을 시작한 뒤 생긴 떨림",
+   "떨림과 함께 체중 감소, 땀, 두근거림 (갑상선 검사가 필요할 수 있어요)",
+   "글씨 쓰기·숟가락질이 힘들 만큼 생활에 불편함",
+  ], [
+   "긴장하거나 커피를 많이 마신 뒤 잠깐 떨리고 곧 가라앉음",
+   "컵을 들 때만 약간 떨리고 생활에 불편이 없음 (진료 때 말씀해 주세요)",
+  ]),
+]
+def _sig(slug, name, red, yel, grn):
+    li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
+    return f"""<section class="sig" id="{slug}"><h2>{name}</h2>
+<div class="sg red"><h3><span class="dot"></span>빨강 · 지금 바로 119 또는 응급실</h3><ul>{li(red)}</ul></div>
+<div class="sg yel"><h3><span class="dot"></span>노랑 · 며칠 안에 진료 예약</h3><ul>{li(yel)}</ul></div>
+<div class="sg grn"><h3><span class="dot"></span>초록 · 지켜보고 다음 진료 때 말하기</h3><ul>{li(grn)}</ul></div></section>"""
+signal_page = f"""
+<p class="crumb"><a href="../">찾기</a> › 증상 신호등</p>
+<h1>증상 신호등</h1>
+<p class="lead">두통·어지럼·저림·떨림이 있을 때, 바로 응급실에 가야 하는지(빨강), 며칠 안에 진료를 봐야 하는지(노랑), 지켜봐도 되는지(초록) 가늠해 보세요.</p>
+<div class="box warn"><b>얼굴 한쪽 처짐, 한쪽 팔다리 힘 빠짐, 말이 어눌함</b> 가운데 하나라도 갑자기 생기면 기다리지 말고 <b>바로 119</b>에 전화하세요. 증상이 좋아져도 가야 해요. 뇌졸중은 몇 시간 안에 치료를 받아야 결과가 좋아요.</div>
+<nav class="signav" aria-label="증상 고르기">{"".join(f'<a href="#{s[0]}">{s[1]}</a>' for s in SIG)}</nav>
+{"".join(_sig(*s) for s in SIG)}
+<div class="box src">이 표는 일반적인 기준이며 진단이 아니에요. 헷갈리면 한 단계 위로 보세요. 상담은 119(응급), 보건복지상담센터 129에서도 받을 수 있어요. · 감수: {e(REVIEWER)}</div>
+<style>
+.signav{{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}}.signav a{{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border:1px solid var(--ink);text-decoration:none;font-size:1.05rem}}.signav a:hover{{background:var(--accent-soft)}}
+.sig{{border-top:1px solid var(--ink);margin-top:40px;padding-top:8px;scroll-margin-top:90px}}
+.sg{{border-left:6px solid;padding:14px 20px;margin:14px 0;background:#fff}}.sg h3{{margin:0 0 8px;font-size:1.1rem;display:flex;align-items:center;gap:10px}}.sg ul{{margin:0;padding-left:1.2em}}.sg li{{margin:6px 0}}
+.sg .dot{{width:16px;height:16px;border-radius:50%;flex:none}}
+.sg.red{{border-color:#c0392b;background:#fdf0ee}}.sg.red .dot{{background:#c0392b}}
+.sg.yel{{border-color:#d4a017;background:#fdf8e8}}.sg.yel .dot{{background:#d4a017}}
+.sg.grn{{border-color:#4d7a52;background:#f2f7f1}}.sg.grn .dot{{background:#4d7a52}}
+</style>
+{ad_slot()}
+"""
+page("find/signal", "증상 신호등", signal_page, cur="find", desc="두통·어지럼·저림·떨림이 있을 때 바로 119인지(빨강), 며칠 안에 진료인지(노랑), 지켜봐도 되는지(초록) 신경과 전문의가 정리한 신호등.")
+
 
 # ---------- 알약 모양 · 바코드 ----------
 pill_page = f"""
@@ -650,7 +740,7 @@ cards = f"""
 <p class="lead">진료실에서 의사가 자주 하는 설명을 큰 글씨로 정리했습니다. 의사에게 들은 카드 이름(예: “두통약 카드”)을 찾아보세요.</p>
 {search_box("../")}
 {cards_list("../")}
-<div class="box src">카드 내용은 첨부문서와 진료지침을 확인하고 {e(REVIEWER)}가 감수한 뒤 올립니다. 지금은 감수 중인 카드가 많습니다.</div>
+<div class="box src">카드 내용은 첨부문서와 진료지침을 확인하고 {e(REVIEWER)}가 감수한 뒤 올립니다.</div>
 {ad_slot()}
 """
 page("cards", "설명 카드", cards, cur="find", cards_js=True)
@@ -690,13 +780,46 @@ my = f"""
 {item(P + "m/", "내약노트 · 복약 알림과 달력", "먹는 약을 적어 두고, 먹을 시간에 알림 받기", ext=True)}
 {item("read/", "약봉투 읽어주기", "약봉투를 찍으면 무슨 약인지 쉬운 말로 풀고 소리로 읽어 드려요", tag("새로", "new"))}
 {item("wallet/", "가족 약 지갑", "부모님 약을 사람별로 적어 두고 가족에게 링크로 보내기. 새 약을 넣으면 겹치는 약 바로 확인", tag("새로", "new"))}
-{item("", "다음 진료 질문 노트", "증상과 궁금한 점을 적어 두었다가 진료실에서 한 화면으로 보여 주기", SOON)}
-{item("", "오늘의 한 가지", "매일 1분, 약 이야기·퀴즈 한 개", SOON)}
+{item("visit/", "다음 진료 질문 노트", "증상과 궁금한 점을 적어 두었다가 진료실에서 한 화면으로 보여 주기", tag("새로", "new"))}
+{item("today/", "오늘의 한 가지", "매일 1분, 약 이야기·퀴즈 한 개", tag("새로", "new"))}
 </div>
 <div class="box">처음이라면 <a href="../cards/caregiver/">부모님 약 챙기기 카드</a>와 <a href="../cards/before-visit/">진료 전 메모 카드</a>를 먼저 보세요.</div>
 {ad_slot()}
 """
 page("my", "내 약", my, cur="my")
+
+# ---------- 다음 진료 질문 노트 (assets/visit.js, 이 기기에만 저장) ----------
+visit = f"""
+<p class="crumb"><a href="../">내 약</a> › 다음 진료 질문 노트</p>
+<header class="mag-head">
+<p class="kicker"><span class="en">Visit Notes</span><span class="ko">다음 진료 질문 노트</span></p>
+<h1>다음 진료 질문 노트</h1>
+<p class="lead">진료실에 들어가면 하려던 말이 잘 생각나지 않아요. 증상과 궁금한 점을 그때그때 적어 두었다가, 진료실에서 큰 글씨 한 화면으로 보여 주세요.</p>
+<p class="meta">로그인 없음 · 이 기기에만 저장 · 운영자도 볼 수 없어요</p>
+</header>
+<div id="visit" class="visit"><noscript><div class="box warn">질문 노트는 자바스크립트가 켜져 있어야 쓸 수 있어요.</div></noscript></div>
+<div class="box">무엇을 적을지 막막하면 <a href="../../cards/before-visit/">진료 전 메모 카드</a>를 먼저 보세요. 갑자기 심해진 증상은 적어 두지 말고 바로 병원이나 119에 연락하세요.</div>
+{ad_slot()}
+"""
+page("my/visit", "다음 진료 질문 노트", visit, cur="my",
+     desc="증상과 궁금한 점을 적어 두었다가 진료실에서 큰 글씨 한 화면으로 보여 주는 질문 노트. 로그인 없이 기기에만 저장.",
+     extra_head='<link rel="stylesheet" href="../../assets/wallet.css">\n<script src="../../assets/visit.js" defer></script>\n')
+
+# ---------- 오늘의 한 가지 (assets/today.js, drug-adr data/daily.json) ----------
+today_pg = f"""
+<p class="crumb"><a href="../">내 약</a> › 오늘의 한 가지</p>
+<header class="mag-head">
+<p class="kicker"><span class="en">Daily One</span><span class="ko">오늘의 한 가지</span></p>
+<h1>오늘의 한 가지</h1>
+<p class="lead">매일 1분, 자주 먹는 약의 이야기나 퀴즈 한 개. 하루는 이야기, 다음 날은 퀴즈가 나와요.</p>
+</header>
+<div id="today" class="today-one" data-base="{P}data/" data-portal="/find/drug/"><noscript><div class="box warn">자바스크립트가 켜져 있어야 볼 수 있어요.</div></noscript></div>
+<div class="box src">약의 개발 배경은 널리 알려진 사실을, 퀴즈는 <b>식약처 의약품 허가정보 첨부문서</b>를 바탕으로 했어요. · 감수: {e(REVIEWER)}</div>
+{ad_slot()}
+"""
+page("my/today", "오늘의 한 가지", today_pg, cur="my",
+     desc="매일 1분, 자주 먹는 약의 이야기와 식약처 첨부문서로 만든 퀴즈 한 개.",
+     extra_head='<link rel="stylesheet" href="../../assets/wallet.css">\n<script src="../../assets/today.js" defer></script>\n')
 
 # ---------- 가족 약 지갑 (assets/wallet.js, 이 기기 localStorage에만 저장) ----------
 wallet = f"""
@@ -731,7 +854,7 @@ bag = f"""
 <noscript><div class="box warn">약봉투 읽어주기는 자바스크립트가 켜져 있어야 쓸 수 있어요.</div></noscript>
 </div>
 <div class="box warn">사진 속 글자를 기계가 읽기 때문에 <b>이름이 틀리거나 빠질 수 있어요.</b> 꼭 약봉투와 맞춰 보세요. 먹는 시간과 양은 약봉투에 적힌 대로 드시고, 약은 스스로 끊거나 바꾸지 마세요.</div>
-<div class="box src">약 이름·성분·분류는 <b>식품의약품안전처 의약품 허가정보</b>, 생길 수 있는 증상은 <b>식약처 허가사항의 이상반응</b>에서 가져와 매월 자동으로 갱신합니다. ‘무엇에 쓰는 약’과 증상의 쉬운 말은 <b>감수 중인 초안</b>이에요. 자세한 내용은 ‘부작용 자세히’에서 허가사항 원문으로 확인할 수 있어요. 글자 읽기에는 공개 프로그램 Tesseract(Apache 2.0)를 씁니다. · 감수: {e(REVIEWER)} (진행 중)</div>
+<div class="box src">약 이름·성분·분류는 <b>식품의약품안전처 의약품 허가정보</b>, 생길 수 있는 증상은 <b>식약처 허가사항의 이상반응</b>에서 가져와 매월 자동으로 갱신합니다. ‘무엇에 쓰는 약’과 증상의 쉬운 말은 신경과 전문의가 감수했어요. 자세한 내용은 ‘부작용 자세히’에서 허가사항 원문으로 확인할 수 있어요. 글자 읽기에는 공개 프로그램 Tesseract(Apache 2.0)를 씁니다. · 감수: {e(REVIEWER)} (진행 중)</div>
 {ad_slot()}
 """
 page("my/read", "약봉투 읽어주기", bag, cur="my",
@@ -858,7 +981,7 @@ privacy = f"""
 <p class="kicker"><span class="en">Privacy</span><span class="ko">개인정보처리방침</span></p>
 <h1>램플릿은 개인정보를 거의 모으지 않습니다</h1>
 <p class="lead">일반 이용자에게는 회원 가입, 로그인, 방문 통계, 광고 추적이 없습니다. 의사만 쓰는 <a href="#pro">의료진 공간</a>에 가입할 때만 확인에 필요한 정보를 받습니다. 이 페이지는 lamplit.kr에만 적용됩니다.</p>
-<p class="meta">시행일 2026년 12월 21일 (의료진 공간 항목 추가) · 운영 노트랩(NoteLab) · 개인정보 보호책임자 {e(REVIEWER)}</p>
+<p class="meta">시행일 2026년 12월 21일 (의료진 공간 항목 추가) · 운영 노트랩(NoteLab) · 개인정보 보호책임자 {e(REVIEWER)} · 연락 <a href="mailto:neuro.md.kr@gmail.com">neuro.md.kr@gmail.com</a></p>
 </header>
 <div class="prose" style="max-width:860px">
 <h2>1. 모으는 개인정보</h2>
@@ -887,7 +1010,7 @@ privacy = f"""
 <h2>7. 다른 사이트로 가는 링크</h2>
 <p>네이버 블로그, 인스타그램, 공공기관, 약 사전·내약노트·메디스캔 프로 같은 링크를 누르면 그 사이트의 방침이 적용됩니다. 내약노트와 메디스캔 프로는 <a href="{P}privacy.html" target="_blank" rel="noopener">별도 개인정보처리방침</a>을 따릅니다.</p>
 <h2>8. 상담·질문</h2>
-<p>램플릿은 개별 건강 상담이나 질문을 받지 않습니다. 내 몸에 대한 판단은 진료실에서 의사와 함께 하세요.</p>
+<p>램플릿은 개별 건강 상담이나 질문을 받지 않습니다. 내 몸에 대한 판단은 진료실에서 의사와 함께 하세요. 이 방침이나 사이트 내용의 오류에 관한 문의는 <a href="mailto:neuro.md.kr@gmail.com">neuro.md.kr@gmail.com</a>로 보내 주세요. 보내 주신 메일은 답장과 오류 수정에만 쓰고, 처리가 끝나면 지웁니다.</p>
 <h2 id="pro">9. 의료진 공간 (의사 회원)</h2>
 <p>의료진 라운지와 삭감 사례 모음은 의사 면허가 있는 분만 가입 신청 뒤 운영자 승인을 거쳐 씁니다.</p>
 <ul class="steps">
@@ -941,7 +1064,7 @@ about = f"""
 {item(INSTA, "📷 인스타그램 @neuro.md.kr", "그림 카드로 보는 신경과·약 이야기", ext=True)}
 </div>
 <h2 id="report">내용이 틀렸을 때</h2>
-<div class="slot">오류 알리기 창구 자리 (이메일 또는 양식 — 준비 중)</div>
+<div class="box">카드·약 사전·가이드에서 틀린 내용이나 오래된 정보를 보셨다면 <a href="mailto:neuro.md.kr@gmail.com?subject=%5B%EB%9E%A8%ED%94%8C%EB%A6%BF%20%EC%98%A4%EB%A5%98%5D">neuro.md.kr@gmail.com</a>로 알려 주세요. 어느 페이지인지(주소)와 무엇이 틀렸는지 적어 주시면 확인해서 고칩니다. 개인 건강 상담에는 답하지 못해요.</div>
 <p id="credits" style="margin-top:40px;font-size:.85rem;color:var(--quiet)">그림: 첫 화면 표지·약통·펜라이트·프로필은 AI 생성 이미지 · 아이콘: Lucide (ISC 라이선스)</p>
 """
 page("about", "만든 사람과 원칙", about)
