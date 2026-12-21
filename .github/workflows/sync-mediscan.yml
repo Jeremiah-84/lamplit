@@ -1,4 +1,4 @@
-name: 메디스캔 프로 웹 화면 가져오기
+name: 메디스캔 프로·급여체크 웹 화면 가져오기
 on:
   workflow_dispatch: {}
   schedule:
@@ -13,8 +13,8 @@ jobs:
       - run: python3 tools/sync_mediscan.py
       - name: 바뀐 게 있으면 올리기
         run: |
-          if [ -n "$(git status --porcelain pro/mediscan)" ]; then
+          if [ -n "$(git status --porcelain pro/mediscan pro/criteria)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add pro/mediscan && git commit -m "메디스캔 프로 웹 화면 갱신" && git push
+            git add pro/mediscan pro/criteria && git commit -m "의료진 도구 웹 화면 갱신" && git push
           fi
