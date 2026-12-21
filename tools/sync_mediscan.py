@@ -6,11 +6,17 @@
 import os, sys, urllib.request
 BASE = sys.argv[1] if len(sys.argv) > 1 else "https://jeremiah-84.github.io/drug-adr/"
 PAGES = {"lamplit-mediscan.html": "mediscan", "lamplit-criteria.html": "criteria"}
+GATED = {"criteria"}   # 로그인한 승인 의료진만 보는 화면 (assets/progate.js)
+CS = '<meta charset="utf-8">'
+
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for name, folder in PAGES.items():
     src = os.path.join(BASE, name) if os.path.isdir(BASE) else BASE + name
     html = open(src, encoding="utf-8").read() if os.path.exists(src) else urllib.request.urlopen(src, timeout=30).read().decode("utf-8")
     assert "ADR_CONFIG" in html and 'class="lp-top"' in html, f"lamplit 용 페이지가 아님: {name}"
+    if folder in GATED:
+        assert CS in html
+        html = html.replace(CS, CS + '\n<script src="/assets/progate.js"></script>', 1)
     out = os.path.join(root, "pro", folder, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     old = open(out, encoding="utf-8").read() if os.path.exists(out) else ""
