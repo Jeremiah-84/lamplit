@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@400;600&display=swap">
+<title>메디스캔 프로 급여체크 | 램플릿</title>
+<link rel="canonical" href="https://lamplit.kr/pro/criteria/">
+<style>
+/* 램플릿(lamplit.kr) 의료진 화면과 같은 디자인: 흰 바탕, 명조 제목, 네모 칸, 얇은 선, 의료진 파란 선 */
+:root{
+  --bg:#ffffff; --paper:#fffdf8; --ink:#23201c; --muted:#5a544c; --line:#e4dfd6; --line2:#bdb5a8;
+  --accent:#1d5f86; --accent-soft:#e6eef4; --brown:#8a6a3b; --brown-soft:#f6efe3;
+  --hi:#a33a20; --hi-soft:#fbeee9; --mid:#7a5410; --mid-soft:#f6efe3; --lo:#4a5866; --lo-soft:#eef1f4;
+  --f-head:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
+  --f-latin:"Cormorant Garamond","Noto Serif KR",Georgia,serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+html{font-size:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.65;word-break:keep-all;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 32px}
+a{color:inherit}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+/* 머리: 확장에서는 작은 LAMPLIT 글자 + 명조 제목 */
+header.ph{border-top:4px solid var(--accent);padding-top:14px}
+.lp-mark{font-family:var(--f-latin);font-weight:500;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.lp-mark b{font-weight:500;color:var(--accent);letter-spacing:.08em}
+header.ph h1{font-family:var(--f-head);font-weight:400;font-size:1.35rem;line-height:1.35;letter-spacing:-.01em;margin:4px 0 0}
+header.ph p{margin:6px 0 0;color:var(--muted);font-size:.86rem;line-height:1.55}
+.brand-en{font-family:var(--f-latin);font-style:italic;font-size:.85rem;font-weight:400;color:var(--muted);letter-spacing:.02em}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+input[type=search]{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid var(--line2);border-radius:0;background:#fff;color:var(--ink);min-height:52px}
+input[type=search]:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.hint{font-size:.86rem;color:var(--muted)}
+.qs{font:inherit;font-size:.82rem;padding:4px 12px;border-radius:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:border-color .2s}
+.qs:hover{border-color:var(--ink)}
+label.opt select{font:inherit;padding:4px 8px;border:1px solid var(--line2);border-radius:0;background:#fff;color:var(--ink)}
+label.opt{font-size:.84rem;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+input[type=checkbox]{accent-color:var(--accent)}
+.sum{border:1px solid var(--line);border-left:3px solid var(--accent);padding:14px 16px;background:var(--paper);display:flex;flex-direction:column;gap:8px}
+.sum h2{font-family:var(--f-head);font-weight:600;font-size:1.05rem;margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sum h3{font-size:.84rem;margin:2px 0 0}
+.sum ul{margin:2px 0 0;padding-left:1.2em;font-size:.9rem}
+.sum li{margin:2px 0}
+.sum .ok h3{color:var(--accent)} .sum .no h3{color:var(--hi)} .sum .lim h3{color:var(--mid)}
+.sum .src{font-size:.78rem;color:var(--muted)}
+.sum .src a{color:var(--accent)}
+.badge{font-family:var(--f-body);font-weight:600;font-size:.72rem;padding:1px 8px;border-radius:99px;white-space:nowrap;letter-spacing:.01em}
+.b-g{background:var(--accent-soft);color:var(--accent)} .b-s{background:var(--lo-soft);color:var(--lo)} .b-h{background:var(--brown-soft);color:var(--mid)}
+.b-del{background:var(--hi-soft);color:var(--hi)} .b-old{background:var(--bg);color:var(--muted);border:1px dashed var(--line2)}
+.b-rev{background:var(--brown-soft);color:var(--mid)} .b-dr{background:#efe9f4;color:#5b3f7a}
+.items{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--ink)}
+.items:empty{border:0}
+.item{border-bottom:1px solid var(--line);background:var(--bg);min-width:0;transition:background .2s}
+.item:hover,.item[open]{background:var(--paper)}
+.item summary{list-style:none;cursor:pointer;padding:14px 4px;display:flex;flex-direction:column;gap:4px}
+.item summary::-webkit-details-marker{display:none}
+.item .t{font-weight:700;font-size:.95rem;overflow-wrap:anywhere}
+.item .m{font-size:.82rem;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.item .snip{font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}
+.item[open] .snip{display:none}
+.body{padding:12px 4px 16px;font-size:.93rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px dashed var(--line)}
+.body a{color:var(--accent)}
+mark{background:#f3e3b5;color:inherit;padding:0 1px}
+.more{font:inherit;font-size:.88rem;letter-spacing:.04em;padding:10px 22px;border-radius:0;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;align-self:center;min-height:48px;transition:background .2s,color .2s}
+.more:hover{background:var(--ink);color:#fff}
+footer.src{font-size:.8rem;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+footer.src a{color:var(--accent)}
+.qbox summary{list-style:none;cursor:pointer;font-size:.84rem;color:var(--accent);display:inline-flex;gap:6px;align-items:center;user-select:none}
+.qbox summary::-webkit-details-marker{display:none}
+.qbox summary::before{content:"▸";display:inline-block;transition:transform .15s}
+.qbox[open] summary::before{transform:rotate(90deg)}
+.qbox .row{margin-top:8px}
+.ai{border-color:var(--line);background:var(--paper)}
+.ai>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ai>summary::-webkit-details-marker{display:none}
+.ai>summary b{font-family:var(--f-head);font-weight:600;font-size:1.05rem}
+.ai>summary::before{content:"▸";color:var(--accent);transition:transform .15s}
+.ai[open]>summary::before{transform:rotate(90deg)}
+.aibody{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.aibody label.f{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:600;color:var(--ink)}
+.aibody input:not([type=checkbox]),.aibody textarea,.aibody select{font:inherit;font-size:.92rem;padding:9px 11px;border:1px solid var(--line2);border-radius:0;background:#fff;color:var(--ink);width:100%}
+.aibody input:not([type=checkbox]):focus,.aibody textarea:focus,.aibody select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.aibody textarea{min-height:58px;resize:vertical}
+.aibody .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#aiSel{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+#aiSel li{font-size:.82rem;display:flex;gap:6px;align-items:flex-start;padding:6px 9px;border:1px solid var(--line);background:#fff}
+#aiSel li span{flex:1;overflow-wrap:anywhere}
+#aiSel li button{font:inherit;font-size:.75rem;border:none;background:none;color:var(--hi);cursor:pointer;padding:0 2px}
+.warn{font-size:.8rem;color:var(--hi);background:var(--hi-soft);border-left:3px solid var(--hi);padding:7px 10px}
+.go{font:inherit;font-weight:500;letter-spacing:.04em;font-size:.95rem;padding:0 22px;min-height:48px;border-radius:0;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.go:hover{background:#000;transform:translateY(-1px)}
+.go:disabled{opacity:.55;cursor:wait;transform:none}
+.ghost{font:inherit;font-size:.82rem;padding:6px 12px;border-radius:0;border:1px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s}
+.ghost:hover{border-color:var(--ink)}
+.pick{font:inherit;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:0;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer;margin-top:8px;white-space:normal}
+.pick[aria-pressed=true]{background:var(--accent);color:#fff}
+.verdict{padding:14px 16px;display:flex;flex-direction:column;gap:8px;border:1px solid;border-left-width:4px;background:#fff}
+.v-high{border-color:var(--accent);background:var(--accent-soft)} .v-unclear{border-color:var(--brown);background:var(--brown-soft)} .v-risk{border-color:var(--hi);background:var(--hi-soft)}
+.verdict .vt{font-family:var(--f-head);font-weight:600;font-size:1.15rem}
+.v-high .vt{color:var(--accent)} .v-unclear .vt{color:var(--mid)} .v-risk .vt{color:var(--hi)}
+.verdict h3{font-size:.84rem;margin:4px 0 0}
+.verdict ul{margin:0;padding-left:1.2em;font-size:.88rem}
+.verdict blockquote{margin:3px 0;padding:5px 10px;border-left:3px solid var(--line2);background:#fff;font-family:var(--f-head);font-size:.85rem;white-space:pre-wrap}
+.verdict .src{font-size:.75rem;color:var(--muted)} .verdict .src a{color:var(--accent)}
+.verdict .note{background:#fff;border:1px dashed var(--line2);padding:8px 10px;font-size:.88rem;white-space:pre-wrap}
+.b-ok{background:var(--accent-soft);color:var(--accent)} .b-no{background:var(--hi-soft);color:var(--hi)}
+.note-in>summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--accent)}
+.capz{border:1px dashed var(--line2);padding:10px 12px;font-size:.84rem;color:var(--muted);cursor:pointer;background:#fff}
+.capz:focus,.capz.drag{border-color:var(--accent);outline:none;color:var(--ink)}
+#pNote{min-height:110px}
+.disc{font-size:.82rem;color:var(--muted);line-height:1.55}
+/* 웹: 램플릿 사이트 머리·꼬리(맨 위 미색 메뉴줄, LAMPLIT 글자, 아래 안내) */
+.lp-top,.lp-foot,.crumb{display:none}
+body.web{padding:0;background:#fff}
+body.web .lp-top{display:block;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.lp-in{max-width:1200px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lp-logo{font-family:var(--f-latin);font-weight:500;font-size:1.6rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;margin-right:auto;min-height:48px;display:flex;align-items:center}
+.lp-nav{display:flex;gap:4px;flex-wrap:wrap}
+.lp-nav a{min-height:48px;display:flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:500;letter-spacing:.02em}
+.lp-nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--ink)}
+body.web .wrap{max-width:1200px;padding:40px 20px 0;gap:20px}
+body.web .wrap>*{max-width:880px;width:100%}
+body.web .crumb{display:block;font-size:.88rem;color:var(--muted);margin-bottom:-6px}
+body.web .crumb a{text-decoration:underline}
+body.web header.ph{padding-top:20px}
+body.web .lp-mark{display:none}
+body.web header.ph h1{font-size:2.1rem;margin:0}
+body.web header.ph p{font-size:1rem;margin-top:10px;max-width:46em}
+body.web .card{padding:22px 24px}
+body.web input[type=search]{font-size:1.1rem;min-height:60px;padding:0 18px}
+body.web .hint,body.web label.opt,body.web .qbox summary{font-size:.92rem}
+body.web label.opt{white-space:nowrap}
+body.web.home footer.src{display:none}
+body.web .lp-foot{display:block;border-top:1px solid var(--line);margin-top:56px}
+.lp-foot .lp-in{display:block;padding-top:20px;padding-bottom:40px;color:var(--muted);font-size:.85rem;line-height:1.7}
+.lp-foot a{display:inline-flex;min-height:44px;align-items:center;margin-right:14px}
+@media (min-width:1000px){.lp-in{padding-left:0;padding-right:0}body.web .wrap{padding:48px 0 0}}
+@media (max-width:640px){
+  .lp-nav{order:3;width:100%;justify-content:space-between}.lp-nav a{padding:0 8px}
+  body.web .wrap{padding-top:28px}
+  body.web header.ph h1{font-size:1.55rem}
+  .brand-en{display:block;margin-top:2px}
+  body.web .card{padding:16px}
+  .aibody .row3{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body class="web home">
+<header class="lp-top"><div class="lp-in">
+<a class="lp-logo" href="https://lamplit.kr/" aria-label="램플릿 Lamplit 처음으로">Lamplit</a>
+<nav class="lp-nav" aria-label="주 메뉴"><a href="https://lamplit.kr/find/">찾기</a><a href="https://lamplit.kr/my/">내 약</a><a href="https://lamplit.kr/share/">나누기</a><a href="https://lamplit.kr/pro/" aria-current="page">의료진</a></nav>
+</div></header>
+<div class="wrap">
+<div class="crumb"><a href="https://lamplit.kr/pro/">의료진</a> › 급여체크</div>
+<header class="ph">
+  <a class="lp-mark" href="https://lamplit.kr/pro/" target="_blank" rel="noopener">Lamplit · <b>의료진</b></a>
+  <h1>메디스캔 프로 급여체크 <small class="brand-en">MediScan Pro Coverage</small></h1>
+  <p>검사 이름·코드·약 이름(성분명·제품명)을 자유롭게 입력하세요. 심평원 「보험인정기준」의 고시·심사지침 원문을 이 컴퓨터 안에서 바로 찾습니다.</p>
+</header>
+
+<section class="card">
+  <input id="q" type="search" placeholder="예: 두통 MRI, 신경전도, 나629, 로수바스타틴, 크레스토, 보톡스" autocomplete="off" aria-label="검사 급여기준 검색" autofocus>
+  <details class="qbox"><summary>자주 찾는 검사</summary><div class="row" id="quick"></div></details>
+  <div class="row">
+    <label class="opt">찾을 범위 <select id="scope"><option value="tm" selected>검사 + 약제</option><option value="t">검사만</option><option value="m">약제만 (먹는 약·주사·외용)</option><option value="all">전체 (수술·처치 포함)</option></select></label>
+    <label class="opt"><input type="checkbox" id="showOld"> 이전 판·삭제된 기준도 보기</label>
+  </div>
+  <div class="hint" id="msg">자료 불러오는 중…</div>
+</section>
+
+<details class="card ai" id="ai">
+  <summary><b>AI 삭감 위험 판정</b> <span class="badge b-rev">참고용</span> <span class="hint">환자 상태를 넣으면 고른 기준 원문으로 급여 인정 가능성을 가늠합니다</span></summary>
+  <div class="aibody">
+    <div class="hint" id="aiSelHint">판정에 쓸 기준 (최대 5개): 아래 검색 결과를 펼쳐 「AI 판정에 쓰기」를 누르세요. 고르지 않으면 검색 결과 위쪽 3건을 씁니다.</div>
+    <ul id="aiSel"></ul>
+    <details class="note-in" id="noteBox" open><summary>진료 기록지로 넣기 <span class="hint">(붙여넣기 · 캡처 그림)</span></summary>
+      <div class="aibody">
+        <div class="capz" id="noteCap" tabindex="0" role="button" aria-label="기록지 캡처 붙여넣기">📋 기록지 <b>캡처 그림</b>을 여기를 누른 뒤 <b>Ctrl+V</b>로 붙여넣거나 끌어다 놓으세요. 글자는 이 컴퓨터 안에서 읽습니다. <button class="ghost" type="button" id="noteFile">📁 파일</button><input type="file" id="noteFileIn" accept="image/*" hidden></div>
+        <textarea id="pNote" maxlength="4000" placeholder="또는 EMR 기록지 글을 복사해 여기에 붙여넣으세요 (주호소, 현병력, 진찰 소견, 검사 결과, 진단명 등)."></textarea>
+        <div class="hint" id="noteMsg">붙여넣으면 이름·주민번호·등록번호·연락처를 자동으로 [가림] 처리합니다. 보내기 전에 남은 개인정보가 없는지 꼭 확인하세요.</div>
+      </div>
+    </details>
+    <label class="f">하려는 검사 · 처방<input id="pTest" maxlength="200" placeholder="예: 뇌 MRI, 신경전도검사, 로수바스타틴 20mg"></label>
+    <label class="f">상병명 · 상병코드<input id="pDx" maxlength="400" placeholder="예: R51 두통, G43.9 편두통"></label>
+    <label class="f">증상 · 진찰 소견<textarea id="pSx" maxlength="1200" placeholder="예: 3주 전부터 새로 생긴 두통, 아침에 심하고 구토 동반. 신경학적 검사 정상."></textarea></label>
+    <label class="f">같은·비슷한 검사를 이전에 한 적<input id="pPrior" maxlength="400" placeholder="예: 2026년 5월 뇌 MRI 정상 (다른 병원), 없음"></label>
+    <label class="f">다른 검사 결과<textarea id="pRes" maxlength="1200" placeholder="예: 뇌 CT 정상, 혈압 150/95"></textarea></label>
+    <div class="row3">
+      <label class="f">외래/입원<select id="pSet"><option value="">-</option><option>외래</option><option>입원</option><option>응급실</option></select></label>
+      <label class="f">나이대<select id="pAge"><option value="">-</option><option>소아(만 6세 미만)</option><option>소아·청소년(6~18세)</option><option>19~39세</option><option>40~64세</option><option>65세 이상</option></select></label>
+      <label class="f">성별<select id="pSex"><option value="">-</option><option>남</option><option>여</option></select></label>
+    </div>
+    <label class="f">기타<input id="pExtra" maxlength="800" placeholder="예: 임신 중, 산정특례, 진정 필요"></label>
+    <div class="warn">이름 · 주민번호 · 등록번호 · 연락처 · 주소는 적지 마세요. 기록지를 넣었다면 [가림] 처리가 됐는지 확인하세요. 개인정보가 보이면 보내지 않습니다.</div>
+    <div class="row"><button class="go" id="aiGo" type="button">삭감 위험 판정하기</button><button class="ghost" id="aiClear" type="button">새 환자 (입력 지우기)</button></div>
+    <div id="aiOut" aria-live="polite"></div>
+    <details class="qbox"><summary>설정: 본인 API 키 (선택)</summary>
+      <div class="aibody">
+        <div class="hint">많이 쓰는 분은 본인 Anthropic API 키를 넣으면 하루 횟수 제한 없이 본인 계정 요금으로 판정합니다. 키는 판정할 때만 중계 서버를 거쳐 AI로 가고, 서버는 저장하지 않습니다.</div>
+        <input id="aiKey" type="password" autocomplete="off" placeholder="sk-ant-…">
+        <label class="opt"><input type="checkbox" id="aiKeySave"> 이 기기에 키 기억 (공용 PC에서는 끄세요)</label>
+      </div>
+    </details>
+    <p class="disc">AI 판정은 <b>참고용</b>입니다. 고른 보험인정기준 원문만 근거로 가능성을 가늠할 뿐, 실제 심사 결과(심사위원 재량, 지역·기관별 차이, 최근 개정, 다른 고시)와 다를 수 있습니다. 근거 문장은 반드시 원문에서 확인하고 최종 판단은 진료 의사가 하세요. 「판정하기」를 누를 때만 위 입력과 고른 기준이 AI(Anthropic Claude)로 보내지며, 이 서비스는 그 내용을 저장하지 않습니다.</p>
+  </div>
+</details>
+
+<div id="cards"></div>
+<div class="items" id="res"></div>
+<button class="more" id="more" type="button" hidden>더 보기</button>
+
+<footer class="src">
+  <div id="ver"></div>
+  자료: 건강보험심사평가원 「보험인정기준」(보건복지부 고시 「요양급여의 적용기준 및 방법에 관한 세부사항」 등, 심사지침). 원문을 그대로 보여 주며 각 항목의 고시 번호·게시일과 심평원 원문 링크를 함께 표시합니다. 매달 자동으로 새 자료를 받지만, 가장 최근 개정이 아직 반영되지 않았을 수 있으니 청구 전에는 원문 링크에서 최신 내용을 확인하세요.
+  요약 카드는 원문을 사람이 정리한 것으로 <b>검수 전</b> 표시가 있는 카드는 아직 전문가 확인을 마치지 않았습니다.
+  검색어는 저장하거나 보내지 않습니다. AI 판정은 「판정하기」를 누를 때만 입력한 환자 상태를 보냅니다.<br>같은 제작자의 약 부작용 검색 도구: <a href="https://jeremiah-84.github.io/drug-adr/install.html" target="_blank" rel="noopener">메디스캔 프로</a>
+</footer>
+</div>
+<footer class="lp-foot"><div class="lp-in">
+<a href="https://lamplit.kr/about/">만든 사람과 원칙</a><a href="https://lamplit.kr/privacy/">개인정보처리방침</a><a href="https://lamplit.kr/about/#report">오류 알리기</a><a href="https://blog.naver.com/neuromdkr" target="_blank" rel="noopener">블로그</a><br>
+이 페이지의 정보는 심평원 원문을 찾아 보여 주는 참고 자료이며, 실제 심사 결과와 다를 수 있습니다.<br>
+운영: 노트랩(NoteLab) · 감수: 신경과 전문의 김경우
+</div></footer>
+<script>window.ADR_CONFIG={"mode": "web", "remote": "", "dataPath": "https://jeremiah-84.github.io/drug-adr/data/", "vendor": "https://jeremiah-84.github.io/drug-adr/vendor/", "ai": "https://mediscan-coverage-ai.kyoungwookim84.workers.dev"};</script>
+<script src="https://jeremiah-84.github.io/drug-adr/criteria/criteria.js"></script>
+</body>
+</html>

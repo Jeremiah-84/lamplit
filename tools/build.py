@@ -958,7 +958,7 @@ pro = f"""
 {item("mediscan/", "메디스캔 프로 (웹 버전)", "설치 없이 바로: 약 부작용·신기능·간기능·상호작용 확인")}
 {item(CHROME, "메디스캔 프로 (크롬)", "처방 화면 옆 사이드패널에서 약 부작용·상호작용 확인", ext=True)}
 {item(EDGE, "메디스캔 프로 (엣지)", "같은 확장프로그램, Microsoft Edge용", ext=True)}
-{item(P + "criteria/", "급여체크", "검사·약제 급여기준 원문 검색", ext=True)}
+{item("criteria/", "급여체크", "검사·약제 급여기준 원문 검색")}
 </div>
 </div>
 """
