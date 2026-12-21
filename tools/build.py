@@ -650,7 +650,7 @@ cards = f"""
 <p class="lead">진료실에서 의사가 자주 하는 설명을 큰 글씨로 정리했습니다. 의사에게 들은 카드 이름(예: “두통약 카드”)을 찾아보세요.</p>
 {search_box("../")}
 {cards_list("../")}
-<div class="box src">카드 내용은 첨부문서와 진료지침을 확인하고 {e(REVIEWER)}가 감수한 뒤 올립니다. 지금은 감수 중인 카드가 많습니다.</div>
+<div class="box src">카드 내용은 첨부문서와 진료지침을 확인하고 {e(REVIEWER)}가 감수한 뒤 올립니다.</div>
 {ad_slot()}
 """
 page("cards", "설명 카드", cards, cur="find", cards_js=True)
@@ -690,13 +690,46 @@ my = f"""
 {item(P + "m/", "내약노트 · 복약 알림과 달력", "먹는 약을 적어 두고, 먹을 시간에 알림 받기", ext=True)}
 {item("read/", "약봉투 읽어주기", "약봉투를 찍으면 무슨 약인지 쉬운 말로 풀고 소리로 읽어 드려요", tag("새로", "new"))}
 {item("wallet/", "가족 약 지갑", "부모님 약을 사람별로 적어 두고 가족에게 링크로 보내기. 새 약을 넣으면 겹치는 약 바로 확인", tag("새로", "new"))}
-{item("", "다음 진료 질문 노트", "증상과 궁금한 점을 적어 두었다가 진료실에서 한 화면으로 보여 주기", SOON)}
-{item("", "오늘의 한 가지", "매일 1분, 약 이야기·퀴즈 한 개", SOON)}
+{item("visit/", "다음 진료 질문 노트", "증상과 궁금한 점을 적어 두었다가 진료실에서 한 화면으로 보여 주기", tag("새로", "new"))}
+{item("today/", "오늘의 한 가지", "매일 1분, 약 이야기·퀴즈 한 개", tag("새로", "new"))}
 </div>
 <div class="box">처음이라면 <a href="../cards/caregiver/">부모님 약 챙기기 카드</a>와 <a href="../cards/before-visit/">진료 전 메모 카드</a>를 먼저 보세요.</div>
 {ad_slot()}
 """
 page("my", "내 약", my, cur="my")
+
+# ---------- 다음 진료 질문 노트 (assets/visit.js, 이 기기에만 저장) ----------
+visit = f"""
+<p class="crumb"><a href="../">내 약</a> › 다음 진료 질문 노트</p>
+<header class="mag-head">
+<p class="kicker"><span class="en">Visit Notes</span><span class="ko">다음 진료 질문 노트</span></p>
+<h1>다음 진료 질문 노트</h1>
+<p class="lead">진료실에 들어가면 하려던 말이 잘 생각나지 않아요. 증상과 궁금한 점을 그때그때 적어 두었다가, 진료실에서 큰 글씨 한 화면으로 보여 주세요.</p>
+<p class="meta">로그인 없음 · 이 기기에만 저장 · 운영자도 볼 수 없어요</p>
+</header>
+<div id="visit" class="visit"><noscript><div class="box warn">질문 노트는 자바스크립트가 켜져 있어야 쓸 수 있어요.</div></noscript></div>
+<div class="box">무엇을 적을지 막막하면 <a href="../../cards/before-visit/">진료 전 메모 카드</a>를 먼저 보세요. 갑자기 심해진 증상은 적어 두지 말고 바로 병원이나 119에 연락하세요.</div>
+{ad_slot()}
+"""
+page("my/visit", "다음 진료 질문 노트", visit, cur="my",
+     desc="증상과 궁금한 점을 적어 두었다가 진료실에서 큰 글씨 한 화면으로 보여 주는 질문 노트. 로그인 없이 기기에만 저장.",
+     extra_head='<link rel="stylesheet" href="../../assets/wallet.css">\n<script src="../../assets/visit.js" defer></script>\n')
+
+# ---------- 오늘의 한 가지 (assets/today.js, drug-adr data/daily.json) ----------
+today_pg = f"""
+<p class="crumb"><a href="../">내 약</a> › 오늘의 한 가지</p>
+<header class="mag-head">
+<p class="kicker"><span class="en">Daily One</span><span class="ko">오늘의 한 가지</span></p>
+<h1>오늘의 한 가지</h1>
+<p class="lead">매일 1분, 자주 먹는 약의 이야기나 퀴즈 한 개. 하루는 이야기, 다음 날은 퀴즈가 나와요.</p>
+</header>
+<div id="today" class="today-one" data-base="{P}data/" data-portal="/find/drug/"><noscript><div class="box warn">자바스크립트가 켜져 있어야 볼 수 있어요.</div></noscript></div>
+<div class="box src">약의 개발 배경은 널리 알려진 사실을, 퀴즈는 <b>식약처 의약품 허가정보 첨부문서</b>를 바탕으로 했어요. · 감수: {e(REVIEWER)}</div>
+{ad_slot()}
+"""
+page("my/today", "오늘의 한 가지", today_pg, cur="my",
+     desc="매일 1분, 자주 먹는 약의 이야기와 식약처 첨부문서로 만든 퀴즈 한 개.",
+     extra_head='<link rel="stylesheet" href="../../assets/wallet.css">\n<script src="../../assets/today.js" defer></script>\n')
 
 # ---------- 가족 약 지갑 (assets/wallet.js, 이 기기 localStorage에만 저장) ----------
 wallet = f"""
@@ -731,7 +764,7 @@ bag = f"""
 <noscript><div class="box warn">약봉투 읽어주기는 자바스크립트가 켜져 있어야 쓸 수 있어요.</div></noscript>
 </div>
 <div class="box warn">사진 속 글자를 기계가 읽기 때문에 <b>이름이 틀리거나 빠질 수 있어요.</b> 꼭 약봉투와 맞춰 보세요. 먹는 시간과 양은 약봉투에 적힌 대로 드시고, 약은 스스로 끊거나 바꾸지 마세요.</div>
-<div class="box src">약 이름·성분·분류는 <b>식품의약품안전처 의약품 허가정보</b>, 생길 수 있는 증상은 <b>식약처 허가사항의 이상반응</b>에서 가져와 매월 자동으로 갱신합니다. ‘무엇에 쓰는 약’과 증상의 쉬운 말은 <b>감수 중인 초안</b>이에요. 자세한 내용은 ‘부작용 자세히’에서 허가사항 원문으로 확인할 수 있어요. 글자 읽기에는 공개 프로그램 Tesseract(Apache 2.0)를 씁니다. · 감수: {e(REVIEWER)} (진행 중)</div>
+<div class="box src">약 이름·성분·분류는 <b>식품의약품안전처 의약품 허가정보</b>, 생길 수 있는 증상은 <b>식약처 허가사항의 이상반응</b>에서 가져와 매월 자동으로 갱신합니다. ‘무엇에 쓰는 약’과 증상의 쉬운 말은 신경과 전문의가 감수했어요. 자세한 내용은 ‘부작용 자세히’에서 허가사항 원문으로 확인할 수 있어요. 글자 읽기에는 공개 프로그램 Tesseract(Apache 2.0)를 씁니다. · 감수: {e(REVIEWER)} (진행 중)</div>
 {ad_slot()}
 """
 page("my/read", "약봉투 읽어주기", bag, cur="my",
