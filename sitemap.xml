@@ -1,6 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://lamplit.kr/about/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/app/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/ask/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/daily/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/first/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/health/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/kakao/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/photo/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/private/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/pro/check/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/pro/handout/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/pro/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/pro/papers/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/pro/patient-data/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/pro/prompt/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/pro/tasks/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/scam/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/voice/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/what/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/ai/wrong/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://lamplit.kr/cards/alcohol/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://lamplit.kr/cards/before-visit/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://lamplit.kr/cards/caregiver/</loc><lastmod>2026-12-21</lastmod></url>
@@ -54,6 +74,8 @@
   <url><loc>https://lamplit.kr/my/visit/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://lamplit.kr/my/wallet/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://lamplit.kr/privacy/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/pro/criteria/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://lamplit.kr/pro/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://lamplit.kr/pro/mediscan/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://lamplit.kr/share/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

@@ -86,6 +86,7 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
 운영: 노트랩(NoteLab) · 감수: {e(REVIEWER)}
 </div></footer>
 {cj}<script src="{base}assets/site.js"></script>
+<script defer src="/assets/cfa.js"></script>
 </body>
 </html>
 """
@@ -165,7 +166,8 @@ home = f"""
 <li><a href="find/"><span class="no">01</span><b>찾기</b><small>설명 카드 · 약 부작용 · 약 이야기</small></a></li>
 <li><a href="my/"><span class="no">02</span><b>내 약</b><small>내 약과 부모님 약 목록</small></a></li>
 <li><a href="share/"><span class="no">03</span><b>나누기</b><small>장기요양보험 · 치매 지원 · 산정특례 자료</small></a></li>
-<li><a href="pro/"><span class="no">04</span><b>의료진</b><small>처방 화면 옆 도구</small></a></li>
+<li><a href="ai/"><span class="no">04</span><b>AI 배우기</b><small>처음 쓰는 분도 하루 한 장씩</small></a></li>
+<li><a href="pro/"><span class="no">05</span><b>의료진</b><small>처방 화면 옆 도구</small></a></li>
 </ol>
 </div>
 <figure class="hero__pic" data-part><img src="assets/hero-cover-2.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><figcaption>표지 · AI 생성 이미지</figcaption></figure>
@@ -237,9 +239,25 @@ home = f"""
 </div>
 </section>
 
+<section class="band" id="ai">
+<div class="wrap">
+{kicker(5, "Learning AI", "AI 배우기")}
+<div class="spread">
+<h2>AI, 처음부터 하나씩</h2>
+<p class="lead">한 번도 안 써 보셨어도 괜찮아요. 하루 한 장, 카카오톡에서 켜는 것부터 큰 글씨로 따라 해요.</p>
+</div>
+<ol class="index" data-reveal="stagger">
+<li><a href="ai/kakao/"><span class="no">01</span><b>카카오톡에서 바로 켜기</b><small>새로 깔 것도, 가입할 것도 없이</small></a></li>
+<li><a href="ai/health/"><span class="no">02</span><b>건강 질문은 이렇게</b><small>진단은 의사에게, 준비는 AI와</small></a></li>
+<li><a href="ai/scam/"><span class="no">03</span><b>AI로 속이는 사람들</b><small>가짜 목소리, 가짜 의사 영상</small></a></li>
+</ol>
+<p class="actions"><a class="btn ghost" href="ai/">12장 차례 보기</a></p>
+</div>
+</section>
+
 <section class="band" id="more">
 <div class="wrap">
-{kicker(5, "Journal", "신경과 전문의의 건강노트")}
+{kicker(6, "Journal", "신경과 전문의의 건강노트")}
 <div class="spread">
 <h2>같은 의사가 쓰는 블로그와 인스타그램</h2>
 <p class="lead">진료실에서 자주 받는 질문을 쉬운 글과 그림으로 올립니다.</p>
@@ -253,7 +271,7 @@ home = f"""
 
 <section class="band pro-band" id="pro">
 <div class="wrap">
-{kicker(6, "For Clinicians", "의료진")}
+{kicker(7, "For Clinicians", "의료진")}
 <div class="split">
 <div>
 <h2>의료진이신가요?</h2>
@@ -278,7 +296,8 @@ home = f"""
 </div>
 </section>
 """
-page("", "", home, cards_js=True, home=True)
+page("", "", home, cards_js=True, home=True,
+     extra_head='<meta name="naver-site-verification" content="c7abc943e3a693a904d27144a2fe0cb4a32ab06e">\n<meta name="google-site-verification" content="xb7QrWjxvBG38w-rvaNHTwgLiDcrIRWkwgVkk_SFflo">\n')
 
 
 # ---------- 찾기 ----------
@@ -300,6 +319,10 @@ find = f"""
 {item("../my/read/", "약봉투 읽어주기", "약봉투를 찍으면 무슨 약인지 쉬운 말로, 소리로", tag("새로", "new"))}
 {item("pill/", "알약 모양 · 바코드", "모르는 알약을 모양으로, 약 상자는 바코드로 찾기")}
 {item("signal/", "증상 신호등", "두통·어지럼·저림·떨림을 빨강(바로 119)·노랑·초록으로", tag("새로", "new"))}
+</div>
+<h2>AI 배우기</h2>
+<div class="grid">
+{item("../ai/", "AI, 처음부터 하나씩", "카카오톡에서 켜기부터 사기 막기까지, 하루 한 장씩 12장", tag("새로", "new"))}
 </div>
 <h2>약 이야기</h2>
 <a class="histcard" href="history/">
@@ -952,6 +975,10 @@ pro = f"""
 </div>
 <div id="proapp" class="prohome" data-view="home" data-api="{e(PRO_API)}" data-base="../"><p class="small"><a href="login/">의료진 로그인 · 가입 신청</a></p></div>
 <script src="../assets/pro.js" defer></script>
+<h2>AI 배우기</h2>
+<div class="grid">
+{item("../ai/pro/", "의료진의 AI 첫걸음", "환자 정보 입력 기준, 질문 쓰는 틀, 논문 읽기, 환자 안내문까지 여섯 장. 로그인 없이 봅니다.")}
+</div>
 <div id="prolocked" hidden>
 <h2>진료 도구</h2>
 <div class="grid">
@@ -988,17 +1015,18 @@ privacy = f"""
 <header class="mag-head">
 <p class="kicker"><span class="en">Privacy</span><span class="ko">개인정보처리방침</span></p>
 <h1>램플릿은 개인정보를 거의 모으지 않습니다</h1>
-<p class="lead">일반 이용자에게는 회원 가입, 로그인, 방문 통계, 광고 추적이 없습니다. 의사만 쓰는 <a href="#pro">의료진 공간</a>에 가입할 때만 확인에 필요한 정보를 받습니다. 이 페이지는 lamplit.kr에만 적용됩니다.</p>
-<p class="meta">시행일 2026년 12월 21일 (의료진 공간·광고 항목) · 운영 노트랩(NoteLab) · 개인정보 보호책임자 {e(REVIEWER)} · 연락 <a href="mailto:neuro.md.kr@gmail.com">neuro.md.kr@gmail.com</a></p>
+<p class="lead">일반 이용자에게는 회원 가입, 로그인, 쿠키, 광고 추적이 없습니다. 몇 명이 어느 페이지를 봤는지만 쿠키 없이 셉니다(<a href="#stats">11번</a>). 의사만 쓰는 <a href="#pro">의료진 공간</a>에 가입할 때만 확인에 필요한 정보를 받습니다. 이 페이지는 lamplit.kr에만 적용됩니다.</p>
+<p class="meta">시행일 2026년 12월 21일 (의료진 공간·광고·방문 수 세기 항목) · 운영 노트랩(NoteLab) · 개인정보 보호책임자 {e(REVIEWER)} · 연락 <a href="mailto:neuro.md.kr@gmail.com">neuro.md.kr@gmail.com</a></p>
 </header>
 <div class="prose" style="max-width:860px">
 <h2>1. 모으는 개인정보</h2>
-<p>일반 이용자에게서는 없습니다(의료진 공간 가입자는 <a href="#pro">9번</a>을 보세요). 운영자는 이름, 연락처, 나이, 병명, 먹는 약처럼 나를 알아볼 수 있는 정보를 받거나 서버에 저장하지 않습니다. 쿠키를 쓰지 않고, 방문 통계 도구(구글 애널리틱스 등)도 넣지 않았습니다.</p>
+<p>일반 이용자에게서는 없습니다(의료진 공간 가입자는 <a href="#pro">9번</a>을 보세요). 운영자는 이름, 연락처, 나이, 병명, 먹는 약처럼 나를 알아볼 수 있는 정보를 받거나 서버에 저장하지 않습니다. 쿠키를 쓰지 않고, 사람을 따라다니는 통계 도구(구글 애널리틱스 등)도 넣지 않았습니다. 방문 수만 <a href="#stats">11번</a>처럼 셉니다.</p>
 <h2>2. 이 기기 안에만 남는 것</h2>
-<p>편하게 쓰도록 아래 두 가지를 <b>여러분의 브라우저 안</b>(로컬 저장소)에만 적어 둡니다. 운영자 서버로 보내지 않으며, 운영자는 볼 수 없습니다.</p>
+<p>편하게 쓰도록 아래 내용을 <b>여러분의 브라우저 안</b>(로컬 저장소)에만 적어 둡니다. 운영자 서버로 보내지 않으며, 운영자는 볼 수 없습니다.</p>
 <ul class="steps">
 <li><b>글씨 크기</b> — 오른쪽 위 가가 버튼으로 고른 크기</li>
 <li><b>가족 약 지갑에 적은 내용</b> — 사람 이름(예: 어머니), 약 이름·성분, 먹는 때, 메모. 약 이름 자료와 겹치는 약 확인 자료는 GitHub Pages에서 받아 와 <b>기기 안에서</b> 비교하며, 적은 내용을 밖으로 보내지 않습니다.</li>
+<li><b>AI 배우기의 ‘해 봤어요’ 표시</b> — 어느 장까지 했는지</li>
 </ul>
 <p>브라우저 설정에서 이 사이트의 데이터(사이트 데이터, 쿠키 및 사이트 데이터)를 지우면 함께 지워집니다.</p>
 <p><b>약봉투 읽어주기의 사진</b>은 기기 안에서 글자로만 읽고 저장하지 않으며, 램플릿을 포함해 어디로도 보내지 않습니다. 글자 읽기 프로그램과 한글 글자 자료는 GitHub Pages에서 받아 와 기기에서 실행됩니다.</p>
@@ -1030,9 +1058,17 @@ privacy = f"""
 </ul>
 <h2>10. 바뀌는 경우</h2>
 <p>모으는 정보가 생기면(예: 방문 통계를 넣거나 이용자 의견을 서버에 모으기) 시작하기 전에 이 방침을 고치고, 바뀐 내용과 시행일을 이 페이지 맨 위에 적습니다.</p>
+<h2 id="stats">11. 방문 수 세기</h2>
+<p>사이트를 고치는 데 쓰려고 Cloudflare Web Analytics로 방문 수와 많이 본 페이지를 셉니다.</p>
+<ul class="steps">
+<li><b>받는 것</b> — 본 페이지 주소, 들어온 경로(이전 사이트), 브라우저·기기 종류, 나라, 페이지가 뜨는 데 걸린 시간.</li>
+<li><b>받지 않는 것</b> — 쿠키나 로컬 저장소를 쓰지 않고, 사람이나 기기를 알아볼 수 있는 표시를 남기지 않습니다. 가족 약 지갑·질문 노트에 적은 내용은 보내지 않습니다.</li>
+<li><b>처리하는 곳</b> — Cloudflare, Inc.(데이터는 해외에 저장될 수 있음). 운영자는 합계 숫자만 봅니다.</li>
+<li><b>막는 법</b> — 광고·추적 차단 기능을 켜면 세지 않으며, 사이트는 그대로 쓸 수 있습니다.</li>
+</ul>
 </div>
 """
-page("privacy", "개인정보처리방침", privacy, desc="lamplit.kr은 일반 이용자에게 회원 가입·로그인·방문 통계가 없습니다. 의료진 공간 가입 정보, 기기에 남는 것, 외부 서비스를 안내합니다.")
+page("privacy", "개인정보처리방침", privacy, desc="lamplit.kr은 일반 이용자에게 회원 가입·로그인·쿠키가 없습니다. 방문 수만 쿠키 없이 셉니다. 의료진 공간 가입 정보, 기기에 남는 것, 외부 서비스를 안내합니다.")
 
 
 # ---------- 만든 사람 ----------
@@ -1077,4 +1113,8 @@ about = f"""
 """
 page("about", "만든 사람과 원칙", about)
 
-print("built", 8 + len(CARDS), "pages")
+# ---------- AI 배우기 (글은 tools/ai.py) ----------
+import ai  # tools/ai.py
+AI_N = ai.build(page, REVIEWER)
+
+print("built", 8 + len(CARDS) + AI_N, "pages")
