@@ -42,3 +42,4 @@
 .w-bagl{margin:10px 0 0}
 .w-bagl a{display:inline-flex;align-items:center;min-height:48px}
 @media (max-width:560px){.r-body,.r-btns{margin-left:0}.r-ing{margin-left:0}}
+.r-busy.small{font-size:.92rem;padding:8px 14px;margin-top:-8px}

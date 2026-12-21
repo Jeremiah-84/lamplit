@@ -104,27 +104,48 @@
     var g = c.getContext('2d'); g.filter = 'grayscale(1) contrast(1.3)'; g.drawImage(src, 0, 0, c.width, c.height);
     return c;
   }
-  // 약봉투는 표 선 때문에 한 번 읽기로는 줄을 자주 놓쳐서, 읽는 방식(쪽 배치 3·4·11)과 크기를 바꿔 여러 번 읽고
-  // 찾은 약을 모두 합침. 한 번 더 읽어도 새 약이 없으면 그만 읽음 (보통 2~3번, 한 번에 1초 안팎)
-  var PASSES = [['3', 1700], ['4', 2400], ['11', 2400], ['4', 1700], ['6', 2400]];
+  // 빠르게: ① 사진을 처음부터 작게(긴 변 2000px) 풀고 ② 글자 읽기와 약 이름 자료 받기를 동시에 하고
+  // ③ 첫 번째 읽기에서 찾은 약을 바로 보여 준 뒤, 표 선 때문에 놓친 줄은 읽는 방식(쪽 배치 3·4·11)과 크기를 바꿔
+  // 뒤에서 더 읽어 찾은 약만 덧붙임. 한 번 더 읽어도 새 약이 없으면 그만 읽음
+  var PASSES = [['3', 1600], ['4', 2000], ['11', 2000], ['4', 1400]];
   var passNo = 0;
-  function ocrPhoto(file) {
-    return Promise.all([ocrWorker(), decodeImg(file)]).then(function (r) {
-      var w = r[0], src = r[1], long = Math.max(src.width, src.height), texts = [], keys = {}, list = [];
+  function decodeSmall(file) {
+    // 1200만 화소 사진을 그대로 풀면 휴대폰에서 1~2초 걸려서, 풀 때부터 줄임
+    return decodeImg(file).then(function (im) {
+      var long = Math.max(im.width, im.height);
+      if (long <= 2000 || !window.createImageBitmap) return im;
+      var k = 2000 / long;
+      return createImageBitmap(im, { resizeWidth: Math.round(im.width * k), resizeHeight: Math.round(im.height * k), resizeQuality: 'high' }).catch(function () { return im; });
+    });
+  }
+  function ocrPhoto(file, dataP, onNew) {
+    return Promise.all([ocrWorker(), decodeSmall(file)]).then(function (r) {
+      var w = r[0], src = r[1], long = Math.max(src.width, src.height), texts = [], keys = {}, count = 0;
       function step(i) {
-        if (i >= PASSES.length) return { text: texts.join('\n\n'), list: list };
+        if (i >= PASSES.length) return texts.join('\n\n');
         passNo = i + 1;
-        var size = Math.min(PASSES[i][1], Math.max(long * 1.6, 1150));
+        var size = Math.min(PASSES[i][1], Math.max(long * 1.5, 1150));
         return w.setParameters({ tessedit_pageseg_mode: PASSES[i][0] }).then(function () { return w.recognize(sized(src, size, true)); }).then(function (res) {
-          var text = (res.data && res.data.text) || '', added = 0;
-          findDrugs(text).forEach(function (h) { var k = keyOf(h.ids); if (!keys[k]) { keys[k] = 1; list.push(h); added++; } });
-          if (added || !texts.length) texts.push(text);
-          if (i >= 1 && !added && list.length) return { text: texts.join('\n\n'), list: list };
-          return step(i + 1);
+          var text = (res.data && res.data.text) || '';
+          return dataP.then(function () {
+            var fresh = findDrugs(text).filter(function (h) { var k = keyOf(h.ids); if (keys[k]) return false; keys[k] = 1; return true; });
+            if (fresh.length || !texts.length) texts.push(text);
+            count += fresh.length;
+            var more = i + 1 < PASSES.length && !(i >= 1 && !fresh.length && count);
+            onNew(fresh, more, texts.join('\n\n'));
+            return more ? step(i + 1) : texts.join('\n\n');
+          });
         });
       }
       return step(0);
     });
+  }
+  // 사진 찍기를 누르는 순간(카메라가 열려 있는 동안) 글자 읽기 프로그램과 약 이름 자료를 미리 받아 둠
+  var warmed = false;
+  function warm() {
+    if (warmed) return; warmed = true;
+    ocrWorker().catch(function () { warmed = false; });
+    loadData().catch(function () {});
   }
 
   // ---------- 쉬운 말 만들기 ----------
@@ -343,17 +364,29 @@
   function status(html) { var s = $('#r-status'); if (s) s.innerHTML = html; }
   function photo(file) {
     if (!file || busy) return;
-    busy = true; stop();
-    status('<p class="r-busy">글자 읽는 프로그램을 준비하는 중… <small>(처음 한 번은 10초쯤 걸려요)</small></p>');
-    prog = function (p) { status('<p class="r-busy">사진에서 글자를 읽는 중… ' + (passNo > 1 ? '(' + passNo + '번째, 빠진 약 찾는 중) ' : '') + p + '%</p>'); };
-    loadData().then(function () { return ocrPhoto(file); }).then(function (best) {
+    busy = true; stop(); warm();
+    var t0 = Date.now(), total = 0, first = true;
+    status('<p class="r-busy">사진에서 약 이름을 찾는 중…</p>');
+    prog = function (p) {
+      if (first) status('<p class="r-busy">사진에서 약 이름을 찾는 중… ' + p + '%</p>');
+    };
+    ocrPhoto(file, loadData(), function (fresh, more, text) {
+      lastText = text;
+      var n = addFound(fresh); total += fresh.length;
+      var msg = total
+        ? '<p class="r-msg ok">사진에서 약 ' + total + '개를 찾았어요. 약봉투와 이름이 맞는지 꼭 확인하세요.</p>'
+        : (more ? '' : '<p class="r-msg">사진에서 약 이름을 찾지 못했어요. 약 이름 부분을 더 가까이, 밝게 다시 찍거나 아래에 이름을 적어 주세요.</p>');
+      if (more) msg += '<p class="r-busy small">' + (total ? '빠진 약이 있는지 한 번 더 보는 중…' : '다른 방법으로 다시 읽는 중…') + '</p>';
+      if (first || n || !more) {
+        var wasFirst = first && total > 0;
+        if (total) first = false;
+        render(msg);
+        if (wasFirst) { var h = $('.r-head'); if (h) h.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      } else status(msg);
+    }).then(function () {
       busy = false;
-      lastText = best.text;
-      var list = best.list, n = addFound(list);
-      render(list.length
-        ? '<p class="r-msg ok">사진에서 약 ' + list.length + '개를 찾았어요' + (list.length - n ? ' (이미 있던 ' + (list.length - n) + '개 제외)' : '') + '. 약봉투와 이름이 맞는지 꼭 확인하세요.</p>'
-        : '<p class="r-msg">사진에서 약 이름을 찾지 못했어요. 약 이름 부분을 더 가까이, 밝게 다시 찍거나 아래에 이름을 적어 주세요.</p>');
-      var h = $('.r-head') || $('#r-status'); if (h) h.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      var s = $('#r-status .r-busy'); if (s) s.remove();
+      if (window.console) console.log('read ms', Date.now() - t0);
     }).catch(function (e) {
       busy = false;
       render('<p class="r-msg">사진을 읽지 못했어요. 인터넷 연결을 확인하고 다시 해 주세요. <small>(' + esc(e && e.message || e) + ')</small></p>');
@@ -385,6 +418,11 @@
     else if (act === 'wallet') toWallet();
   });
   document.addEventListener('click', function (e) { var sg = $('#r-sugg'); if (sg && !e.target.closest('.r-add')) sg.hidden = true; });
+  root.addEventListener('pointerdown', function (e) { if (e.target.closest('.r-cam')) warm(); });
+  root.addEventListener('click', function (e) { if (e.target.closest('.r-cam')) warm(); }, true);
+  // 데이터 절약 모드가 아니면, 페이지를 열고 잠시 뒤 미리 받아 둠 (한 번 받으면 기기에 남아 다음엔 바로)
+  var conn = navigator.connection || {};
+  if (!conn.saveData) setTimeout(function () { (window.requestIdleCallback || function (f) { f(); })(warm); }, 1500);
   if (CAN_SPEAK) speechSynthesis.getVoices();
 
   render();
