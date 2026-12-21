@@ -338,3 +338,5 @@ ol.bres li{display:block}
  .logo{font-size:1.25rem}
 }
 .port .search .box{max-width:100%}.port .search input{width:auto;flex:1 1 0;min-width:0}.port .search:not(.compact){width:100%}
+/* 광고 틀 (쿠팡 파트너스 320×50 + 안내 문구) */
+.ad .adframe{display:block;width:100%;height:70px;border:0;background:transparent}

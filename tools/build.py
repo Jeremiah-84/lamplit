@@ -109,9 +109,16 @@ def item(href, name, sub, t="", ext=False):
     return f'<div class="card" aria-disabled="true"><b>{name}{t}</b><small>{sub}</small></div>'
 
 
+# 광고: 쿠팡 파트너스 배너. 어떤 광고를 낼지는 drug-adr 의 docs/ads.json 한 곳에서 정합니다.
+# 광고 틀은 다른 주소(jeremiah-84.github.io → 그 안에서 쿠팡 주소)에서 열려, 이 사이트에 저장한
+# 약 지갑·질문 노트 같은 정보를 읽을 수 없습니다. 광고 코드를 lamplit.kr 주소에서 직접 실행하지 마세요.
+AD_SRC = "https://jeremiah-84.github.io/drug-adr/ad.html?theme=light&from=lamplit"
+
+
 def ad_slot():
     return ('<aside class="ad" aria-label="광고"><span class="label">광고</span>'
-            '<div class="slot" style="margin:0">광고 자리 (본문과 섞이지 않게 맨 아래에만)</div></aside>')
+            f'<iframe class="adframe" src="{AD_SRC}" title="광고" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" '
+            'sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin" scrolling="no"></iframe></aside>')
 
 
 def search_box(base, label=""):
@@ -981,7 +988,7 @@ privacy = f"""
 <p class="kicker"><span class="en">Privacy</span><span class="ko">개인정보처리방침</span></p>
 <h1>램플릿은 개인정보를 거의 모으지 않습니다</h1>
 <p class="lead">일반 이용자에게는 회원 가입, 로그인, 방문 통계, 광고 추적이 없습니다. 의사만 쓰는 <a href="#pro">의료진 공간</a>에 가입할 때만 확인에 필요한 정보를 받습니다. 이 페이지는 lamplit.kr에만 적용됩니다.</p>
-<p class="meta">시행일 2026년 12월 21일 (의료진 공간 항목 추가) · 운영 노트랩(NoteLab) · 개인정보 보호책임자 {e(REVIEWER)} · 연락 <a href="mailto:neuro.md.kr@gmail.com">neuro.md.kr@gmail.com</a></p>
+<p class="meta">시행일 2026년 12월 21일 (의료진 공간·광고 항목) · 운영 노트랩(NoteLab) · 개인정보 보호책임자 {e(REVIEWER)} · 연락 <a href="mailto:neuro.md.kr@gmail.com">neuro.md.kr@gmail.com</a></p>
 </header>
 <div class="prose" style="max-width:860px">
 <h2>1. 모으는 개인정보</h2>
@@ -1006,7 +1013,7 @@ privacy = f"""
 <h2>5. 읽어주기</h2>
 <p>설명 카드·약봉투 읽어주기·가족 약 지갑의 ‘읽어주기’는 휴대폰·컴퓨터에 들어 있는 음성 기능을 씁니다. 램플릿 서버로 글을 보내지 않습니다. 다만 기기에 따라 음성 기능을 만든 회사(구글, 애플, 마이크로소프트 등)의 서비스를 거칠 수 있습니다.</p>
 <h2>6. 광고</h2>
-<p>지금은 광고 자리만 있고 광고 코드는 없습니다. 광고를 붙이게 되면 어떤 회사가 무엇을 처리하는지 이 방침에 먼저 적고 시행일을 바꿉니다.</p>
+<p>페이지 맨 아래 광고 칸에 <b>쿠팡 파트너스</b> 배너가 나옵니다. 이 광고는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 배너는 램플릿과 다른 주소의 틀(쿠팡 주소) 안에서 열리므로 쿠팡은 이 사이트에 저장한 약 지갑·질문 노트 같은 정보를 읽을 수 없습니다. 다만 쿠팡은 배너를 보여 주고 누른 횟수를 세기 위해 쿠키 등으로 기기 정보를 처리할 수 있으며, 이는 쿠팡의 개인정보처리방침을 따릅니다. 광고 상품 분류는 건강·의약품이 아닌 것으로 정해 두었습니다.</p>
 <h2>7. 다른 사이트로 가는 링크</h2>
 <p>네이버 블로그, 인스타그램, 공공기관, 약 사전·내약노트·메디스캔 프로 같은 링크를 누르면 그 사이트의 방침이 적용됩니다. 내약노트와 메디스캔 프로는 <a href="{P}privacy.html" target="_blank" rel="noopener">별도 개인정보처리방침</a>을 따릅니다.</p>
 <h2>8. 상담·질문</h2>
