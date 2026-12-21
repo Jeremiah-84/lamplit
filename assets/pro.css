@@ -1,0 +1,44 @@
+/* 의료진 공간 (로그인·게시판) */
+#proapp{margin-top:8px}
+#proapp .small,#proapp small{font-size:.88rem;color:var(--quiet)}
+.pbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:flex-end;font-size:.92rem;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pbar span{margin-right:auto;color:var(--pro);font-weight:600}
+.pbar a,.pbar button,.plink{background:none;border:0;padding:0 2px;min-height:44px;font:inherit;color:var(--ink);text-decoration:underline;cursor:pointer}
+.plink{min-height:0;font-size:.88rem;color:var(--quiet)}
+.pcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:28px;align-items:start}
+.pform h2{margin-top:0}
+.pform form{display:flex;flex-direction:column;gap:14px}
+.pform label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.pform label small{font-weight:400}
+.pform input,.pform textarea,#fc textarea{font:inherit;font-size:1rem;padding:12px 14px;border:1px solid #cfc6b6;background:#fff;min-height:52px;width:100%}
+.pform textarea,#fc textarea{line-height:1.6;resize:vertical}
+.pform input:focus,.pform textarea:focus,#fc textarea:focus{outline:2px solid var(--pro);outline-offset:1px}
+.pform label.chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:.92rem}
+.pform label.chk input{width:24px;min-height:24px;height:24px;margin-top:3px;flex:none}
+.pform .btn{align-self:flex-start}
+.pform.wide{max-width:860px}
+.pmsg{margin:0;min-height:1.4em;color:#a33a20;font-size:.95rem}
+.pmsg.ok{color:var(--pro)}
+.ptools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.ptools .search{flex:1;min-width:240px;margin:0;display:flex;gap:8px}
+.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.plist li{border-bottom:1px solid var(--line)}
+.plist a{display:block;padding:14px 4px;text-decoration:none;min-height:48px}
+.plist a:hover b{text-decoration:underline}
+.plist small{display:block;margin-top:2px}
+.pcount{font-size:.82rem;color:var(--pro);margin-left:8px}
+.ppage{display:flex;gap:10px;margin-top:16px}
+.ppost h2{margin:8px 0 6px}
+.pmeta{font-size:.88rem;color:var(--quiet);margin-bottom:6px}
+.pbody{margin:18px 0 28px;line-height:1.8;max-width:860px}
+.pcom{border-top:1px solid var(--line);max-width:860px}
+.pcom ul{list-style:none;margin:0 0 16px;padding:0}
+.pcom li{padding:12px 0;border-bottom:1px solid var(--line)}
+#fc{display:flex;flex-direction:column;gap:10px}
+#fc .btn{align-self:flex-start}
+.ptable{overflow-x:auto}
+.ptable table{border-collapse:collapse;width:100%;font-size:.92rem;background:#fff}
+.ptable th,.ptable td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+.pact{display:flex;flex-wrap:wrap;gap:6px}
+.pact .btn{min-height:44px;padding:0 14px;font-size:.88rem}
+.card .tag.lock{background:#e6eef4;color:var(--pro)}
