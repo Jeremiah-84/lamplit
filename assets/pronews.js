@@ -4,9 +4,9 @@
   if (!box) return;
   var HOME = box.getAttribute('data-mode') === 'home';
   var SEC = [['med', '의료계'], ['ai', 'AI'], ['stock', '증시']];
-  var q = document.getElementById('pnq'), meta = document.getElementById('pnmeta');
+  var meta = document.getElementById('pnmeta');
   var tabs = document.querySelectorAll('[data-sec]');
-  var ALL = [], cur = 'med', shown = 30;
+  var ALL = [], cur = 'med';
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -14,33 +14,28 @@
     });
   }
   function md(d) { return (+d.slice(5, 7)) + '.' + (+d.slice(8, 10)); }
+  // 왜 골랐는지: 여러 언론사가 함께 다뤘거나, 그 언론사의 인기기사
+  function why(x) {
+    return x.n > 1 ? ' · <b>' + (+x.n) + '곳 보도</b>' : x.hot ? ' · 많이 본 기사' : '';
+  }
   function rows(list) {
     return '<ol class="nlist pn">' + list.map(function (x) {
-      return '<li><div class="nd">' + md(x.d) + '</div><div><a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a><small>' + esc(x.src) + '</small></div></li>';
+      return '<li><div class="nd">' + md(x.d) + '</div><div><a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a><small>' + esc(x.src) + why(x) + '</small></div></li>';
     }).join('') + '</ol>';
   }
   function of(k) { return ALL.filter(function (x) { return x.s === k; }); }
 
   function home() {
     box.innerHTML = '<div class="pncols">' + SEC.map(function (s) {
-      var a = of(s[0]), l = a.slice(0, 5);
-      // 한 언론사가 칸을 다 채우면, 다른 출처의 가장 새 글 하나를 마지막 줄에
-      if (l.length === 5 && l.every(function (x) { return x.src === l[0].src; })) {
-        var o = a.filter(function (x) { return x.src !== l[0].src; })[0];
-        if (o) l[4] = o;
-      }
+      var l = of(s[0]).slice(0, 5);
       return '<section><h3><a href="news/#' + s[0] + '">' + s[1] + '</a></h3>' + (l.length ? rows(l) : '<p class="nmeta">새 소식이 없어요.</p>') + '</section>';
     }).join('') + '</div>';
   }
   function full() {
-    var t = (q.value || '').replace(/\s/g, '').toLowerCase();
-    var l = of(cur).filter(function (x) { return !t || (x.t + x.src).replace(/\s/g, '').toLowerCase().indexOf(t) >= 0; });
+    var l = of(cur);
     tabs.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sec') === cur); });
     document.getElementById('pnstock').hidden = cur !== 'stock';
-    box.innerHTML = l.length ? rows(l.slice(0, shown)) + (l.length > shown ? '<p class="actions"><button type="button" class="btn ghost" id="pnmore">더 보기</button></p>' : '')
-      : '<p class="nmeta">' + (t ? '찾는 소식이 없어요.' : '새 소식이 없어요.') + '</p>';
-    var m = document.getElementById('pnmore');
-    if (m) m.addEventListener('click', function () { shown += 30; full(); });
+    box.innerHTML = l.length ? rows(l) : '<p class="nmeta">새 소식이 없어요.</p>';
   }
   function fromHash() {
     var h = location.hash.slice(1);
@@ -55,13 +50,12 @@
     fromHash();
     tabs.forEach(function (b) {
       b.addEventListener('click', function () {
-        cur = b.getAttribute('data-sec'); shown = 30;
+        cur = b.getAttribute('data-sec');
         history.replaceState(null, '', '#' + cur);
         full();
       });
     });
-    q.addEventListener('input', function () { shown = 30; full(); });
-    window.addEventListener('hashchange', function () { fromHash(); shown = 30; full(); });
+    window.addEventListener('hashchange', function () { fromHash(); full(); });
     full();
   }).catch(function () { box.innerHTML = '<p class="nmeta">소식을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>'; });
 })();
