@@ -81,26 +81,35 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hero = document.querySelector('[data-enter]');
   if (hero) requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('is-in'); }); });
-  // 표지 속 산책 영상: 그림이 먼저 보이고, 준비되면 겹쳐서 재생. 데이터 절약·움직임 줄이기면 그림 그대로.
-  var walk = document.querySelector('[data-walk]');
-  if (walk && !calm && !(navigator.connection && navigator.connection.saveData)) {
-    var pauseBtn = document.querySelector('.hero__pause'), stopped = false, inView = true;
-    var tryPlay = function () { if (!stopped && inView) { var p = walk.play(); if (p) p.catch(function () {}); } };
-    walk.addEventListener('playing', function () { walk.classList.add('is-on'); pauseBtn.hidden = false; });
-    pauseBtn.addEventListener('click', function () {
+  // 그림 위에 겹치는 반복 영상(표지 산책, 찻잔 김): 그림이 먼저 보이고, 화면 가까이 오면 불러와 재생.
+  // 데이터 절약·움직임 줄이기면 그림 그대로. 표지의 멈춤 버튼은 페이지의 모든 영상을 함께 멈춘다.
+  var loops = [].slice.call(document.querySelectorAll('[data-loop]'));
+  if (loops.length && !calm && 'IntersectionObserver' in window && !(navigator.connection && navigator.connection.saveData)) {
+    var pauseBtn = document.querySelector('.hero__pause'), stopped = false;
+    var sync = function (v) {
+      if (stopped || !v.inView) { v.pause(); return; }
+      if (!v.loaded) {
+        v.loaded = true;
+        v.querySelectorAll('source').forEach(function (s) { s.src = s.getAttribute('data-src'); });
+        v.muted = true; v.load();
+      }
+      var p = v.play(); if (p) p.catch(function () {});
+    };
+    loops.forEach(function (v) {
+      v.addEventListener('playing', function () { v.classList.add('is-on'); if (pauseBtn) pauseBtn.hidden = false; });
+    });
+    if (pauseBtn) pauseBtn.addEventListener('click', function () {
       stopped = !stopped;
       pauseBtn.textContent = stopped ? '재생' : '멈춤';
-      if (stopped) walk.pause(); else tryPlay();
+      loops.forEach(sync);
     });
-    var loadWalk = function () {
-      walk.querySelectorAll('source').forEach(function (s) { s.src = s.getAttribute('data-src'); });
-      walk.muted = true; walk.load(); tryPlay();
-      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
-        inView = es[es.length - 1].isIntersecting;
-        if (inView) tryPlay(); else walk.pause();
-      }).observe(walk);
+    var startLoops = function () {
+      var lo = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { en.target.inView = en.isIntersecting; sync(en.target); });
+      }, { rootMargin: '100px 0px' });
+      loops.forEach(function (v) { lo.observe(v); });
     };
-    if (document.readyState === 'complete') loadWalk(); else addEventListener('load', loadWalk);
+    if (document.readyState === 'complete') startLoops(); else addEventListener('load', startLoops);
   }
   var reveals = document.querySelectorAll('[data-reveal]');
   if (!calm && 'IntersectionObserver' in window) {
