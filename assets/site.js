@@ -81,6 +81,27 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hero = document.querySelector('[data-enter]');
   if (hero) requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('is-in'); }); });
+  // 표지 속 산책 영상: 그림이 먼저 보이고, 준비되면 겹쳐서 재생. 데이터 절약·움직임 줄이기면 그림 그대로.
+  var walk = document.querySelector('[data-walk]');
+  if (walk && !calm && !(navigator.connection && navigator.connection.saveData)) {
+    var pauseBtn = document.querySelector('.hero__pause'), stopped = false, inView = true;
+    var tryPlay = function () { if (!stopped && inView) { var p = walk.play(); if (p) p.catch(function () {}); } };
+    walk.addEventListener('playing', function () { walk.classList.add('is-on'); pauseBtn.hidden = false; });
+    pauseBtn.addEventListener('click', function () {
+      stopped = !stopped;
+      pauseBtn.textContent = stopped ? '재생' : '멈춤';
+      if (stopped) walk.pause(); else tryPlay();
+    });
+    var loadWalk = function () {
+      walk.querySelectorAll('source').forEach(function (s) { s.src = s.getAttribute('data-src'); });
+      walk.muted = true; walk.load(); tryPlay();
+      if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+        inView = es[es.length - 1].isIntersecting;
+        if (inView) tryPlay(); else walk.pause();
+      }).observe(walk);
+    };
+    if (document.readyState === 'complete') loadWalk(); else addEventListener('load', loadWalk);
+  }
   var reveals = document.querySelectorAll('[data-reveal]');
   if (!calm && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
