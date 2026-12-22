@@ -1,0 +1,63 @@
+# 통합 검색 낱말표. 한 줄 = 주소 | 이름 | 종류 | 한 줄 설명 | 찾을 말(쉼표) | 성분 id(쉼표)
+# 이름 칸이 비어 있으면 tools/cards.json 의 카드(이름·설명은 거기서 가져옴).
+# 그 페이지에 실제로 내용이 있는 말만 넣으세요. 내용이 없는데 넣으면 엉뚱한 곳으로 보내게 됩니다.
+# 종류 앞의 ! = 갑자기 생기면 119를 먼저 봐야 하는 말이 있는 줄 (맨 위에 119 안내가 같이 나옴)
+cards/alcohol/||||술,음주,알코올,소주,맥주,와인,막걸리,해장,당뇨약|
+cards/supplements/||||건강기능식품,건강식품,영양제,은행잎,오메가3,홍삼,비타민,피를 묽게|warfarin,aspirin,clopidogrel
+cards/disposal/||||폐의약품,약 버리기,약 보관,보관법,수거함|
+cards/do-not-stop/||||약 끊기,끊어도 되나,끊고 싶,약 중단,중단,스테로이드,갑자기 끊|prednisolone,methylprednisolone,dexamethasone
+cards/headache-overuse/||||두통,머리 아파,머리가 아파,머리아픔,진통제,두통약,약물과용두통,편두통|acetaminophen,ibuprofen,naproxen,sumatriptan,zolmitriptan
+cards/numbness/||||저림,저려,저린,손저림,발저림,손발저림,찌릿,손목터널,디스크,말초신경,당뇨 신경병증,신경병증,당뇨|
+cards/memory/||||치매,건망증,깜빡깜빡,기억력,자꾸 잊,기억이,알츠하이머,인지저하,경도인지장애|
+cards/facial-palsy/|||!|안면마비,얼굴마비,얼굴 마비,구안와사,입 돌아,입이 돌아,얼굴이 돌아,얼굴이 굳,눈이 안 감,벨마비,얼굴 처짐|
+cards/fainting/||||실신,기절,정신을 잃,쓰러,의식 잃,핑 돌|
+cards/epilepsy-drugs/||||뇌전증,간질,발작,경련,항경련제|levetiracetam,valproate,lamotrigine,carbamazepine,topiramate,oxcarbazepine,phenytoin
+cards/parkinson-timing/||||파킨슨,파킨슨병,레보도파|levodopa,entacapone
+cards/dementia-drugs/||||치매약,치매 약,치매|donepezil,rivastigmine,galantamine,memantine
+cards/migraine-prevention/||||편두통,편두통약,예방약,두통|propranolol,topiramate,flunarizine,galcanezumab,fremanezumab
+cards/sleeping-pills/||||수면제,안정제,신경안정제,불면,불면증,잠이 안,잠 못,잠이 오지,수면|zolpidem,eszopiclone,triazolam,alprazolam,lorazepam,diazepam,clonazepam
+cards/restless-legs/||||하지불안,다리 근질,다리가 근질,다리 불편,다리 떨,철분,페리틴,불면,잠이 안,잠 못|ropinirole,pramipexole
+cards/pregabalin/||||신경통,신경통약,신경병증 통증,어지럼,붓기,부종|pregabalin,gabapentin
+cards/kidney/||||콩팥,신장,신부전,크레아티닌,사구체,투석,콩팥 수치,소염진통제|ibuprofen,naproxen,metformin
+cards/liver/||||간,간수치,간기능,AST,ALT,지방간,간염,피검사,혈액검사|acetaminophen
+cards/constipation/||||변비,변비약,대변,관장|bisacodyl,lactulose,magnesium hydroxide,magnesium oxide
+cards/too-many-pills/||||약이 많,약 줄이,약 개수,여러 약,다약제|
+cards/elderly-caution/||||어르신,노인,낙상,넘어짐,넘어져,졸림|
+cards/caregiver/||||부모님,보호자,약 챙기,약통,가족|
+cards/mri-ct/||||MRI,CT,엠알아이,씨티,뇌 사진,뇌촬영,자기공명,조영제|
+cards/eeg-emg/||||뇌파,EEG,근전도,EMG,신경전도,근전도검사,뇌파검사|
+cards/home-bp/||||혈압,고혈압,저혈압,가정혈압,혈압계,혈압 재기,혈압약|
+cards/before-visit/||||진료 준비,첫 진료,초진,진료 전|
+find/signal/#headache|두통, 바로 가야 할까|!증상 신호등|바로 119, 며칠 안 진료, 지켜보기로 나눠 봅니다|두통,머리 아파,머리가 아파,머리아픔,편두통,벼락두통|
+find/signal/#dizzy|어지럼, 바로 가야 할까|!증상 신호등|바로 119, 며칠 안 진료, 지켜보기로 나눠 봅니다|어지럼,어지럼증,어지러,어지럽,현기증,빙빙,빈혈기,비틀,귀울림,이명,난청,이석증|
+find/signal/#numb|저림, 바로 가야 할까|!증상 신호등|바로 119, 며칠 안 진료, 지켜보기로 나눠 봅니다|저림,저려,저린,손저림,발저림,감각,힘 빠,힘이 빠,힘이 없,마비|
+find/signal/#tremor|떨림, 바로 가야 할까|!증상 신호등|바로 119, 며칠 안 진료, 지켜보기로 나눠 봅니다|떨림,떨려,떨리,손떨림,수전증|
+find/signal/|증상 신호등|!증상 신호등|두통·어지럼·저림·떨림을 빨강·노랑·초록으로|뇌졸중,중풍,뇌경색,뇌출혈,풍,말이 어눌,어눌,발음,한쪽 마비,한쪽이,둘로 보,복시,119,응급,응급실,얼굴 처짐,전조증상|
+find/drug/|약 사전 · 부작용|약|약 이름을 넣으면 식약처 허가사항의 부작용을 쉬운 말로|약,부작용,이상반응,약 이름,약 사전,약 검색,효능|
+find/check/|같이 먹어도 되나요?|약|먹는 약 여러 개를 넣고 병용금기·겹치는 약 확인|같이 먹,함께 먹,병용,병용금기,상호작용,궁합,겹치|
+find/pill/|알약 모양 · 바코드|약|모르는 알약을 모양으로, 약 상자는 바코드로|알약,모양,바코드,무슨 약,모르는 약,낱알|
+find/news/|안전 소식|약|식약처가 발표한 의약품 회수·판매중지|회수,판매중지,리콜,불량|
+find/dependence/|약물 의존·중독|약|의존이 생길 수 있는 약 바로 알기|의존,중독,내성,금단,마약,수면제,안정제|zolpidem,alprazolam,lorazepam,diazepam,clonazepam,triazolam,tramadol,oxycodone,fentanyl,morphine
+find/history/|약의 역사|약 이야기|우리가 먹는 약이 언제 어떻게 나왔는지|역사,약 이야기,개발|
+find/guides/missed-dose/|약 먹는 걸 깜빡했어요|가이드|깜빡했을 때 어떻게 할지|약 깜빡,깜빡했,약 잊,약을 안 먹,건너뛰,못 먹었,안 먹었,빼먹,당뇨약,두 번 먹|
+find/guides/timing/|식전·식후·공복은 언제일까?|가이드|약 먹는 시간과 물의 양|식전,식후,공복,약 먹는 시간,밥,빈속,복용법|
+find/guides/food/|술, 자몽주스, 커피와 같이 먹으면 안 되는 약|가이드|음식과 약|음식,자몽,커피,카페인,우유,술,음주,녹즙,청국장,낫토|warfarin
+find/guides/acetaminophen/|감기약과 진통제, 같이 먹어도 될까?|가이드|아세트아미노펜이 겹치지 않게|감기약,감기,진통제,해열제,몸살,열,아세트아미노펜|acetaminophen
+find/guides/otc/|감기·두통·속쓰림·알레르기, 일반약 고르기|가이드|약국에서 살 때|감기,감기약,속쓰림,소화불량,소화제,체했,알레르기,두드러기,콧물,재채기,가려움,두통,몸살,약국,일반약|
+find/guides/antibiotics/|항생제를 끝까지 먹는 이유, 약 보관법과 유통기한|가이드|항생제와 보관|항생제,유통기한,약 보관,보관법,시럽|amoxicillin/clavulanate,cefaclor,azithromycin,clarithromycin
+find/guides/disposal/|남은 약, 어디에 버리나요?|가이드|폐의약품 버리기|폐의약품,약 버리기,남은 약,수거함|
+find/guides/drowsy/|운전 전 졸릴 수 있는 약, 해외여행 상비약|가이드|운전과 여행|졸림,졸려,졸린,운전,여행,상비약,멀미,해외|
+find/guides/elderly/|어르신이 여러 약을 함께 드실 때|가이드|약 봉투 정리|어르신,노인,여러 약,약이 많,다약제|
+find/guides/pregnancy/|임신·수유 중 약, 아이 해열제|가이드|임신부와 아이|임신,임산부,수유,모유,아기,아이,어린이,해열제|
+find/guides/supplements/|영양제 Q&A: 오메가3, 비타민D, 유산균과 약|가이드|영양제와 약|영양제,오메가3,비타민,비타민D,칼슘,유산균,프로바이오틱스,건강식품|
+share/#ltc|노인장기요양보험|지원제도|방문요양, 주야간보호, 요양원|장기요양,요양,요양원,요양등급,등급,방문요양,주간보호,의사소견서,돌봄,간병|
+share/#dementia|치매 진단 뒤 받을 수 있는 지원|지원제도|치매안심센터, 치매치료관리비|치매,치매안심센터,치매 지원,치매치료관리비,치매 검사,실종,배회|
+share/#rare|희귀·중증난치질환 산정특례|지원제도|진료비 본인부담 줄이기|산정특례,희귀질환,난치,파킨슨,파킨슨병,루게릭,다발경화증,중증근무력증,뇌졸중,진료비,병원비|
+share/#cap|본인부담상한제|지원제도|낸 진료비 돌려받기|본인부담,상한제,환급,병원비,진료비|
+my/wallet/|가족 약 지갑|내 약|내 약과 부모님 약 목록 만들기|약 목록,내 약,복용약,약 지갑,먹는 약|
+my/read/|약봉투 읽어주기|내 약|찍으면 무슨 약인지 쉬운 말로, 소리로|약봉투,처방전,사진,읽어|
+my/visit/|다음 진료 질문 노트|내 약|물어볼 것 미리 적기|질문,진료 준비,물어볼,메모|
+ai/|AI, 처음부터 하나씩|AI 배우기|하루 한 장씩 12장|AI,인공지능,챗GPT,챗지피티,GPT,제미나이,클로드|
+ai/health/|건강 질문은 이렇게|AI 배우기|AI에게 건강을 물을 때|AI 건강,AI|
+ai/scam/|AI로 속이는 사람들|AI 배우기|사기 막기|사기,보이스피싱,피싱,딥페이크|
+about/|만든 사람과 원칙|램플릿|신경과 전문의 김경우|김경우,만든 사람,의사,램플릿,신경과|

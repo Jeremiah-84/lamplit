@@ -51,7 +51,7 @@ a.card:hover,a.card:focus{border-color:var(--accent)}
 .btn.ghost{background:transparent;color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:#fff}
 #hits{list-style:none;margin:0 0 8px;padding:0}
-#hits a{display:block;padding:12px 14px;min-height:48px;border-bottom:1px solid var(--line);text-decoration:none}
+#hits li a{min-height:48px}
 .box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff;margin:16px 0}
 .box.src{background:#f7f9fb;font-size:.92rem}
 .box.warn{border-color:#e7b4a8;background:#fff5f2}
@@ -420,3 +420,19 @@ ol.bres li{display:block}
  .doors{grid-template-columns:minmax(0,1fr)}.door{min-height:68px;padding:10px 16px}
  .hero h1 .hero__main{font-size:min(2.4rem,4vw)}
 }
+
+/* 통합 검색 결과 */
+.search small{flex:0 0 100%;color:var(--quiet);font-size:.95rem}
+.hits__n{margin:6px 0 0;color:var(--quiet);font-size:.95rem}.hits__n:empty{display:none}
+#hits h3{margin:18px 0 8px;font-size:1.02rem}
+#hits ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+#hits li{margin:0}
+#hits li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 16px;border:1px solid #bdb5a8;background:#fff;color:var(--ink);text-decoration:none;word-break:keep-all;overflow-wrap:anywhere}
+#hits li a::after{content:"→";grid-column:2;grid-row:1/4;align-self:center}
+#hits li a:hover,#hits li a:focus-visible{border-color:var(--ink);background:#fffdf8}
+#hits li b,#hits li small,.hit__k{grid-column:1}
+.hit__k{color:#8a6a3b;font-size:.9rem}#hits li small{color:var(--quiet);font-size:.95rem}
+.hits__red{border-left:6px solid #c0392b;background:#fdf0ee;padding:14px 16px;margin:16px 0 0;word-break:keep-all}
+.hits__red a{color:#a5281b;font-weight:700}
+.hits__none{margin:16px 0 10px}#hitsmore{margin-top:12px}
+#hits:focus{outline:none}#sitesearch{scroll-margin-top:140px}@media (min-width:861px){#sitesearch{scroll-margin-top:90px}}
