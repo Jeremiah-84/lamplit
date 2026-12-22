@@ -164,7 +164,7 @@ home = f"""
 <div class="wrap hero__grid">
 <div class="hero__words">
 <p class="issue" data-part><span>The Care Issue</span><span>2026 겨울</span></p>
-<h1 data-part><span class="hero__pre">바쁜 진료실과 집 사이,</span><span class="hero__main">다음 한 걸음을 비추다</span></h1>
+<h1 data-part><span class="hero__pre">바쁜 진료실과 집 사이,</span><span class="hero__main"><span class="hero__mark">다음 한 걸음을 비추다</span></span></h1>
 <p class="lead" data-part>신경과 전문의가 직접 쓰고 감수합니다. 로그인 없이 바로 읽으세요.</p>
 <div data-part>
 {search_box("", "진료실에서 카드 이름을 들으셨나요?")}
@@ -304,7 +304,8 @@ home = f"""
 </section>
 """
 page("", "", home, cards_js=True, home=True,
-     extra_head=f'<script defer src="assets/timeline.js?v={asset_v("timeline.js")}"></script>\n'
+     extra_head='<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500&display=swap">\n'
+                f'<script defer src="assets/timeline.js?v={asset_v("timeline.js")}"></script>\n'
                 '<meta name="naver-site-verification" content="c7abc943e3a693a904d27144a2fe0cb4a32ab06e">\n<meta name="google-site-verification" content="xb7QrWjxvBG38w-rvaNHTwgLiDcrIRWkwgVkk_SFflo">\n')
 
 
