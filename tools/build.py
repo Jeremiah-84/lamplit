@@ -39,7 +39,7 @@ CARDS = json.load(open(os.path.join(ROOT, "tools", "cards.json"), encoding="utf-
 CAT_ICON = {"약 먹는 법": "clock", "신경과 증상": "brain", "신경과 약": "pill", "만성질환 약": "pill-bottle", "어르신·가족": "users", "검사·진료": "scan-line"}
 CATS = ["약 먹는 법", "신경과 증상", "신경과 약", "만성질환 약", "어르신·가족", "검사·진료"]
 
-NAV = [("find", "찾기"), ("my", "내 약"), ("share", "나누기"), ("pro", "의료진")]
+NAV = [("find", "증상·약"), ("my", "내 약"), ("share", "지원제도"), ("pro", "의료진")]
 
 
 def e(s):
@@ -160,23 +160,30 @@ def kicker(no, en, ko):
     return f'<p class="kicker"><span class="no">No. {no:02d}</span><span class="en">{en}</span><span class="ko">{ko}</span></p>'
 
 
+HERO_CARDS = ["headache-overuse", "numbness", "memory", "parkinson-timing", "sleeping-pills", "home-bp"]
+HERO_LEAD = "두통·치매·파킨슨·손발 저림부터 약 부작용까지, 큰 글씨와 쉬운 말로. 로그인 없이 바로 읽으세요."
+HERO_H1 = '<h1 data-part><span class="hero__pre">바쁜 진료실과 집 사이, 다음 한 걸음을 비추다</span><span class="hero__main"><span class="hero__mark">진료실에서 들은 설명,</span><br><span class="hero__mark">집에서 다시</span></span></h1>'
+if os.environ.get("HERO") == "B":
+    HERO_H1 = '<h1 data-part><span class="hero__pre">바쁜 진료실과 집 사이,</span><span class="hero__main"><span class="hero__mark">다음 한 걸음을 비추다</span></span></h1>'
+    HERO_LEAD = "<b>진료실에서 들은 설명, 집에서 다시.</b><br>" + HERO_LEAD
+
 home = f"""
 <section class="band hero" id="hero" data-enter>
 <div class="wrap hero__grid">
 <div class="hero__words">
 <p class="issue" data-part><span>The Care Issue</span><span>2026 겨울</span></p>
-<h1 data-part><span class="hero__pre">바쁜 진료실과 집 사이,</span><span class="hero__main"><span class="hero__mark">다음 한 걸음을 비추다</span></span></h1>
-<p class="lead" data-part>신경과 전문의가 감수한 설명 카드와 식약처 약 정보. 로그인 없이 바로 읽으세요.</p>
-<div data-part>
-{search_box("", "진료실에서 카드 이름을 들으셨나요?")}
+{HERO_H1}
+<p class="lead" data-part>{HERO_LEAD}</p>
+<a class="byline" data-part href="about/"><img src="assets/kim-kyoungwoo.jpg" alt="" width="52" height="52"><span><b>{e(REVIEWER)}</b><small>설명 카드를 쓰고 감수합니다 →</small></span></a>
+<div class="doors" data-part>
+<a class="door door--main" href="cards/"><b>설명 카드 찾기</b><small>진료실에서 들은 설명 다시 보기</small></a>
+<a class="door" href="find/check/"><b>내 약 확인하기</b><small>같이 먹어도 되는지 보기</small></a>
+<a class="door" href="my/visit/"><b>진료 질문 정리하기</b><small>물어볼 것 미리 적기</small></a>
 </div>
-<ol class="toc" data-part aria-label="이번 호 차례">
-<li><a href="find/"><span class="no">01</span><b>찾기</b><small>설명 카드 · 약 부작용 · 약 이야기</small></a></li>
-<li><a href="my/"><span class="no">02</span><b>내 약</b><small>내 약과 부모님 약 목록</small></a></li>
-<li><a href="share/"><span class="no">03</span><b>나누기</b><small>장기요양보험 · 치매 지원 · 산정특례 자료</small></a></li>
-<li><a href="ai/"><span class="no">04</span><b>AI 배우기</b><small>처음 쓰는 분도 하루 한 장씩</small></a></li>
-<li><a href="pro/"><span class="no">05</span><b>의료진</b><small>소식과 진료 도구</small></a></li>
-</ol>
+<div data-part>
+{search_box("", "카드 이름을 들으셨나요?")}
+<p class="chips"><span>먼저 보면 좋은 카드</span>{"".join(f'<a href="cards/{x["slug"]}/">{e(x["short"])}</a>' for k in HERO_CARDS for x in CARDS if x["slug"] == k)}</p>
+</div>
 </div>
 <figure class="hero__pic" data-part><div class="hero__cover"><img src="assets/hero-cover-3.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><video class="loopvid hero__walk" muted loop playsinline preload="none" width="790" height="820" aria-hidden="true" tabindex="-1" data-loop><source data-src="assets/hero-walk.webm" type="video/webm"><source data-src="assets/hero-walk.mp4" type="video/mp4"></video><button class="hero__pause" type="button" title="이 페이지의 움직이는 그림 멈춤·재생" hidden>멈춤</button></div><figcaption>표지 · AI 생성 이미지</figcaption></figure>
 </div>
