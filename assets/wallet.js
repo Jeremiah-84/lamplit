@@ -75,12 +75,13 @@
 
   // ---------- 겹치는 약 찾기 (한 사람 안에서, 서로 다른 약 사이) ----------
   function findIssues(p) {
-    var out = { same: [], taboo: [], efcy: [] };
+    var out = { same: [], taboo: [], efcy: [], care: [] };
     var meds = p.meds.filter(function (m) { return m.ids && m.ids.length; });
     // 1) 같은 성분이 두 약에
     var by = {};
     meds.forEach(function (m) { m.ids.forEach(function (id) { (by[id] = by[id] || []).push(m); }); });
     Object.keys(by).forEach(function (id) { if (by[id].length > 1) out.same.push({ id: id, meds: by[id] }); });
+    out.care = window.LamplitCaution ? LamplitCaution(meds) : [];
     if (!IX) return out;
     // 2) 병용금기
     for (var i = 0; i < meds.length; i++) for (var j = i + 1; j < meds.length; j++) {
@@ -102,10 +103,10 @@
     });
     return out;
   }
-  function issueCount(o) { return o.same.length + o.taboo.length + o.efcy.length; }
+  function issueCount(o) { return o.same.length + o.taboo.length + o.efcy.length + o.care.length; }
   function involves(o, m) {
     var has = function (arr) { return arr.indexOf(m) >= 0; };
-    return o.same.some(function (s) { return has(s.meds); }) || o.taboo.some(function (t) { return t.a === m || t.b === m; }) || o.efcy.some(function (g) { return has(g.meds); });
+    return o.same.some(function (s) { return has(s.meds); }) || o.taboo.some(function (t) { return t.a === m || t.b === m; }) || o.efcy.some(function (g) { return has(g.meds); }) || o.care.some(function (c) { return has(c.items); });
   }
 
   // ---------- 화면 ----------
@@ -199,7 +200,7 @@
     }
     var o = findIssues(p), n = issueCount(o);
     if (!n) {
-      box.innerHTML = '<div class="w-ok"><b>겹치는 약을 찾지 못했어요</b><small>식약처 DUR 자료 기준(' + esc(IX.version) + '). 자료에 없는 약은 확인되지 않으니, 새 약을 받을 때는 이 목록을 의사·약사에게 보여 주세요.</small></div>';
+      box.innerHTML = '<div class="w-ok"><b>확인한 목록에는 겹치는 약이 없어요</b><small>안전하다는 뜻은 아니에요. 식약처 DUR 자료 기준(' + esc(IX.version) + '). 자료에 없는 약은 확인되지 않으니, 새 약을 받을 때는 이 목록을 의사·약사에게 보여 주세요.</small></div>';
       return;
     }
     var li = [];
@@ -208,6 +209,9 @@
     });
     o.taboo.forEach(function (t) {
       li.push('<li><b>함께 쓰지 않도록 정한 조합</b> — <b>' + esc(t.a.name) + '</b> + <b>' + esc(t.b.name) + '</b>' + (t.why.length ? '<small>' + esc(t.why.join(' · ')) + '</small>' : '') + '</li>');
+    });
+    o.care.forEach(function (c) {
+      li.push('<li><b>' + esc(c.name) + '</b> — ' + c.items.map(function (m) { return '<b>' + esc(m.name) + '</b>'; }).join(', ') + '<small>' + esc(c.why) + '</small></li>');
     });
     o.efcy.forEach(function (g) {
       li.push('<li><b>비슷한 작용의 약이 여러 개</b> — ' + g.meds.map(function (m) { return '<b>' + esc(m.name) + '</b>'; }).join(', ') + '<small>' + esc(g.name) + '</small></li>');
