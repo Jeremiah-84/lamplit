@@ -1,11 +1,41 @@
 """sitemap.xml 만들기 + 공개 페이지에 og/canonical 메타 넣기.
 새 공개 페이지를 만든 뒤 `python3 scripts/seo.py` 한 번 돌리면 됩니다."""
-import html, os, re, subprocess, sys
+import hashlib, html, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://lamplit.kr"
 SKIP_DIRS = ("tools/", "worker/", "pro/account/", "pro/admin/", "pro/login/",
              "pro/lounge/", "pro/cut/", "pro/criteria/", ".git/")
+
+def brand_tags():
+    """사이트 아이콘과 링크 미리보기 그림 (원본: tools/brand/*.html 을 1200x630, 512x512 로 찍은 것).
+    카카오톡이 옛 그림을 기억하므로 그림이 바뀌면 주소(?v=)도 바뀝니다."""
+    v = hashlib.md5(open(os.path.join(ROOT, "assets", "og.jpg"), "rb").read()).hexdigest()[:8]
+    return "\n".join([
+        '<link rel="icon" href="/favicon.ico" sizes="48x48">',
+        '<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">',
+        '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">',
+        f'<meta property="og:image" content="{SITE}/assets/og.jpg?v={v}">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="진료실에서 들은 설명, 집에서 다시. 램플릿">',
+        '<meta name="twitter:card" content="summary_large_image">'])
+
+def add_brand(src):
+    """</title> 바로 뒤에 넣음. 이미 있으면 새 것으로 바꿈"""
+    src = re.sub(r'\n<link rel="icon" href="/favicon.ico".*?<meta name="twitter:card"[^>]*>', "", src, flags=re.S)
+    return src.replace("</title>", "</title>\n" + brand_tags(), 1)
+
+def brand_all():
+    for d, dirs, files in os.walk(ROOT):
+        rel = os.path.relpath(d, ROOT).replace(os.sep, "/") + "/"
+        if rel.startswith((".git/", "tools/", "worker/")) or "index.html" not in files:
+            continue
+        p = os.path.join(d, "index.html")
+        src = open(p, encoding="utf-8").read()
+        new = add_brand(src)
+        if new != src:
+            open(p, "w", encoding="utf-8").write(new)
 
 def pages():
     for d, _, files in os.walk(ROOT):
@@ -48,6 +78,7 @@ def add_meta(rel, src):
     return src.replace(anchor, anchor + "\n" + "\n".join(tags), 1)
 
 def main():
+    brand_all()
     rows = []
     for rel, src in sorted(pages()):
         new = add_meta(rel, src)
