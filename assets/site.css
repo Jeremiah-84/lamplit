@@ -340,3 +340,11 @@ ol.bres li{display:block}
 .port .search .box{max-width:100%}.port .search input{width:auto;flex:1 1 0;min-width:0}.port .search:not(.compact){width:100%}
 /* 광고 틀 (쿠팡 파트너스 320×50 + 안내 문구) */
 .ad .adframe{display:block;width:100%;height:70px;border:0;background:transparent}
+/* 표지 그림 속 산책 영상: 표지 이미지의 사진 칸(864×1152 중 790×820)에 꼭 맞춰 얹는다 */
+.hero__cover{position:relative}
+.hero__walk{position:absolute;left:4.282%;top:22.917%;width:91.435%;height:71.181%;object-fit:fill;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.hero__walk.is-on{opacity:1}
+.hero__pause{position:absolute;right:6%;bottom:7.6%;min-width:44px;min-height:32px;padding:4px 10px;border:0;background:rgba(35,32,28,.55);color:#fff;font:inherit;font-size:.8rem;cursor:pointer}
+.hero__pause:hover,.hero__pause:focus-visible{background:rgba(35,32,28,.85)}
+.hero__pause[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.hero__walk,.hero__pause{display:none}}
