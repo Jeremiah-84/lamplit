@@ -76,7 +76,7 @@
     }).catch(function () {});
   }
 
-  // 움직임: 첫 화면 등장, 칸이 보일 때 조용히 떠오르기, 약의 역사 그림 패럴랙스.
+  // 움직임: 첫 화면 등장, 칸이 보일 때 조용히 떠오르기. (약의 역사 표는 timeline.js)
   // 움직임 줄이기 설정이면 아무것도 숨기거나 움직이지 않는다 (CSS도 같은 조건).
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hero = document.querySelector('[data-enter]');
@@ -126,32 +126,6 @@
     }, { rootMargin: '0px 0px -10% 0px' });
     reveals.forEach(function (el) { io.observe(el); });
   } else reveals.forEach(function (el) { el.classList.add('is-in'); });
-  var pins = [].slice.call(document.querySelectorAll('[data-pin]'));
-  if (!calm && pins.length) {
-    // 스크롤 위치(target)를 바로 쓰지 않고 매 프레임 조금씩 따라가게(cur) 해서 부드럽게 커진다.
-    var cur = pins.map(function () { return 0; }), running = false;
-    var ease = function (t) { return t * t * (3 - 2 * t); }; // 시작과 끝을 천천히
-    var target = function (sec) {
-      var r = sec.getBoundingClientRect(), span = r.height - innerHeight;
-      return span > 0 ? Math.max(0, Math.min(1, -r.top / span)) : 1;
-    };
-    var step = function () {
-      var moving = false;
-      pins.forEach(function (sec, i) {
-        var t = target(sec), d = t - cur[i];
-        cur[i] = Math.abs(d) < 0.001 ? t : cur[i] + d * 0.08;
-        if (cur[i] !== t) moving = true;
-        sec.style.setProperty('--p', ease(cur[i]).toFixed(4));
-      });
-      running = moving;
-      if (moving) requestAnimationFrame(step);
-    };
-    var kick = function () { if (!running) { running = true; requestAnimationFrame(step); } };
-    addEventListener('scroll', kick, { passive: true });
-    addEventListener('resize', kick);
-    pins.forEach(function (sec, i) { cur[i] = target(sec); });
-    kick();
-  }
   var movers = [].slice.call(document.querySelectorAll('[data-move] img'));
   if (!calm && movers.length) {
     var ticking = false;
