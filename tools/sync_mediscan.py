@@ -10,6 +10,8 @@ GATED = {"criteria"}   # 로그인한 승인 의료진만 보는 화면 (assets/
 CS = '<meta charset="utf-8">'
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(root, "scripts"))
+from seo import add_brand, add_meta   # 사이트 아이콘, 링크 미리보기 그림
 for name, folder in PAGES.items():
     src = os.path.join(BASE, name) if os.path.isdir(BASE) else BASE + name
     html = open(src, encoding="utf-8").read() if os.path.exists(src) else urllib.request.urlopen(src, timeout=30).read().decode("utf-8")
@@ -17,6 +19,9 @@ for name, folder in PAGES.items():
     if folder in GATED:
         assert CS in html
         html = html.replace(CS, CS + '\n<script src="/assets/progate.js"></script>', 1)
+    html = add_brand(html)
+    if folder not in GATED:
+        html = add_meta(f"pro/{folder}/index.html", html)
     out = os.path.join(root, "pro", folder, "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     old = open(out, encoding="utf-8").read() if os.path.exists(out) else ""
