@@ -35,37 +35,6 @@
     });
   });
 
-  // 설명 카드 이름 검색 (예: "두통약")
-  var form = document.getElementById('cardsearch');
-  if (form && window.LAMPLIT_CARDS) {
-    var input = form.querySelector('input'), hits = document.getElementById('hits');
-    var base = form.getAttribute('data-base') || '';
-    function find(q) {
-      q = q.replace(/\s+|카드$/g, '');
-      if (!q) return [];
-      return LAMPLIT_CARDS.filter(function (c) {
-        return (c.short + c.title + c.gist).replace(/\s+/g, '').indexOf(q) >= 0;
-      }).sort(function (a, b) { return rank(a, q) - rank(b, q); });
-    }
-    // 카드 이름이 맞는 것 먼저, 그다음 제목, 마지막이 본문
-    function rank(c, q) {
-      var s = c.short.replace(/\s+/g, '');
-      return s === q ? 0 : s.indexOf(q) >= 0 ? 1 : c.title.replace(/\s+/g, '').indexOf(q) >= 0 ? 2 : 3;
-    }
-    input.addEventListener('input', function () {
-      var r = find(input.value);
-      hits.innerHTML = r.slice(0, 6).map(function (c) {
-        return '<li><a href="' + base + 'cards/' + c.slug + '/"><b>' + c.short + ' 카드</b> · ' + c.title + '</a></li>';
-      }).join('') || (input.value.trim() ? '<li><a href="' + base + 'cards/">맞는 카드가 없어요. 카드 전체 보기 →</a></li>' +
-        '<li><a href="/find/drug/">약 이름이라면 약 사전에서 찾아보기 →</a></li>' : '');
-    });
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var r = find(input.value);
-      location.href = base + 'cards/' + (r.length ? r[0].slug + '/' : '');
-    });
-  }
-
   // 오늘의 약 이야기: 약의 역사 자료에서 날마다 한 편 (한국 날짜 기준)
   var today = document.getElementById('today');
   if (today && window.fetch) {

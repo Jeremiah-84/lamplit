@@ -52,6 +52,26 @@ def asset_v(name):
         return hashlib.md5(f.read()).hexdigest()[:8]
 
 
+def search_rows():
+    """통합 검색 낱말표(tools/search.txt) → [주소, 이름, 종류, 설명, 낱말, 성분, 119 안내, 카드 제목]"""
+    cards = {c["slug"]: c for c in CARDS}
+    rows = []
+    for line in open(os.path.join(ROOT, "tools", "search.txt"), encoding="utf-8"):
+        if not line.strip() or line.startswith("#"):
+            continue
+        u, name, kind, sub, words, *ids = line.rstrip("\n").split("|")
+        title = ""
+        red = "!" in kind or sub == "!"
+        if not name:
+            c = cards.pop(u.split("/")[1])
+            name, kind, sub, title = c["short"], "설명 카드", c["title"] if c["title"] != c["short"] else c["gist"], c["title"]
+        target = u.split("#")[0]
+        assert os.path.exists(os.path.join(ROOT, target, "index.html")), f"search.txt: 없는 주소 {u}"
+        rows.append([u, name, kind.lstrip("!"), sub, [w for w in words.split(",") if w], [i for i in (ids or [""])[0].split(",") if i], int(red), title])
+    assert not cards, f"search.txt 에 빠진 카드: {list(cards)}"
+    return rows
+
+
 def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, home=False):
     depth = path.count("/") + 1 if path else 0
     base = "../" * depth
@@ -64,8 +84,8 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
     d = desc or "신경과 전문의가 만들고 감수하는 약·의료 정보. 진료실에서 들은 설명을 집에서 다시 보는 곳, 램플릿."
     cj = ""
     if cards_js:
-        data = [{k: c[k] for k in ("slug", "short", "title", "gist")} for c in CARDS]
-        cj = f"<script>window.LAMPLIT_CARDS={json.dumps(data, ensure_ascii=False)};</script>\n"
+        cj = (f"<script>window.LAMPLIT_SEARCH={json.dumps(search_rows(), ensure_ascii=False, separators=(',', ':'))};</script>\n"
+              f'<script defer src="{base}assets/search.js?v={asset_v("search.js")}"></script>\n')
     doc = f"""<!DOCTYPE html>
 <html lang="ko" data-size="m">
 <head>
@@ -130,13 +150,15 @@ def ad_slot():
             'sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-same-origin" scrolling="no"></iframe></aside>')
 
 
-def search_box(base, label=""):
-    return f"""<form id="cardsearch" class="search" role="search" data-base="{base}" autocomplete="off">
-{f'<label for="q" class="ask">{label}</label>' if label else '<label for="q" class="skip">설명 카드 이름</label>'}
-<input id="q" name="q" type="search" placeholder="카드 이름 (예: 두통약)">
+def search_box(base):
+    return f"""<form id="sitesearch" class="search" role="search" data-base="{base}" autocomplete="off">
+<label for="q" class="ask">무엇이 궁금하신가요?</label>
+<input id="q" name="q" type="search" placeholder="예: 두통, 타이레놀, MRI" enterkeyhint="search" aria-describedby="qhelp">
 <button type="submit">찾기</button>
+<small id="qhelp">증상, 약 이름, 검사 이름으로 찾아보세요.</small>
 </form>
-<ul id="hits" aria-live="polite"></ul>"""
+<p id="hitsn" class="hits__n" role="status"></p>
+<div id="hits" tabindex="-1"></div>"""
 
 
 def cards_list(base):
@@ -178,7 +200,7 @@ home = f"""
 <a class="door" href="my/visit/"><b>진료 질문 정리하기</b><small>물어볼 것 미리 적기</small></a>
 </div>
 <div data-part>
-{search_box("", "카드 이름을 들으셨나요?")}
+{search_box("")}
 <p class="chips"><span>먼저 보면 좋은 카드</span>{"".join(f'<a href="cards/{x["slug"]}/">{e(x["short"])}</a>' for k in HERO_CARDS for x in CARDS if x["slug"] == k)}</p>
 </div>
 </div>
@@ -321,7 +343,7 @@ find = f"""
 {search_box("../")}
 <h2>진료실 설명 카드</h2>
 <div class="grid">
-{item("../cards/", "설명 카드 전체", "의사가 진료실에서 자주 하는 설명을 큰 글씨로. 카드 이름으로 찾으세요.")}
+{item("../cards/", "설명 카드 전체", "의사가 진료실에서 자주 하는 설명을 큰 글씨로.")}
 </div>
 <h2>약 찾아보기</h2>
 <div class="grid">
