@@ -23,5 +23,6 @@
  {"slug": "caregiver", "short": "부모님 약 챙기기", "title": "부모님 약 대신 챙기는 법", "gist": "약 달력·약통·목록 공유", "cat": "어르신·가족", "reviewed": "2026-12-20"},
  {"slug": "mri-ct", "short": "MRI와 CT", "title": "MRI와 CT는 무엇이 다른가", "gist": "어떤 때 어떤 검사를 하는지", "cat": "검사·진료", "reviewed": "2026-12-20"},
  {"slug": "eeg-emg", "short": "뇌파·근전도", "title": "뇌파·근전도 검사 전 준비", "gist": "머리 감기, 약, 아픈 정도", "cat": "검사·진료", "reviewed": "2026-12-20"},
+ {"slug": "home-bp", "short": "가정혈압", "title": "집에서 혈압 재는 법", "gist": "아침·저녁 재는 시간과 자세, 숫자 보는 법", "cat": "검사·진료", "reviewed": "2026-12-22"},
  {"slug": "before-visit", "short": "진료 전 메모", "title": "진료 전에 적어 갈 것", "gist": "언제·어디서·얼마나, 먹는 약 목록", "cat": "검사·진료", "reviewed": "2026-12-20"}
 ]

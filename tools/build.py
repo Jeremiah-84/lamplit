@@ -1154,7 +1154,7 @@ about = f"""
 </div>
 <h2 id="report">내용이 틀렸을 때</h2>
 <div class="box">카드·약 사전·가이드에서 틀린 내용이나 오래된 정보를 보셨다면 <a href="mailto:neuro.md.kr@gmail.com?subject=%5B%EB%9E%A8%ED%94%8C%EB%A6%BF%20%EC%98%A4%EB%A5%98%5D">neuro.md.kr@gmail.com</a>로 알려 주세요. 어느 페이지인지(주소)와 무엇이 틀렸는지 적어 주시면 확인해서 고칩니다. 개인 건강 상담에는 답하지 못해요.</div>
-<p id="credits" style="margin-top:40px;font-size:.85rem;color:var(--quiet)">그림: 첫 화면 표지·약통·펜라이트·프로필은 AI 생성 이미지 · 아이콘: Lucide (ISC 라이선스)</p>
+<p id="credits" style="margin-top:40px;font-size:.85rem;color:var(--quiet)">그림: 첫 화면 표지·약통·펜라이트·프로필·가정혈압 카드는 AI 생성 이미지 · 아이콘: Lucide (ISC 라이선스)</p>
 """
 page("about", "만든 사람과 원칙", about)
 
