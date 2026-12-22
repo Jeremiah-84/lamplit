@@ -18,6 +18,7 @@ EDGE = "https://microsoftedge.microsoft.com/addons/detail/oegapkabbhciakmphphaoj
 BLOG = "https://blog.naver.com/neuromdkr"
 INSTA = "https://www.instagram.com/neuro.md.kr/"
 SLOGAN = "바쁜 진료실과 집 사이,<br>다음 한 걸음을 비추다"
+GUIDE_REVIEWED = "2026-12-22"  # 자료실·상황별 가이드·증상 신호등 감수일 (사용자 확인). 내용을 고치면 다시 감수받고 바꿀 것
 REVIEWER = "신경과 전문의 김경우"  # 실명 공개 (2026-12-20 사용자 확인)
 
 import sys
@@ -567,6 +568,8 @@ def port_page(src, out, title, desc, crumb_t, sub=False):
     main = _re.search(r"<main><div class=\"wrap\"[^>]*>(.*?)</div></main>", h, _re.S).group(1)
     if sub:
         main = _re.sub(r'<div class="crumb">.*?</div>', "", main, flags=_re.S)
+        main, n = _re.subn(r'<div class="meta">상황별 가이드 · (.*?)</div>', lambda m: f'<div class="meta">감수: {e(REVIEWER)} · 감수일: {GUIDE_REVIEWED}<br>{m.group(1)}</div>', main)
+        assert n == 1, src
     scripts = _re.findall(r"<script>(.*?)</script>", h, _re.S)
     js = "\n".join(scripts)
     # drug.html 은 제목 줄(crumb)을 스스로 다시 그림 → 램플릿 식으로
@@ -737,7 +740,7 @@ signal_page = f"""
 <div class="box warn"><b>얼굴 한쪽 처짐, 한쪽 팔다리 힘 빠짐, 말이 어눌함</b> 가운데 하나라도 갑자기 생기면 기다리지 말고 <b>바로 119</b>에 전화하세요. 증상이 좋아져도 가야 해요. 뇌졸중은 몇 시간 안에 치료를 받아야 결과가 좋아요.</div>
 <nav class="signav" aria-label="증상 고르기">{"".join(f'<a href="#{s[0]}">{s[1]}</a>' for s in SIG)}</nav>
 {"".join(_sig(*s) for s in SIG)}
-<div class="box src">이 표는 일반적인 기준이며 진단이 아니에요. 헷갈리면 한 단계 위로 보세요. 상담은 119(응급), 보건복지상담센터 129에서도 받을 수 있어요. · 감수: {e(REVIEWER)}</div>
+<div class="box src">이 표는 일반적인 기준이며 진단이 아니에요. 헷갈리면 한 단계 위로 보세요. 상담은 119(응급), 보건복지상담센터 129에서도 받을 수 있어요. · 감수: {e(REVIEWER)} · 감수일: {GUIDE_REVIEWED}</div>
 <style>
 .signav{{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}}.signav a{{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border:1px solid var(--ink);text-decoration:none;font-size:1.05rem}}.signav a:hover{{background:var(--accent-soft)}}
 .sig{{border-top:1px solid var(--ink);margin-top:40px;padding-top:8px;scroll-margin-top:90px}}
@@ -926,7 +929,7 @@ share = f"""
 <p class="kicker"><span class="en">Resources</span><span class="ko">나누기 · 자료실</span></p>
 <h1>진료실 밖에서 꼭 필요한 자료</h1>
 <p class="lead">진단을 받은 뒤 환자와 가족이 실제로 알아보게 되는 제도를 쉬운 말로 정리했어요. 금액과 기준은 자주 바뀌니, 신청 전에 아래 기관에서 꼭 다시 확인하세요.</p>
-<p class="meta">2026년 12월 20일 기준 · 감수 전 초안 · 정리 {e(REVIEWER)}</p>
+<p class="meta">2026년 12월 20일 기준 · 감수: {e(REVIEWER)} · 감수일: {GUIDE_REVIEWED}</p>
 </header>
 
 <nav class="toc" aria-label="자료 차례"><ol>
