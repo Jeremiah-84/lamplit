@@ -119,14 +119,14 @@
     };
     if (document.readyState === 'complete') startLoops(); else addEventListener('load', startLoops);
   }
-  // 펜라이트: 그림이 거의 다 보이면 버튼이 눌리고(딸깍) 불이 켜진다. 화면에서 완전히 벗어나면 다시 꺼 둔다.
+  // 펜라이트: 그림이 거의 다 보이면 버튼이 눌리고(딸깍) 불이 켜진다. 한 번 켜지면 그대로 둔다.
   document.querySelectorAll('[data-pen]').forEach(function (pen) {
     if (!('IntersectionObserver' in window)) { pen.classList.add('is-on'); return; }
-    var timer = 0, on = function () { pen.classList.add('is-on'); };
-    new IntersectionObserver(function (es) {
+    var timer = 0, on = function () { pen.classList.add('is-on'); penIo.disconnect(); };
+    var penIo = new IntersectionObserver(function (es) {
       var en = es[es.length - 1];
       if (en.intersectionRatio >= .7) {
-        if (timer || pen.classList.contains('is-on')) return;
+        if (timer) return;
         timer = setTimeout(function () {
           if (calm) { on(); return; }
           pen.classList.add('is-press');
@@ -134,9 +134,10 @@
         }, 500);
       } else if (!en.isIntersecting) {
         clearTimeout(timer); timer = 0;
-        pen.classList.remove('is-press', 'is-on');
+        pen.classList.remove('is-press');
       }
-    }, { threshold: [0, .7] }).observe(pen);
+    }, { threshold: [0, .7] });
+    penIo.observe(pen);
   });
   var reveals = document.querySelectorAll('[data-reveal]');
   if (!calm && 'IntersectionObserver' in window) {
