@@ -8,13 +8,14 @@ SKIP_DIRS = ("tools/", "worker/", "pro/account/", "pro/admin/", "pro/login/",
              "pro/lounge/", "pro/cut/", "pro/criteria/", ".git/")
 
 def brand_tags():
-    """사이트 아이콘과 링크 미리보기 그림 (원본: tools/brand/*.html 을 1200x630, 512x512 로 찍은 것).
+    """링크 미리보기 그림 (원본: tools/brand/og.html 을 1200x630 으로 찍은 것)과 사이트 아이콘(favicon.ico 가 있을 때만).
     카카오톡이 옛 그림을 기억하므로 그림이 바뀌면 주소(?v=)도 바뀝니다."""
     v = hashlib.md5(open(os.path.join(ROOT, "assets", "og.jpg"), "rb").read()).hexdigest()[:8]
-    return "\n".join([
+    icons = [
         '<link rel="icon" href="/favicon.ico" sizes="48x48">',
         '<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">',
-        '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">',
+        '<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">'] if os.path.exists(os.path.join(ROOT, "favicon.ico")) else []
+    return "\n".join(icons + [
         f'<meta property="og:image" content="{SITE}/assets/og.jpg?v={v}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
@@ -23,7 +24,7 @@ def brand_tags():
 
 def add_brand(src):
     """</title> 바로 뒤에 넣음. 이미 있으면 새 것으로 바꿈"""
-    src = re.sub(r'\n<link rel="icon" href="/favicon.ico".*?<meta name="twitter:card"[^>]*>', "", src, flags=re.S)
+    src = re.sub(r'\n(?:<link rel="icon" href="/favicon.ico"|<meta property="og:image" )[^\0]*?<meta name="twitter:card"[^>]*>', "", src, flags=re.S)
     return src.replace("</title>", "</title>\n" + brand_tags(), 1)
 
 def brand_all():
