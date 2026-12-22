@@ -6,6 +6,7 @@
 - 설명 카드 목록은 tools/cards.json. 카드 본문은 cards/<slug>/body.html 이 있으면 그것을 넣고,
   없으면 '감수 중' 자리를 보여 준다. (본문은 감수 뒤에 body.html 로만 넣으면 됨)
 """
+import hashlib
 import html
 import json
 import os
@@ -44,6 +45,12 @@ def e(s):
     return html.escape(s, quote=True)
 
 
+def asset_v(name):
+    """공용 CSS·JS가 바뀌면 주소도 바뀌게 해, 브라우저가 옛 파일을 새 페이지에 섞어 쓰지 않게 한다."""
+    with open(os.path.join(ROOT, "assets", name), "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
+
 def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, home=False):
     depth = path.count("/") + 1 if path else 0
     base = "../" * depth
@@ -67,7 +74,7 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
 <meta name="description" content="{e(d)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Gowun+Batang:wght@400;700&display=swap">
-<link rel="stylesheet" href="{base}assets/site.css">
+<link rel="stylesheet" href="{base}assets/site.css?v={asset_v('site.css')}">
 <script>document.documentElement.classList.add('js');try{{var s=localStorage.getItem('lamplit.size');if(s)document.documentElement.setAttribute('data-size',s)}}catch(e){{}}</script>
 {extra_head}</head>
 <body>
@@ -85,7 +92,7 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
 이 사이트의 정보는 일반적인 안내이며 진료를 대신하지 않습니다. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요.<br>
 운영: 노트랩(NoteLab) · 감수: {e(REVIEWER)}
 </div></footer>
-{cj}<script src="{base}assets/site.js"></script>
+{cj}<script src="{base}assets/site.js?v={asset_v('site.js')}"></script>
 <script defer src="/assets/cfa.js"></script>
 </body>
 </html>
@@ -1060,6 +1067,7 @@ privacy = f"""
 <p>편하게 쓰도록 아래 내용을 <b>여러분의 브라우저 안</b>(로컬 저장소)에만 적어 둡니다. 운영자 서버로 보내지 않으며, 운영자는 볼 수 없습니다.</p>
 <ul class="steps">
 <li><b>글씨 크기</b> — 오른쪽 위 가가 버튼으로 고른 크기</li>
+<li><b>첫 화면 그림의 멈춤·재생</b> — 버튼으로 고른 상태</li>
 <li><b>가족 약 지갑에 적은 내용</b> — 사람 이름(예: 어머니), 약 이름·성분, 먹는 때, 메모. 약 이름 자료와 겹치는 약 확인 자료는 GitHub Pages에서 받아 와 <b>기기 안에서</b> 비교하며, 적은 내용을 밖으로 보내지 않습니다.</li>
 <li><b>AI 배우기의 ‘해 봤어요’ 표시</b> — 어느 장까지 했는지</li>
 </ul>
