@@ -33,7 +33,7 @@ SECTIONS = ("med", "ai", "stock")
 # 인사·부고 같은 알림과, 투자 권유로 읽힐 수 있는 제목은 뺀다.
 DROP = re.compile(r"부고|\[인사\]|\[동정\]|\[모집\]|\[포토\]|\[광고\]|추천주|급등주|리딩방|무료 ?추천|매수 ?추천|(?:선임|취임|위촉|임명)$")
 # 증시 칸에서는 종목을 사고팔라는 뜻으로 읽힐 제목도 뺀다.
-DROP_STOCK = re.compile(r"목표주?가|(?:매수|매도) ?신호|MK시그널|증권가 콜|주식 초고수|마켓라이브|["”]-\S+$")
+DROP_STOCK = re.compile(r"목표주?가|(?:매수|매도) ?신호|MK시그널|증권가 콜|주식 초고수|마켓라이브|[\"”]-\S+$")
 AI = re.compile(r"인공지능|생성형|챗GPT|챗봇|딥러닝|머신러닝|(?<![A-Za-z])(?:AI|LLM|GPT|ChatGPT|Claude|Gemini)(?![A-Za-z])"
                 r"|artificial intelligence|machine learning|deep learning|large language model", re.I)
 

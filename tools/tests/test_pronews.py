@@ -45,7 +45,7 @@ class T(unittest.TestCase):
             p.parse_feed(b'<!DOCTYPE r [<!ENTITY a "b">]><rss/>', MED, NOW)
 
     def test_stock_drops_trade_calls(self):
-        r = p.parse_feed(rss(("삼성전자 목표가 상향", "https://a/1", "2026-12-21"), ("코스피 상승 마감", "https://a/2", "2026-12-21")),
+        r = p.parse_feed(rss(("삼성전자 목표가 상향", "https://a/1", "2026-12-21"), ("코스피 상승 마감", "https://a/2", "2026-12-21"), ('"위성통신 주목"-IBK', "https://a/3", "2026-12-21")),
                          {**MED, "section": "stock"}, NOW)
         self.assertEqual([x["u"] for x in r], ["https://a/2"])
 
