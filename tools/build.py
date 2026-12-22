@@ -170,7 +170,7 @@ home = f"""
 <li><a href="pro/"><span class="no">05</span><b>의료진</b><small>소식과 진료 도구</small></a></li>
 </ol>
 </div>
-<figure class="hero__pic" data-part><div class="hero__cover"><img src="assets/hero-cover-3.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><video class="hero__walk" muted loop playsinline preload="none" width="790" height="820" aria-hidden="true" tabindex="-1" data-walk><source data-src="assets/hero-walk.webm" type="video/webm"><source data-src="assets/hero-walk.mp4" type="video/mp4"></video><button class="hero__pause" type="button" hidden>멈춤</button></div><figcaption>표지 · AI 생성 이미지</figcaption></figure>
+<figure class="hero__pic" data-part><div class="hero__cover"><img src="assets/hero-cover-3.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><video class="loopvid hero__walk" muted loop playsinline preload="none" width="790" height="820" aria-hidden="true" tabindex="-1" data-loop><source data-src="assets/hero-walk.webm" type="video/webm"><source data-src="assets/hero-walk.mp4" type="video/mp4"></video><button class="hero__pause" type="button" title="이 페이지의 움직이는 그림 멈춤·재생" hidden>멈춤</button></div><figcaption>표지 · AI 생성 이미지</figcaption></figure>
 </div>
 </section>
 
@@ -208,7 +208,7 @@ home = f"""
 <div class="wrap">
 {kicker(3, "Family", "부모님과 함께")}
 <div class="split">
-<figure class="split__pic" data-reveal="up"><img src="assets/pill-organizer-2.webp" alt="저녁 햇살이 드는 나무 식탁 위 월요일부터 일요일까지 칸이 나뉜 약통, 찻잔과 안경, ‘약 챙겨드세요!’ 쪽지" width="1152" height="864" loading="lazy"><figcaption>요일별 약통 · AI 생성 이미지</figcaption></figure>
+<figure class="split__pic" data-reveal="up"><div class="split__cover"><img src="assets/pill-organizer-2.webp" alt="저녁 햇살이 드는 나무 식탁 위 월요일부터 일요일까지 칸이 나뉜 약통, 찻잔과 안경, ‘약 챙겨드세요!’ 쪽지" width="1152" height="864" loading="lazy"><video class="loopvid steam" muted loop playsinline preload="none" width="224" height="320" aria-hidden="true" tabindex="-1" data-loop><source data-src="assets/tea-steam.webm" type="video/webm"><source data-src="assets/tea-steam.mp4" type="video/mp4"></video></div><figcaption>요일별 약통 · AI 생성 이미지</figcaption></figure>
 <div class="prose">
 <h2>부모님 휴대폰에 램플릿 넣어 드리기</h2>
 <p class="first">부모님 휴대폰에서 <b>네이버</b>를 열고 <b>“램플릿”</b>을 검색해 들어온 뒤,</p>
