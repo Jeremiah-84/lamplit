@@ -1,0 +1,32 @@
+# 의료진 소식 모으기. 결과는 main 이 아니라 news-data 브랜치에 파일 하나(news.json)로만 둔다
+# (main 기록이 자동 커밋으로 쌓이지 않게, 매번 커밋 하나로 덮어씀).
+name: 의료진 소식 모으기
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "23 */3 * * *"   # 3시간마다
+  push:
+    branches: [main]
+    paths: ["tools/pronews.py", "tools/pronews_feeds.json", ".github/workflows/pronews.yml"]
+permissions:
+  contents: write
+concurrency: pronews
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tools/tests
+      - name: 지난 자료 받기 (처음에는 없음)
+        run: |
+          if git fetch --depth 1 origin news-data; then git show FETCH_HEAD:news.json > /tmp/prev.json || rm -f /tmp/prev.json; fi
+      - run: mkdir /tmp/out && python3 tools/pronews.py /tmp/out/news.json /tmp/prev.json
+      - name: news-data 브랜치에 올리기
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan news-data-new
+          git rm -rfq --cached . && git clean -fdxq
+          cp /tmp/out/news.json news.json
+          git add news.json && git commit -qm "의료진 소식 갱신"
+          git push -f origin HEAD:news-data

@@ -1,3 +1,4 @@
 .taste-skill/*
 !.taste-skill/copy.md
 !.taste-skill/waivers.json
+__pycache__/

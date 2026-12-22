@@ -167,7 +167,7 @@ home = f"""
 <li><a href="my/"><span class="no">02</span><b>내 약</b><small>내 약과 부모님 약 목록</small></a></li>
 <li><a href="share/"><span class="no">03</span><b>나누기</b><small>장기요양보험 · 치매 지원 · 산정특례 자료</small></a></li>
 <li><a href="ai/"><span class="no">04</span><b>AI 배우기</b><small>처음 쓰는 분도 하루 한 장씩</small></a></li>
-<li><a href="pro/"><span class="no">05</span><b>의료진</b><small>처방 화면 옆 도구</small></a></li>
+<li><a href="pro/"><span class="no">05</span><b>의료진</b><small>소식과 진료 도구</small></a></li>
 </ol>
 </div>
 <figure class="hero__pic" data-part><img src="assets/hero-cover-2.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><figcaption>표지 · AI 생성 이미지</figcaption></figure>
@@ -275,7 +275,7 @@ home = f"""
 <div class="split">
 <div>
 <h2>의료진이신가요?</h2>
-<p>처방 화면 옆에서 쓰는 약 부작용 확장프로그램, 급여체크, 진료실 모니터로 보여 주는 설명 카드를 따로 모아 두었습니다.</p>
+<p>처방 화면 옆에서 쓰는 약 부작용 확장프로그램, 급여체크, 의료계·AI·증시 소식을 따로 모아 두었습니다.</p>
 <p class="actions"><a class="btn" href="pro/">의료진 영역으로</a></p>
 </div>
 <figure class="split__pic" data-reveal="up"><img src="assets/penlight.webp" alt="불빛을 비추는 신경과 진찰용 흰색 펜라이트" width="1117" height="750" loading="lazy"><figcaption>펜라이트 · AI 생성 이미지</figcaption></figure>
@@ -967,12 +967,19 @@ page("share", "나누기 · 자료실", share, cur="share", desc="장기요양�
 
 
 # ---------- 의료진 ----------
+_FEEDS = json.load(open(os.path.join(ROOT, "tools", "pronews_feeds.json"), encoding="utf-8"))
+PRONEWS = "https://raw.githubusercontent.com/Jeremiah-84/lamplit/news-data/news.json"  # .github/workflows/pronews.yml 이 3시간마다 갱신
 PRO_API = "https://lamplit-pro.kyoungwookim84.workers.dev"  # worker/ 배포 주소
 pro = f"""
 <div class="pro-area" style="padding-top:12px">
 <h1>의료진 영역</h1>
-<p class="lead">진료 중 쓰는 도구입니다. 처방 화면 옆에서 빠르게, 근거는 식약처·심평원 원문으로.</p>
+<p class="lead">의료계와 AI, 증시 소식을 한눈에 보고, 진료 중 쓰는 도구를 엽니다.</p>
 </div>
+<section class="pnhome">
+<div class="pnhead"><h2>오늘의 소식</h2><span id="pnmeta" class="nmeta"></span><a href="news/">모두 보기</a></div>
+<div id="pronews" data-mode="home" data-src="{PRONEWS}"><p class="nmeta">소식을 불러오는 중이에요…</p></div>
+</section>
+<script src="../assets/pronews.js" defer></script>
 <div id="proapp" class="prohome" data-view="home" data-api="{e(PRO_API)}" data-base="../"><p class="small"><a href="login/">의료진 로그인 · 가입 신청</a></p></div>
 <script src="../assets/pro.js" defer></script>
 <h2>AI 배우기</h2>
@@ -991,12 +998,40 @@ pro = f"""
 """
 page("pro", "의료진", pro, cur="pro", extra_head='<link rel="stylesheet" href="../assets/pro.css">\n')
 
-# 의료진 공간 (로그인 필요). 글은 저장소가 아니라 서버(worker/, Cloudflare D1)에만 있다.
+# 의료진 소식 (로그인 없이 공개). 제목·출처·날짜만 보여 주고 원문으로 연결한다.
+pronews = f"""
+<div class="pro-area" style="padding-top:12px">
+<p class="small"><a href="../">← 의료진 영역</a></p>
+<h1>의료진 소식</h1>
+<p class="lead">의료계, AI, 증시 소식을 3시간마다 모읍니다. 제목을 누르면 원문이 열려요.</p>
+</div>
+<div class="pillopt" role="group" aria-label="분야">
+<button type="button" class="pchip" data-sec="med" aria-pressed="true">의료계</button>
+<button type="button" class="pchip" data-sec="ai" aria-pressed="false">AI</button>
+<button type="button" class="pchip" data-sec="stock" aria-pressed="false">증시</button>
+</div>
+<div class="newsbar"><input id="pnq" type="search" placeholder="제목이나 언론사로 찾기" aria-label="소식 안에서 찾기"><span id="pnmeta" class="nmeta"></span></div>
+<p id="pnstock" class="nmeta" hidden>언론사 기사 제목을 모은 것이며, 투자 권유가 아닙니다.</p>
+<div id="pronews" data-mode="full" data-src="{PRONEWS}"><p class="nmeta">소식을 불러오는 중이에요…</p></div>
+<p class="nmeta" style="margin-top:24px">기사의 저작권과 책임은 각 언론사·기관에 있습니다. 출처: {", ".join(f["name"] for f in _FEEDS)}</p>
+<script src="../../assets/pronews.js" defer></script>
+{ad_slot()}
+"""
+page("pro/news", "의료진 소식", pronews, cur="pro", desc="의료계와 AI, 증시 소식을 제목만 모아 원문으로 연결합니다.",
+     extra_head='<link rel="stylesheet" href="../../assets/pro.css">\n')
+
+# 예전 라운지·삭감 사례 주소 (2026-12-22 없앰) → 소식으로
+for _k in ("lounge", "cut"):
+    os.makedirs(os.path.join(ROOT, "pro", _k), exist_ok=True)
+    with open(os.path.join(ROOT, "pro", _k, "index.html"), "w", encoding="utf-8") as _f:
+        _f.write('<!DOCTYPE html>\n<html lang="ko"><head><meta charset="utf-8"><title>의료진 소식 | 램플릿</title>'
+                 '<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=../news/">'
+                 '</head><body><p><a href="../news/">의료진 소식으로 옮겼습니다</a></p></body></html>\n')
+
+# 로그인이 필요한 페이지 (서버: worker/)
 _PRO_HEAD = '<meta name="robots" content="noindex,nofollow">\n<link rel="stylesheet" href="../../assets/pro.css">\n'
 for _k, _t, _lead in [
-    ("login", "의료진 로그인", "의료진 라운지와 삭감 사례 모음은 면허 확인을 거친 의사만 볼 수 있어요."),
-    ("lounge", "의료진 라운지", "진료 팁, 처방 경험, 궁금한 점을 의사끼리 나눠요. 환자를 알아볼 수 있는 정보는 적지 마세요."),
-    ("cut", "삭감 사례 모음", "어떤 상황에서 무슨 사유로 삭감됐는지, 어떻게 피했는지 함께 모아요."),
+    ("login", "의료진 로그인", "급여체크 등 진료 도구는 면허 확인을 거친 의사만 쓸 수 있어요. 소식은 로그인 없이 볼 수 있어요."),
     ("admin", "가입 승인", "가입 신청을 확인하고 승인하거나 반려합니다."),
     ("account", "내 정보", "비밀번호를 바꾸거나 탈퇴할 수 있어요."),
 ]:
@@ -1033,7 +1068,7 @@ privacy = f"""
 <h2>3. 페이지를 여는 과정에서 다른 회사로 가는 정보</h2>
 <p>인터넷 페이지를 열면 기기의 IP 주소와 브라우저 종류가 그 파일을 보내 주는 곳에 자동으로 전달됩니다. 램플릿은 아래 서비스를 쓰며, 그 기록은 각 회사의 방침에 따라 처리됩니다. 운영자는 이 기록을 받지 않습니다.</p>
 <ul class="steps">
-<li><b>GitHub Pages</b> — 사이트 파일과 약 자료(jeremiah-84.github.io)를 보내 주는 곳</li>
+<li><b>GitHub</b> — 사이트 파일과 약 자료(jeremiah-84.github.io), 의료진 소식 목록(raw.githubusercontent.com)을 보내 주는 곳</li>
 <li><b>Google Fonts</b> — 제목 글꼴</li>
 <li><b>위키백과</b> — 약 이야기에서 약을 눌러 관련 그림·영상 목록을 볼 때</li>
 </ul>
@@ -1048,11 +1083,11 @@ privacy = f"""
 <h2>8. 상담·질문</h2>
 <p>램플릿은 개별 건강 상담이나 질문을 받지 않습니다. 내 몸에 대한 판단은 진료실에서 의사와 함께 하세요. 이 방침이나 사이트 내용의 오류에 관한 문의는 <a href="mailto:neuro.md.kr@gmail.com">neuro.md.kr@gmail.com</a>로 보내 주세요. 보내 주신 메일은 답장과 오류 수정에만 쓰고, 처리가 끝나면 지웁니다.</p>
 <h2 id="pro">9. 의료진 공간 (의사 회원)</h2>
-<p>의료진 라운지와 삭감 사례 모음은 의사 면허가 있는 분만 가입 신청 뒤 운영자 승인을 거쳐 씁니다.</p>
+<p>급여체크 등 의료진 도구는 의사 면허가 있는 분만 가입 신청 뒤 운영자 승인을 거쳐 씁니다.</p>
 <ul class="steps">
-<li><b>받는 정보</b> — 이메일(로그인 아이디), 비밀번호(복원할 수 없는 형태로 바꿔 저장), 이름, 의사 면허번호, 근무 기관, 진료과(선택), 활동 이름, 쓴 글·댓글. 면허증 사진은 받지 않습니다.</li>
-<li><b>쓰는 곳</b> — 의사인지 확인(근무 기관 홈페이지·전화로 이름과 진료과 확인), 로그인 유지, 게시판 운영. 다른 회원에게는 활동 이름과 진료과만 보이고, 이름·면허번호·근무 기관·이메일은 운영자만 봅니다. 광고나 마케팅에 쓰지 않고 다른 곳에 주지 않습니다.</li>
-<li><b>보관 기간</b> — 탈퇴하면 이메일·이름·면허번호·근무 기관·진료과를 바로 지우고, 글과 댓글은 ‘탈퇴한 회원’ 이름으로 남습니다. 승인되지 않은 신청과 반려된 신청은 30일 뒤 자동으로 지웁니다. 로그인 실패 기록(이메일·IP)은 15분 뒤 지웁니다.</li>
+<li><b>받는 정보</b> — 이메일(로그인 아이디), 비밀번호(복원할 수 없는 형태로 바꿔 저장), 이름, 의사 면허번호, 근무 기관, 진료과(선택), 화면에 보일 이름. 면허증 사진은 받지 않습니다.</li>
+<li><b>쓰는 곳</b> — 의사인지 확인(근무 기관 홈페이지·전화로 이름과 진료과 확인), 로그인 유지. 받은 정보는 운영자만 봅니다. 광고나 마케팅에 쓰지 않고 다른 곳에 주지 않습니다.</li>
+<li><b>보관 기간</b> — 탈퇴하면 이메일·이름·면허번호·근무 기관·진료과를 바로 지우고, 없어진 라운지·삭감 사례 게시판에 쓴 글이 있으면 이름 없이 서버에만 남습니다. 승인되지 않은 신청과 반려된 신청은 30일 뒤 자동으로 지웁니다. 로그인 실패 기록(이메일·IP)은 15분 뒤 지웁니다.</li>
 <li><b>저장하는 곳(처리 위탁)</b> — Cloudflare, Inc.의 Workers·D1(서버와 데이터베이스), Resend(미국, 비밀번호 재설정 메일 발송 — 받는 이메일 주소와 메일 내용만 전달). 데이터는 해외(Cloudflare 데이터센터)에 저장될 수 있습니다. 로그인 상태는 브라우저 로컬 저장소에 무작위 열쇠 하나로만 남기며 쿠키는 쓰지 않습니다.</li>
 <li><b>내 정보 보기·고치기·지우기</b> — 로그인 후 ‘내 정보’에서 비밀번호를 바꾸거나 탈퇴할 수 있고, 비밀번호를 잊으면 로그인 화면의 ‘비밀번호를 잊었어요’로 가입 이메일에 재설정 링크(30분 유효)를 받을 수 있습니다. 그 밖의 요청은 <a href="../about/#report">운영자에게 알려</a> 주세요.</li>
 </ul>

@@ -5,7 +5,7 @@ import html, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://lamplit.kr"
 SKIP_DIRS = ("tools/", "worker/", "pro/account/", "pro/admin/", "pro/login/",
-             "pro/lounge/", "pro/cut/", ".git/")
+             "pro/lounge/", "pro/cut/", "pro/criteria/", ".git/")
 
 def pages():
     for d, _, files in os.walk(ROOT):
