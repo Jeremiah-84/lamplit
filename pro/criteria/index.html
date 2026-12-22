@@ -75,13 +75,21 @@ footer.src a{color:var(--accent)}
 .qbox summary::before{content:"▸";display:inline-block;transition:transform .15s}
 .qbox[open] summary::before{transform:rotate(90deg)}
 .qbox .row{margin-top:8px}
-.ai{border-color:var(--line);background:var(--paper)}
-.ai>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.ai{border-color:var(--accent);background:var(--paper)}
+#ai{padding:0;gap:0} /* body.web .card 여백보다 우선: 상자 끝까지 눌리게 */
+/* 접힌 상태에서도 누르는 버튼으로 보이게: 상자 전체를 파란 버튼으로, 오른쪽에 「판정 시작」 */
+.ai>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;padding:16px 18px;background:var(--accent);color:#fff;user-select:none;transition:background .15s}
 .ai>summary::-webkit-details-marker{display:none}
-.ai>summary b{font-family:var(--f-head);font-weight:600;font-size:1.05rem}
-.ai>summary::before{content:"▸";color:var(--accent);transition:transform .15s}
-.ai[open]>summary::before{transform:rotate(90deg)}
-.aibody{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.ai>summary:hover{background:#174d6d}
+.ai>summary:active{background:#123e58}
+.ai>summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.ai>summary .t{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.ai>summary b{font-family:var(--f-head);font-weight:600;font-size:1.15rem}
+.ai>summary .hint{color:#fff}
+.ai>summary .cta{grid-column:2;grid-row:1/span 2;background:#fff;color:var(--accent);font-weight:700;font-size:.95rem;padding:10px 16px;white-space:nowrap}
+.ai>summary .cta::after{content:"판정 시작 →"}
+.ai[open]>summary .cta::after{content:"접기 ▴"}
+.aibody{display:flex;flex-direction:column;gap:10px;padding:16px 18px}
 .aibody label.f{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:600;color:var(--ink)}
 .aibody input:not([type=checkbox]),.aibody textarea,.aibody select{font:inherit;font-size:.92rem;padding:9px 11px;border:1px solid var(--line2);border-radius:0;background:#fff;color:var(--ink);width:100%}
 .aibody input:not([type=checkbox]):focus,.aibody textarea:focus,.aibody select:focus{outline:2px solid var(--accent);outline-offset:1px}
@@ -147,6 +155,8 @@ body.web .lp-foot{display:block;border-top:1px solid var(--line);margin-top:56px
   .brand-en{display:block;margin-top:2px}
   body.web .card{padding:16px}
   .aibody .row3{grid-template-columns:1fr}
+  .ai>summary{grid-template-columns:1fr}
+  .ai>summary .cta{grid-column:1;grid-row:auto;order:3;text-align:center;margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 [hidden]{display:none!important}
@@ -176,7 +186,7 @@ body.web .lp-foot{display:block;border-top:1px solid var(--line);margin-top:56px
 </section>
 
 <details class="card ai" id="ai">
-  <summary><b>AI 삭감 위험 판정</b> <span class="badge b-rev">참고용</span> <span class="hint">환자 상태를 넣으면 고른 기준 원문으로 급여 인정 가능성을 가늠합니다</span></summary>
+  <summary><span class="t"><b>AI 삭감 위험 판정</b> <span class="badge b-rev">참고용</span></span> <span class="cta" aria-hidden="true"></span> <span class="hint">환자 상태를 넣으면 고른 기준 원문으로 급여 인정 가능성을 가늠합니다</span></summary>
   <div class="aibody">
     <div class="hint" id="aiSelHint">판정에 쓸 기준 (최대 5개): 아래 검색 결과를 펼쳐 「AI 판정에 쓰기」를 누르세요. 고르지 않으면 검색 결과 위쪽 3건을 씁니다.</div>
     <ul id="aiSel"></ul>
