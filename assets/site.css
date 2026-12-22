@@ -379,3 +379,13 @@ ol.bres li{display:block}
 /* 표지 제목 강조: 얇은 명조(중간 굵기) + 글자 아래쪽에 걸치는 옅은 밑줄 띠 */
 .hero h1 .hero__main{font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:500}
 .hero__mark{background:linear-gradient(rgba(35,32,28,.15),rgba(35,32,28,.15)) 0 1.1em/100% .33em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* 의료진 칸 펜라이트: 꺼진 그림을 켜진 그림 위에 겹쳐 두고, 화면에 들어오면 버튼이 눌리고 불이 켜진다 (site.js data-pen) */
+.pen .pen__off,.pen .pen__press{position:absolute;opacity:0;pointer-events:none;box-shadow:none}
+.pen .pen__off{inset:0;width:100%;height:100%}
+.pen .pen__press{left:83.259%;top:16%;width:12.534%;height:18.667%}
+.js .pen .pen__off{opacity:1}
+.js .pen.is-press .pen__press{opacity:1}
+.js .pen.is-on .pen__press{opacity:0}
+.js .pen.is-on .pen__off{opacity:0;animation:pen-on .28s linear}
+@keyframes pen-on{0%{opacity:1}18%{opacity:.08}42%{opacity:.5}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.js .pen.is-on .pen__off{animation:none;transition:opacity .3s}}

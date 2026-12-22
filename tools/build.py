@@ -285,7 +285,7 @@ home = f"""
 <p>처방 화면 옆에서 쓰는 약 부작용 확장프로그램, 급여체크, 의료계·AI·증시 소식을 따로 모아 두었습니다.</p>
 <p class="actions"><a class="btn" href="pro/">의료진 영역으로</a></p>
 </div>
-<figure class="split__pic" data-reveal="up"><img src="assets/penlight.webp" alt="불빛을 비추는 신경과 진찰용 흰색 펜라이트" width="1117" height="750" loading="lazy"><figcaption>펜라이트 · AI 생성 이미지</figcaption></figure>
+<figure class="split__pic" data-reveal="up"><div class="split__cover pen" data-pen><img src="assets/penlight.webp" alt="불빛을 비추는 신경과 진찰용 흰색 펜라이트" width="1117" height="750" loading="lazy"><img class="pen__off" src="assets/penlight-off.webp" alt="" width="1117" height="750" loading="lazy"><img class="pen__press" src="assets/penlight-press.webp" alt="" width="140" height="140" loading="lazy"></div><figcaption>펜라이트 · AI 생성 이미지</figcaption></figure>
 </div>
 </div>
 </section>
