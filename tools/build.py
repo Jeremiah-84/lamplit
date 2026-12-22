@@ -170,7 +170,7 @@ home = f"""
 <li><a href="pro/"><span class="no">05</span><b>의료진</b><small>소식과 진료 도구</small></a></li>
 </ol>
 </div>
-<figure class="hero__pic" data-part><div class="hero__cover"><img src="assets/hero-cover-2.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><video class="hero__walk" muted loop playsinline preload="none" width="790" height="820" aria-hidden="true" tabindex="-1" data-walk><source data-src="assets/hero-walk.webm" type="video/webm"><source data-src="assets/hero-walk.mp4" type="video/mp4"></video><button class="hero__pause" type="button" hidden>멈춤</button></div><figcaption>표지 · AI 생성 이미지</figcaption></figure>
+<figure class="hero__pic" data-part><div class="hero__cover"><img src="assets/hero-cover-3.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><video class="hero__walk" muted loop playsinline preload="none" width="790" height="820" aria-hidden="true" tabindex="-1" data-walk><source data-src="assets/hero-walk.webm" type="video/webm"><source data-src="assets/hero-walk.mp4" type="video/mp4"></video><button class="hero__pause" type="button" hidden>멈춤</button></div><figcaption>표지 · AI 생성 이미지</figcaption></figure>
 </div>
 </section>
 
