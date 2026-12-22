@@ -44,12 +44,29 @@ class T(unittest.TestCase):
         with self.assertRaises(ValueError):
             p.parse_feed(b'<!DOCTYPE r [<!ENTITY a "b">]><rss/>', MED, NOW)
 
-    def test_merge(self):
-        x = lambda t, u, d: {"s": "med", "t": t, "u": u, "src": "가", "d": d}
-        r = p.merge([x("새 글", "u1", "2026-12-21T10:00+09:00")],
-                    [x("새 글!", "u2", "2026-12-20T10:00+09:00"), x("옛 글", "u3", "2026-10-01T10:00+09:00"),
-                     x("지난 글", "u4", "2026-12-19T10:00+09:00")], NOW)
-        self.assertEqual([i["u"] for i in r], ["u1", "u4"])
+    def test_stock_drops_trade_calls(self):
+        r = p.parse_feed(rss(("삼성전자 목표가 상향", "https://a/1", "2026-12-21"), ("코스피 상승 마감", "https://a/2", "2026-12-21"), ('"위성통신 주목"-IBK', "https://a/3", "2026-12-21")),
+                         {**MED, "section": "stock"}, NOW)
+        self.assertEqual([x["u"] for x in r], ["https://a/2"])
+
+    def test_select(self):
+        def x(t, u, src, d="2026-12-21T10:00+09:00", **k):
+            return {"s": "med", "t": t, "u": u, "src": src, "d": d, **k}
+        filler = [x(w, f"f{i}", "다") for i, w in enumerate(["독감 유행", "전공의 모집", "간호법 시행", "치매 국가책임"])]
+        r = p.select([x("미세먼지 예보로 응급의료비 1000억 절감", "u1", "가"), x("미세먼지 예보 효과, 응급의료비 1000억 줄여", "u2", "나"),
+                      x("병원 당직 휴식 실태", "u3", "가"), x("병원 당직 휴식 실태", "u3", "가", hot=6),
+                      x("오래된 인기 글", "u4", "가", "2026-12-10T10:00+09:00", hot=6)] + filler, NOW)
+        u = [i["u"] for i in r]
+        self.assertEqual(set(u[:2]) - {"u1", "u2", "u3"}, set())   # 화제 두 건이 맨 앞
+        self.assertEqual(sum(i["n"] == 2 for i in r), 1)            # 같은 소식은 하나로
+        self.assertEqual(len({"u1", "u2"} & set(u)), 1)
+        self.assertNotIn("u4", u)
+        self.assertEqual(u.count("u3"), 1)
+
+    def test_one_source_cannot_fill(self):
+        pool = [{"s": "med", "t": f"{w} 소식", "u": w, "src": "가", "d": "2026-12-21T10:00+09:00", "hot": 3}
+                for w in "감기 두통 수면 치매 간염 당뇨 비만 골절 천식 중풍".split()]
+        self.assertEqual(len(p.select(pool, NOW)), p.MAX_PER_SOURCE)
 
 
 if __name__ == "__main__":

@@ -63,3 +63,4 @@ ol.nlist.pn a:hover{text-decoration:underline}
 ol.nlist.pn a:visited{color:var(--quiet)}
 .pncols ol.nlist.pn li{grid-template-columns:2.8rem minmax(0,1fr)}
 @media (max-width:860px){.pncols{grid-template-columns:1fr;gap:24px}}
+ol.nlist.pn small b{display:inline;font:inherit;font-weight:600;color:var(--pro)}
