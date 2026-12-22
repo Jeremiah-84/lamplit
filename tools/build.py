@@ -258,7 +258,7 @@ home = f"""
 <div class="split">
 <div>
 <h2>의료진이신가요?</h2>
-<p>처방 화면 옆에서 쓰는 약 부작용 확장프로그램, 급여체크, 의료계·의료 AI·증시 소식을 따로 모아 두었습니다.</p>
+<p>처방 화면 옆에서 쓰는 약 부작용 확장프로그램, 급여체크, 의료계·AI·증시 소식을 따로 모아 두었습니다.</p>
 <p class="actions"><a class="btn" href="pro/">의료진 영역으로</a></p>
 </div>
 <figure class="split__pic" data-reveal="up"><img src="assets/penlight.webp" alt="불빛을 비추는 신경과 진찰용 흰색 펜라이트" width="1117" height="750" loading="lazy"><figcaption>펜라이트 · AI 생성 이미지</figcaption></figure>
@@ -952,7 +952,7 @@ PRO_API = "https://lamplit-pro.kyoungwookim84.workers.dev"  # worker/ 배포 주
 pro = f"""
 <div class="pro-area" style="padding-top:12px">
 <h1>의료진 영역</h1>
-<p class="lead">의료계와 의료 AI, 증시 소식을 한눈에 보고, 진료 중 쓰는 도구를 엽니다.</p>
+<p class="lead">의료계와 AI, 증시 소식을 한눈에 보고, 진료 중 쓰는 도구를 엽니다.</p>
 </div>
 <section class="pnhome">
 <div class="pnhead"><h2>오늘의 소식</h2><span id="pnmeta" class="nmeta"></span><a href="news/">모두 보기</a></div>
@@ -979,11 +979,11 @@ pronews = f"""
 <div class="pro-area" style="padding-top:12px">
 <p class="small"><a href="../">← 의료진 영역</a></p>
 <h1>의료진 소식</h1>
-<p class="lead">의료계, 의료 AI, 증시 소식을 3시간마다 모읍니다. 제목을 누르면 원문이 열려요.</p>
+<p class="lead">의료계, AI, 증시 소식을 3시간마다 모읍니다. 제목을 누르면 원문이 열려요.</p>
 </div>
 <div class="pillopt" role="group" aria-label="분야">
 <button type="button" class="pchip" data-sec="med" aria-pressed="true">의료계</button>
-<button type="button" class="pchip" data-sec="ai" aria-pressed="false">의료 AI</button>
+<button type="button" class="pchip" data-sec="ai" aria-pressed="false">AI</button>
 <button type="button" class="pchip" data-sec="stock" aria-pressed="false">증시</button>
 </div>
 <div class="newsbar"><input id="pnq" type="search" placeholder="제목이나 언론사로 찾기" aria-label="소식 안에서 찾기"><span id="pnmeta" class="nmeta"></span></div>
@@ -993,7 +993,7 @@ pronews = f"""
 <script src="../../assets/pronews.js" defer></script>
 {ad_slot()}
 """
-page("pro/news", "의료진 소식", pronews, cur="pro", desc="의료계와 의료 AI, 증시 소식을 제목만 모아 원문으로 연결합니다.",
+page("pro/news", "의료진 소식", pronews, cur="pro", desc="의료계와 AI, 증시 소식을 제목만 모아 원문으로 연결합니다.",
      extra_head='<link rel="stylesheet" href="../../assets/pro.css">\n')
 
 # 예전 라운지·삭감 사례 주소 (2026-12-22 없앰) → 소식으로

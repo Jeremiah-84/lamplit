@@ -3,7 +3,7 @@
   var box = document.getElementById('pronews');
   if (!box) return;
   var HOME = box.getAttribute('data-mode') === 'home';
-  var SEC = [['med', '의료계'], ['ai', '의료 AI'], ['stock', '증시']];
+  var SEC = [['med', '의료계'], ['ai', 'AI'], ['stock', '증시']];
   var q = document.getElementById('pnq'), meta = document.getElementById('pnmeta');
   var tabs = document.querySelectorAll('[data-sec]');
   var ALL = [], cur = 'med', shown = 30;
@@ -23,7 +23,12 @@
 
   function home() {
     box.innerHTML = '<div class="pncols">' + SEC.map(function (s) {
-      var l = of(s[0]).slice(0, 5);
+      var a = of(s[0]), l = a.slice(0, 5);
+      // 한 언론사가 칸을 다 채우면, 다른 출처의 가장 새 글 하나를 마지막 줄에
+      if (l.length === 5 && l.every(function (x) { return x.src === l[0].src; })) {
+        var o = a.filter(function (x) { return x.src !== l[0].src; })[0];
+        if (o) l[4] = o;
+      }
       return '<section><h3><a href="news/#' + s[0] + '">' + s[1] + '</a></h3>' + (l.length ? rows(l) : '<p class="nmeta">새 소식이 없어요.</p>') + '</section>';
     }).join('') + '</div>';
   }
