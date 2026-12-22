@@ -266,7 +266,7 @@ def _lesson(page, x, i, rows, hub, hub_name, path, base, cur, reviewer):
 </article>
 <nav class="actions ai-nav" aria-label="앞뒤 장">{prev}{nxt}</nav>
 <div class="ai-foot">{src}
-<p class="meta">{CHECKED} 기준 · 감수 전 초안 · 정리 {e(reviewer)}. 앱 화면과 단추 이름은 바뀔 수 있어요. <a href="{base}about/#report">내용이 틀렸어요</a></p></div>
+<p class="meta">{CHECKED} 기준 · 정리 {e(reviewer)}. 앱 화면과 단추 이름은 바뀔 수 있어요. <a href="{base}about/#report">내용이 틀렸어요</a></p></div>
 """
     page(path, f'{x["t"]} | {hub_name}', body, cur=cur, desc=html.unescape(_plain(x["lead"])),
          extra_head=f'<link rel="stylesheet" href="{base}assets/ai.css">\n<script src="{base}assets/ai.js" defer></script>\n')
@@ -303,7 +303,7 @@ def build(page, reviewer):
 <p>가족이 함께 보신다면 2번 ‘카카오톡에서 바로 켜기’와 12번 ‘AI로 속이는 사람들’을 먼저 도와 드리세요.</p>
 <h2>처음 듣는 말</h2>
 <dl class="ai-words">{words}</dl>
-<p class="meta">{CHECKED} 기준 · 감수 전 초안 · 정리 {e(reviewer)}. ‘해 봤어요’ 표시는 이 휴대폰에만 남아요.</p>
+<p class="meta">{CHECKED} 기준 · 정리 {e(reviewer)}. ‘해 봤어요’ 표시는 이 휴대폰에만 남아요.</p>
 </div>
 """
     head = lambda b: f'<link rel="stylesheet" href="{b}assets/ai.css">\n<script src="{b}assets/ai.js" defer></script>\n'
@@ -321,7 +321,7 @@ def build(page, reviewer):
 <div class="ai-hub">
 <ol class="toc">{_toc(PRO, 1, "")}</ol>
 <p>AI를 처음 켜 보신다면 일반인용 <a href="../kakao/">카카오톡에서 바로 켜기</a>나 <a href="../app/">앱으로 깔아 쓰기</a>를 먼저 보세요. 환자나 보호자에게 권하실 때는 <a href="../">일반인용 12장</a>을 알려 주세요.</p>
-<p class="meta">{CHECKED} 기준 · 감수 전 초안 · 정리 {e(reviewer)}</p>
+<p class="meta">{CHECKED} 기준 · 정리 {e(reviewer)}</p>
 </div>
 """
     page("ai/pro", "의료진의 AI 첫걸음", pro, cur="pro", extra_head=head("../../"),
