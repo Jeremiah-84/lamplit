@@ -7,3 +7,5 @@
 - 카드 본문: 감수가 끝난 카드는 `cards/<slug>/body.html`에 본문 HTML을 넣고 다시 빌드하면 '감수 중' 자리가 본문으로 바뀝니다. (`cards.json`에 `"reviewed": "2027-01-05"`처럼 날짜를 넣으면 출처 상자에 표시)
 - 감수자 실명은 `tools/build.py`의 `REVIEWER`에 넣습니다.
 - 기존 도구(약 사전, 내약노트, 급여체크 등)는 `jeremiah-84.github.io/drug-adr/` 주소 그대로 링크만 합니다.
+- AI 배우기(`/ai/`, `/ai/pro/`) 글은 `tools/ai.py`에 있습니다. 앱 메뉴 이름이 바뀌면 글과 `CHECKED` 날짜를 함께 고치세요.
+- 공개 페이지를 새로 만들었거나 다시 빌드했다면 `python3 scripts/seo.py`도 실행하세요(사이트맵·검색 메타).

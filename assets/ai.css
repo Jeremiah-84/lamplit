@@ -1,0 +1,79 @@
+/* AI 배우기 (/ai/) */
+.ai,.ai-hub,.ai-foot{max-width:760px}
+.ai-n{color:var(--quiet);font-size:.95rem;margin:0 0 6px}
+main.page .ai h2,main.page .ai-hub h2{margin-top:56px}
+main.page .ai .lead{margin-bottom:24px;font-size:1.1rem}
+.ai h3{font-size:1.1rem;margin:0 0 8px}
+.ai-hub .toc b{line-height:1.45}
+.ai-hub .toc a{grid-template-columns:3.2rem minmax(0,1fr) auto}
+.ai-hub .toc a.done::after{content:"해 봤어요";grid-column:3;grid-row:1;font-size:.85rem;color:#6a4c22;background:var(--accent-soft);padding:2px 10px}
+.meta{color:var(--quiet);font-size:.9rem}
+/* 따라 하기: 큰 번호 */
+.ai-steps{list-style:none;counter-reset:s;margin:0 0 24px;padding:0;border-top:1px solid var(--ink)}
+.ai-steps li{counter-increment:s;position:relative;padding:16px 0 16px 3.4rem;border-bottom:1px solid var(--line);min-height:64px}
+.ai-steps li::before{content:counter(s);position:absolute;left:0;top:14px;width:2.2rem;height:2.2rem;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:700}
+/* 베껴 쓰는 질문 */
+.ai-asks{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:12px}
+.ai-asks li{display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--accent-soft);padding:14px 16px}
+.ai-asks p{margin:0}
+.ai-copy{flex:none;min-height:48px;padding:0 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}
+.ai-copy:hover{background:var(--ink);color:#fff}
+/* 예시 대화 */
+.ai-chat{margin:24px 0;padding:20px;border:1px solid var(--line);display:grid;gap:12px}
+.ai-chat p{margin:0;max-width:85%;display:grid;gap:2px}
+.ai-chat p b{font-size:.85rem;color:var(--quiet);font-weight:500}
+.ai-chat p span{padding:10px 14px;background:#f3f0ea}
+.ai-chat .me{justify-self:end}.ai-chat .me b{text-align:right}.ai-chat .me span{background:var(--ink);color:#fff}
+.ai-chat figcaption,.ai-phone figcaption{color:var(--quiet);font-size:.9rem}
+/* 카카오톡 화면 그림 */
+.ai-phone{margin:24px 0;display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:center}
+.ph{border:2px solid var(--ink);border-radius:22px;padding:16px 12px 8px;font-size:15px;background:#fff}
+.ph-top{font-size:18px;margin:0 4px 10px}
+.ph-chips{display:flex;gap:6px;margin-bottom:10px}
+.ph-chips span{border:1px solid #cfc6b6;border-radius:99px;padding:3px 8px;font-size:13px;white-space:nowrap}
+.ph-row{display:flex;gap:10px;align-items:center;padding:7px 4px;color:var(--quiet)}
+.ph-row i{width:30px;height:30px;border-radius:11px;background:#e9e3d8}
+.ph-tab{display:flex;justify-content:space-around;border-top:1px solid var(--line);margin-top:10px;padding-top:8px}
+.ph-tab span{padding:3px 10px}
+.ph .hit{outline:3px solid #c0392b;outline-offset:2px;font-weight:700}
+.ph-tab .hit{border-radius:6px}
+/* 해도 되는 것 / 안 되는 것 */
+.ai-yn,.ai-cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.ai-yn section,.ai-cmp p{border:1px solid var(--line);border-top:4px solid #3f7a4f;padding:18px;margin:0}
+.ai-yn .no{border-top-color:#c0392b}
+.ai-yn ul{margin:0;padding-left:1.1em}.ai-yn li{margin:6px 0}
+.ai-cmp p{border-top-color:#a59c8d;display:grid;gap:8px;align-content:start}
+.ai-cmp p.good{border-top-color:#3f7a4f}
+.ai-cmp b{font-size:.95rem;color:var(--quiet);font-weight:500}.ai-cmp small{color:var(--quiet)}
+.ai-tbl{overflow-x:auto}
+.ai table.cmp{width:100%;border-collapse:collapse;margin:16px 0}
+.ai table.cmp th,.ai table.cmp td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}
+.ai table.cmp thead th{background:var(--accent-soft)}
+/* 전화 */
+.ai-tel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin:24px 0}
+.ai-tel p{margin:0;border:1px solid var(--ink);padding:18px;display:grid;gap:4px;align-content:start}
+.ai-tel p>a{font-size:1.9rem;font-weight:700;min-height:48px;text-underline-offset:6px;justify-self:start}
+.ai-tel small{color:var(--quiet);font-size:.92rem}
+/* 오늘 해 볼 것 */
+.ai-do{margin:56px 0 0;padding:22px;background:var(--accent-soft)}
+.ai-do p{margin:6px 0 16px;font-size:1.1rem}
+.ai-do p:last-of-type{margin-bottom:16px}
+.ai-done[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.ai-nav{max-width:760px;justify-content:space-between}
+.ai-nav .btn{padding-top:10px;padding-bottom:10px}
+.ai-nav .btn:last-child{margin-left:auto}
+.ai-foot{margin-top:40px}
+main.page .ai-foot h2{margin:0 0 4px;font-size:1.1rem}
+/* 낱말 */
+.ai-words{margin:0 0 32px;border-top:1px solid var(--ink)}
+.ai-words div{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ai-words dt{font-weight:700}.ai-words dd{margin:0}
+/* 읽어주기가 단추 이름을 읽지 않게 잠깐 숨김 (site.js) */
+.reading [data-noread]{display:none!important}
+@media (max-width:640px){
+ .ai-asks li{flex-direction:column;align-items:stretch;gap:10px}
+ .ai-yn,.ai-cmp,.ai-phone{grid-template-columns:minmax(0,1fr)}
+ .ph{max-width:260px}
+ .ai-words div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .ai-nav .btn{width:100%;justify-content:center;text-align:center}
+}

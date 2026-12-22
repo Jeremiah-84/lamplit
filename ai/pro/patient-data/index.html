@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko" data-size="m">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>환자 정보는 넣지 않기 | 의료진의 AI 첫걸음 | 램플릿</title>
+<meta name="description" content="보건복지부가 「보건의료데이터 활용 가이드라인」을 전부 개정해 2026년 11월 27일부터 시행하면서, 의료데이터를 생성형 AI에 쓸 때의 기준을 처음 정했어요.">
+<link rel="canonical" href="https://lamplit.kr/ai/pro/patient-data/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="램플릿 Lamplit">
+<meta property="og:title" content="환자 정보는 넣지 않기 | 의료진의 AI 첫걸음 | 램플릿">
+<meta property="og:url" content="https://lamplit.kr/ai/pro/patient-data/">
+<meta property="og:description" content="보건복지부가 「보건의료데이터 활용 가이드라인」을 전부 개정해 2026년 11월 27일부터 시행하면서, 의료데이터를 생성형 AI에 쓸 때의 기준을 처음 정했어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+<script>document.documentElement.classList.add('js');try{var s=localStorage.getItem('lamplit.size');if(s)document.documentElement.setAttribute('data-size',s)}catch(e){}</script>
+<link rel="stylesheet" href="../../../assets/ai.css">
+<script src="../../../assets/ai.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="../../../" aria-label="램플릿 Lamplit 처음으로"><span>Lamplit</span></a>
+<nav class="main" aria-label="주 메뉴"><a href="../../../find/">찾기</a><a href="../../../my/">내 약</a><a href="../../../share/">나누기</a><a href="../../../pro/" aria-current="page" class="pro">의료진</a></nav>
+<button class="sizebtn" type="button" aria-label="글씨 크기 바꾸기">가<b>가</b></button>
+</div></header>
+<main id="main" class="page">
+
+<div class="crumb"><a href="../../../pro/">의료진</a> › <a href="../">AI 첫걸음</a> › 환자 정보는 넣지 않기</div>
+<article class="ai" id="lesson" data-key="pro-patient-data">
+<p class="ai-n">6장 가운데 2번째</p>
+<h1>환자 정보는 넣지 않기</h1>
+<p class="lead">보건복지부가 「보건의료데이터 활용 가이드라인」을 전부 개정해 2026년 11월 27일부터 시행하면서, 의료데이터를 생성형 AI에 쓸 때의 기준을 처음 정했어요.</p>
+<p data-noread><button class="read" type="button" data-read="#lesson">🔊 읽어주기</button></p>
+<div class="ai-tbl"><table class="cmp"><thead><tr><th>서비스 형태</th><th>의료데이터 입력</th></tr></thead><tbody><tr><td>챗GPT·제미나이·클로드 등 해외 서버 기반 일반 구독형</td><td><b>할 수 없음</b> (유료 개인 구독 포함)</td></tr><tr><td>기업용 상품, 학습하지 않는 API, 폐쇄형 클라우드</td><td>국내 서버이고 저장·학습을 차단한 경우 등 <b>제한적으로</b> 가능</td></tr><tr><td>의료기관이 국내에 직접 구축·임차한 서버</td><td>가능</td></tr></tbody></table></div><p>핵심은 두 가지예요. 서버가 <b>국내에 물리적으로</b> 있어야 하고, 입력한 내용이 <b>저장되거나 모델 학습에 쓰이지 않아야</b> 합니다. 제품 이름이 아니라 실제 서버 위치와 저장 여부로 판단해요.</p><h2>이름만 지우면 될까</h2><p>나이, 드문 질환, 날짜, 병원이 겹치면 누구인지 알 수 있어요. 개정 기준은 이름을 뺀 자료를 일반 구독형에 넣어도 된다고 따로 풀어 주지 않은 것으로 읽힙니다. 특정 환자의 기록·영상·검사지는 넣지 말고, <b>환자와 무관한 일반 질문</b>으로 바꿔 물으세요.</p><div class="ai-cmp"><p><b>이렇게 넣지 말고</b><span>“OO병원 72세 남자, 12월 3일 입원, 검사 결과 붙임. 해석해 줘”</span></p><p class="good"><b>일반 질문으로</b><span>“고령에서 저나트륨혈증을 일으키는 흔한 약물 계열을 근거와 함께 정리해 줘”</span></p></div><h2>병원에서 정해 둘 것</h2><ul class="steps"><li>우리 병원이 허용한 AI 도구 목록과 담당 부서</li><li>새 도구를 쓰기 전에 서버 위치, 저장, 학습 여부를 문서로 확인</li><li>잘못 넣었을 때 알릴 곳</li></ul><div class="box warn">이 글은 보도와 법무법인 해설을 바탕으로 정리한 안내이며 법률 자문이 아닙니다. 적용 전에 가이드라인 원문과 소속 기관 규정을 확인하세요.</div>
+<div class="ai-do"><b>오늘 해 볼 것</b><p>우리 병원에 AI 사용 지침이 있는지 전산팀이나 개인정보 담당자에게 물어보세요.</p><button type="button" class="btn ai-done" data-noread hidden aria-pressed="false">해 봤어요</button></div>
+</article>
+<nav class="actions ai-nav" aria-label="앞뒤 장"><a class="btn ghost" href="../tasks/">← 앞 장</a><a class="btn" href="../prompt/">다음: 질문 쓰는 틀 →</a></nav>
+<div class="ai-foot"><h2>출처</h2><ul class="reslinks"><li><a href="https://mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1492668&amp;mid=a10503010100&amp;nPage=1&amp;tag=" target="_blank" rel="noopener">보건복지부 보도자료 (원문) ↗</a></li><li><a href="https://www.bosa.co.kr/news/articleView.html?idxno=3017401" target="_blank" rel="noopener">의학신문 · 보건의료데이터 활용 가이드라인 개정 ↗</a></li><li><a href="https://www.hwawoo.com/kor/insights/newsletter/15363" target="_blank" rel="noopener">법무법인 화우 · 가이드라인 전부개정 해설 ↗</a></li></ul>
+<p class="meta">2026년 12월 22일 기준 · 감수 전 초안 · 정리 신경과 전문의 김경우. 앱 화면과 단추 이름은 바뀔 수 있어요. <a href="../../../about/#report">내용이 틀렸어요</a></p></div>
+
+</main>
+<footer class="site"><div class="wrap">
+<a href="../../../about/">만든 사람과 원칙</a><a href="../../../privacy/">개인정보처리방침</a><a href="../../../about/#report">오류 알리기</a><a href="https://blog.naver.com/neuromdkr" target="_blank" rel="noopener">블로그</a><a href="https://www.instagram.com/neuro.md.kr/" target="_blank" rel="noopener">인스타그램</a><a href="../../../about/#credits">사진 출처</a><br>
+이 사이트의 정보는 일반적인 안내이며 진료를 대신하지 않습니다. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요.<br>
+운영: 노트랩(NoteLab) · 감수: 신경과 전문의 김경우
+</div></footer>
+<script src="../../../assets/site.js"></script>
+<script defer src="/assets/cfa.js"></script>
+</body>
+</html>

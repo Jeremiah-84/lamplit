@@ -25,7 +25,9 @@
     b.addEventListener('click', function () {
       if (speechSynthesis.speaking) { speechSynthesis.cancel(); b.textContent = '🔊 읽어주기'; return; }
       var el = document.querySelector(b.getAttribute('data-read'));
+      html.classList.add('reading'); // 단추 이름([data-noread])은 읽지 않게
       var u = new SpeechSynthesisUtterance(el ? el.innerText : '');
+      html.classList.remove('reading');
       u.lang = 'ko-KR'; u.rate = 0.9;
       u.onend = function () { b.textContent = '🔊 읽어주기'; };
       speechSynthesis.speak(u);
