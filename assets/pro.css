@@ -58,9 +58,18 @@ main.page .pnhead h2{margin:0}
 .pncols h3 a{color:var(--pro);text-decoration:none}
 ol.nlist.pn li{grid-template-columns:3.4rem minmax(0,1fr);padding:14px 0}
 ol.nlist.pn .nd{color:var(--pro)}
-ol.nlist.pn a{font-size:1rem;line-height:1.5;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
-ol.nlist.pn a:hover{text-decoration:underline}
-ol.nlist.pn a:visited{color:var(--quiet)}
+ol.nlist.pn summary{list-style:none;cursor:pointer;position:relative;padding-right:26px}
+ol.nlist.pn summary::-webkit-details-marker{display:none}
+ol.nlist.pn summary::after{content:"";position:absolute;right:6px;top:.5em;width:7px;height:7px;border:solid var(--quiet);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+ol.nlist.pn details[open] summary::after{transform:translateY(4px) rotate(225deg)}
+ol.nlist.pn summary:focus-visible{outline:2px solid var(--pro);outline-offset:4px}
+ol.nlist.pn .pt{font-size:1rem;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+ol.nlist.pn summary:hover .pt{text-decoration:underline}
+ol.nlist.pn details[open] .pt{font-weight:600}
+ol.nlist.pn .px{margin:12px 0 4px;padding-left:14px;border-left:2px solid var(--pro);max-width:760px}
+ol.nlist.pn .px p{margin:0;font-size:.98rem;line-height:1.75;overflow-wrap:anywhere}
+ol.nlist.pn .px .none{color:var(--quiet)}
+ol.nlist.pn .px a{display:inline-flex;align-items:center;min-height:44px;font-size:.92rem;color:var(--pro)}
 .pncols ol.nlist.pn li{grid-template-columns:2.8rem minmax(0,1fr)}
 @media (max-width:860px){.pncols{grid-template-columns:1fr;gap:24px}}
 ol.nlist.pn small b{display:inline;font:inherit;font-weight:600;color:var(--pro)}

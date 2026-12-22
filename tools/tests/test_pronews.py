@@ -40,6 +40,19 @@ class T(unittest.TestCase):
         self.assertEqual(p.parse_feed(atom, MED, NOW)[0]["u"], "https://x/1")
         self.assertEqual(p.parse_feed(rdf, MED, NOW)[0]["d"], "2026-12-20T00:00+09:00")
 
+    def test_brief(self):
+        self.assertEqual(p.brief("[히트뉴스=김 기자] 용량을 3.5배 늘렸다.회사는 \"문제없다\"고 했다.이번 변경은 임상 1상 용"),
+                         '용량을 3.5배 늘렸다. 회사는 "문제없다"고 했다.')
+        self.assertEqual(p.brief("하나다. 둘이다. 셋이다. 넷이다."), "하나다. 둘이다. 셋이다.")
+        self.assertEqual(p.brief("신주 발행에 따른 기존 주주의 지분가치 희석을 방지하기 위한 .."), "신주 발행에 따른 기존 주주의 지분가치 희석을 방지하기 위한…")
+        self.assertEqual(p.brief("npj Digital Medicine, Published online: 21 December 2026; doi:10.1038/x"), "")
+        self.assertEqual(p.brief("목표주가를 올렸다.", stock=True), "")
+
+    def test_og(self):
+        h = '<meta property="og:description" content="AI > 사람, 서울아산병원 등 3곳서 임상연구 &quot;비교 평가&quot; 진행" />'.encode()
+        self.assertEqual(p.brief(p.og(h), "AI > 사람"), '서울아산병원 등 3곳서 임상연구 "비교 평가" 진행…')
+        self.assertEqual(p.brief("유전자 검사株 급등, 오현아 기자, 증권", "유전자 검사株 급등"), "")
+
     def test_entity_feed_refused(self):
         with self.assertRaises(ValueError):
             p.parse_feed(b'<!DOCTYPE r [<!ENTITY a "b">]><rss/>', MED, NOW)

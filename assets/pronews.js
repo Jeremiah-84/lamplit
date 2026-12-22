@@ -1,4 +1,4 @@
-/* 의료진 소식: 제목·출처·날짜만 보여 주고 원문으로 연결 (자료: news-data 브랜치, tools/pronews.py) */
+/* 의료진 소식: 제목을 누르면 요약이 펼쳐지고, 그 아래에 원문 링크 (자료: news-data 브랜치, tools/pronews.py) */
 (function () {
   var box = document.getElementById('pronews');
   if (!box) return;
@@ -20,7 +20,9 @@
   }
   function rows(list) {
     return '<ol class="nlist pn">' + list.map(function (x) {
-      return '<li><div class="nd">' + md(x.d) + '</div><div><a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.t) + '</a><small>' + esc(x.src) + why(x) + '</small></div></li>';
+      return '<li><div class="nd">' + md(x.d) + '</div><details name="pn"><summary><span class="pt">' + esc(x.t) + '</span><small>' + esc(x.src) + why(x) + '</small></summary>' +
+        '<div class="px">' + (x.x ? '<p>' + esc(x.x) + '</p>' : '<p class="none">언론사가 요약을 제공하지 않은 기사예요.</p>') +
+        '<a href="' + esc(x.u) + '" target="_blank" rel="noopener">' + esc(x.src) + '에서 기사 전문 보기 ↗</a></div></details></li>';
     }).join('') + '</ol>';
   }
   function of(k) { return ALL.filter(function (x) { return x.s === k; }); }

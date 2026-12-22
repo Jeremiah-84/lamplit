@@ -3,8 +3,8 @@
  {"name": "청년의사", "section": "med", "url": "https://www.docdocdoc.co.kr/rss/allArticle.xml", "popular": "https://www.docdocdoc.co.kr/rss/clickTop.xml"},
  {"name": "히트뉴스", "section": "med", "url": "https://www.hitnews.co.kr/rss/allArticle.xml", "popular": "https://www.hitnews.co.kr/rss/clickTop.xml"},
  {"name": "AI타임스", "section": "ai", "url": "https://www.aitimes.com/rss/allArticle.xml", "popular": "https://www.aitimes.com/rss/clickTop.xml"},
- {"name": "한국경제", "section": "ai", "url": "https://www.hankyung.com/feed/it", "ai_only": true},
+ {"name": "한국경제", "section": "ai", "url": "https://www.hankyung.com/feed/it", "ai_only": true, "og": true},
  {"name": "npj Digital Medicine", "section": "ai", "url": "https://www.nature.com/npjdigitalmed.rss"},
  {"name": "매일경제", "section": "stock", "url": "https://www.mk.co.kr/rss/50200011/"},
- {"name": "한국경제", "section": "stock", "url": "https://www.hankyung.com/feed/finance"}
+ {"name": "한국경제", "section": "stock", "url": "https://www.hankyung.com/feed/finance", "og": true}
 ]

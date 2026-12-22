@@ -1040,12 +1040,12 @@ pro = f"""
 """
 page("pro", "의료진", pro, cur="pro", extra_head='<link rel="stylesheet" href="../assets/pro.css">\n')
 
-# 의료진 소식 (로그인 없이 공개). 제목·출처·날짜만 보여 주고 원문으로 연결한다.
+# 의료진 소식 (로그인 없이 공개). 제목을 누르면 언론사 제공 요약, 그 아래 원문 링크.
 pronews = f"""
 <div class="pro-area" style="padding-top:12px">
 <p class="small"><a href="../">← 의료진 영역</a></p>
 <h1>의료진 소식</h1>
-<p class="lead">의료계, AI, 증시 소식 가운데 화제가 된 것만 3시간마다 고릅니다. 제목을 누르면 원문이 열려요.</p>
+<p class="lead">의료계, AI, 증시 소식 가운데 화제가 된 것만 3시간마다 고릅니다. 제목을 누르면 요약이 먼저 펼쳐지고, 원문은 그 아래 링크로 볼 수 있어요.</p>
 </div>
 <div class="pillopt" role="group" aria-label="분야">
 <button type="button" class="pchip" data-sec="med" aria-pressed="true">의료계</button>
@@ -1053,13 +1053,13 @@ pronews = f"""
 <button type="button" class="pchip" data-sec="stock" aria-pressed="false">증시</button>
 </div>
 <p class="nmeta">여러 언론사가 함께 다룬 소식과 언론사별 인기기사를 먼저 보여 줍니다. <span id="pnmeta"></span></p>
-<p id="pnstock" class="nmeta" hidden>언론사 기사 제목을 모은 것이며, 투자 권유가 아닙니다.</p>
+<p id="pnstock" class="nmeta" hidden>언론사 기사를 모은 것이며, 투자 권유가 아닙니다.</p>
 <div id="pronews" data-mode="full" data-src="{PRONEWS}"><p class="nmeta">소식을 불러오는 중이에요…</p></div>
-<p class="nmeta" style="margin-top:24px">기사의 저작권과 책임은 각 언론사·기관에 있습니다. 출처: {", ".join(dict.fromkeys(f["name"] for f in _FEEDS))}</p>
+<p class="nmeta" style="margin-top:24px">요약은 언론사가 제공한 기사 앞부분이나 부제를 그대로 옮긴 것입니다. 기사의 저작권과 책임은 각 언론사·기관에 있습니다. 출처: {", ".join(dict.fromkeys(f["name"] for f in _FEEDS))}</p>
 <script src="../../assets/pronews.js" defer></script>
 {ad_slot()}
 """
-page("pro/news", "의료진 소식", pronews, cur="pro", desc="의료계와 AI, 증시 소식을 제목만 모아 원문으로 연결합니다.",
+page("pro/news", "의료진 소식", pronews, cur="pro", desc="의료계와 AI, 증시 소식을 요약으로 먼저 보고 원문으로 연결합니다.",
      extra_head='<link rel="stylesheet" href="../../assets/pro.css">\n')
 
 # 예전 라운지·삭감 사례 주소 (2026-12-22 없앰) → 소식으로

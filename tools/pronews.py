@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""의료진 소식: 공개 RSS에서 제목·출처·날짜·원문 주소만 모아, 화제가 된 것만 골라 JSON 하나로 만든다.
+"""의료진 소식: 공개 RSS에서 제목·출처·날짜·원문 주소와 언론사가 제공한 짧은 요약을 모아, 화제가 된 것만 골라 JSON 하나로 만든다.
 
 실행: python3 tools/pronews.py <내보낼 파일> [이전 파일]
-- 출처 목록은 tools/pronews_feeds.json. 기사 본문·요약·사진은 저장하지 않는다.
+- 출처 목록은 tools/pronews_feeds.json. 기사 본문·사진은 저장하지 않는다.
+- 요약(x)은 언론사가 RSS에 넣어 준 기사 앞부분에서 온전한 문장만 최대 3개. 새로 지어 쓰지 않는다.
+  RSS에 없는 곳("og": true)은 고른 기사만 열어 공유용 설명(og:description)을 쓴다. 그래도 없으면 비워 둔다.
   popular 는 언론사가 직접 제공하는 '인기기사' RSS.
 - 화제성 = 언론사 인기기사에 든 순위 + 같은 소식을 다룬 다른 언론사 수 + 비슷한 주제의 기사 수 - 지난 시간. AI는 쓰지 않는다.
 - 어떤 출처가 실패하면 그 출처의 지난 항목을 후보로 쓴다. 모두 실패하면 오류로 끝난다.
@@ -18,6 +20,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from urllib.parse import urlsplit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 KST = timezone(timedelta(hours=9))
@@ -27,13 +30,14 @@ MIN = 8               # 화제 기사가 이보다 적으면 비슷한 주제가
 MAX_PER_SOURCE = 6    # 한 언론사가 한 분야를 채우지 않게
 SAME = 0.34           # 제목이 이만큼 비슷하면 같은 소식으로 본다
 THEME = 0.15          # 이만큼 비슷하면 같은 주제로 본다 (예: 산타랠리 기사들)
+NO_BRIEF = 2          # 언론사 요약이 없는 기사는 이만큼 뒤로 (눌러도 볼 것이 없으므로)
 MAX_BYTES = 5_000_000
 SECTIONS = ("med", "ai", "stock")
 
 # 인사·부고 같은 알림과, 투자 권유로 읽힐 수 있는 제목은 뺀다.
 DROP = re.compile(r"부고|\[인사\]|\[동정\]|\[모집\]|\[포토\]|\[광고\]|추천주|급등주|리딩방|무료 ?추천|매수 ?추천|(?:선임|취임|위촉|임명)$")
 # 증시 칸에서는 종목을 사고팔라는 뜻으로 읽힐 제목도 뺀다.
-DROP_STOCK = re.compile(r"목표주?가|(?:매수|매도) ?신호|MK시그널|증권가 콜|주식 초고수|마켓라이브|[\"”]-\S+$")
+DROP_STOCK = re.compile(r"목표주?가|(?:매수|매도) ?신호|MK시그널|증권가 콜|주도주|수익률 상위|인기검색|주식 초고수|마켓라이브|[\"”]-\S+$")
 AI = re.compile(r"인공지능|생성형|챗GPT|챗봇|딥러닝|머신러닝|(?<![A-Za-z])(?:AI|LLM|GPT|ChatGPT|Claude|Gemini)(?![A-Za-z])"
                 r"|artificial intelligence|machine learning|deep learning|large language model", re.I)
 
@@ -41,6 +45,49 @@ AI = re.compile(r"인공지능|생성형|챗GPT|챗봇|딥러닝|머신러닝|(?
 def clean(s):
     s = re.sub(r"<[^>]+>", "", html.unescape(s or ""))
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
+
+
+def brief(s, title="", stock=False):
+    """언론사 제공 설명 → 온전한 문장 최대 3개 (없으면 빈 문자열)"""
+    s = re.sub(r"^\s*\[[^\]]*기자\]\s*", "", clean(s))
+    if title and s.startswith(title):          # 공유용 설명은 '제목, 부제' 꼴이라 제목은 뺀다
+        s = s[len(title):].lstrip(" ,")
+    if re.match(r"npj .{0,40}Published online", s) or re.match(r"\S{2,5} 기자(?:,|$)", s):
+        return ""                               # 서지 정보나 기자 이름뿐인 것
+    if stock and DROP_STOCK.search(s):
+        return ""
+    s = re.sub(r"([가-힣][.?!][\"'”’]?)(?=[가-힣A-Z0-9\"'“‘▲])", r"\1 ", s)  # 문단이 붙어 온 곳을 띄운다
+    done = re.findall(r".+?(?<!\d)(?<!\.)[.?!][\"'”’)]?(?=\s|$)", s)
+    if done:
+        return " ".join(x.strip() for x in done[:3])[:400]
+    s = re.sub(r"[\s.…]+$", "", s)
+    return s[:300] + "…" if len(s) >= 8 else ""
+
+
+def og(raw):
+    """기사 HTML → og:description"""
+    for tag in re.findall(r"<meta\b(?:\"[^\"]*\"|'[^']*'|[^>\"'])*>", raw.decode("utf-8", "replace"), re.I):
+        if re.search(r"property=[\"']og:description[\"']", tag, re.I):
+            m = re.search(r"content=(\"[^\"]*\"|'[^']*')", tag, re.I)
+            return m.group(1)[1:-1] if m else ""
+    return ""
+
+
+def fill_og(items, feeds, old):
+    """RSS에 요약이 없는 출처: 고른 기사만 열어 채운다. 지난번에 받은 것은 다시 열지 않는다."""
+    hosts = {f["name"]: urlsplit(f["url"]).netloc for f in feeds if f.get("og")}
+    had = {x["u"]: x["x"] for x in old if x.get("x")}
+
+    def one(x):
+        if x.get("x") or hosts.get(x["src"]) != urlsplit(x["u"]).netloc:
+            return
+        try:
+            x["x"] = had.get(x["u"]) or brief(og(fetch(x["u"])), x["t"], x["s"] == "stock")
+        except Exception as ex:  # 요약이 없어도 제목과 원문 링크는 보여 준다
+            print("요약 실패", x["u"], ex)
+
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(one, items))
 
 
 def parse_date(s, now):
@@ -93,7 +140,8 @@ def parse_feed(raw, feed, now):
             continue
         if sec == "med" and AI.search(title):
             sec = "ai"
-        out.append({"s": sec, "t": title[:200], "u": link, "src": feed["name"], "d": d.isoformat(timespec="minutes")})
+        out.append({"s": sec, "t": title[:200], "u": link, "src": feed["name"], "d": d.isoformat(timespec="minutes"),
+                    "x": brief(f.get("description") or f.get("summary"), title, sec == "stock")})
     return out
 
 
@@ -118,7 +166,7 @@ def select(pool, now):
             continue
         o = uniq.get(x["u"])
         if not o or x.get("hot", 0) > o.get("hot", 0):
-            uniq[x["u"]] = x
+            uniq[x["u"]] = {**x, "x": x.get("x") or (o or {}).get("x", "")}
     out = []
     for sec in SECTIONS:
         items = sorted((x for x in uniq.values() if x["s"] == sec), key=lambda x: x["d"], reverse=True)
@@ -137,7 +185,7 @@ def select(pool, now):
 
         def score(i, n):
             age = (now - datetime.fromisoformat(items[i]["d"])).total_seconds() / 3600
-            return items[i].get("hot", 0) + 4 * (n - 1) + buzz[i] / 2 - age / 12
+            return items[i].get("hot", 0) + 4 * (n - 1) + buzz[i] / 2 - age / 12 - (0 if items[i].get("x") else NO_BRIEF)
 
         # 인기 순위가 높은 기사부터 대표로 삼아 묶는다
         left, groups = sorted(range(len(items)), key=lambda i: -score(i, 1)), []
@@ -187,10 +235,12 @@ def main(out, prev=None):
             new += got or [x for x in old if x["src"] == feed["name"]]
     if not ok:
         sys.exit("모든 출처를 읽지 못했습니다.")
-    data = {"updated": now.isoformat(timespec="minutes"), "items": select(new, now)}
+    items = select(new, now)
+    fill_og(items, feeds, old)
+    data = {"updated": now.isoformat(timespec="minutes"), "items": items}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
-    print({s: sum(x["s"] == s for x in data["items"]) for s in SECTIONS})
+    print({s: sum(x["s"] == s for x in items) for s in SECTIONS}, "요약 없음", sum(not x.get("x") for x in items))
 
 
 if __name__ == "__main__":
