@@ -71,7 +71,9 @@ async function render(){
   const efLabels=(ix&&ix._eh||[]).map(g=>g.hit.map(p=>p.label).sort().join('|'));
   const grpShow=grpOnly.filter(g=>!efLabels.includes(g.hit.map(p=>p.label).sort().join('|')));
   if(grpShow.length)h+=`<div class="note" style="margin-top:12px">${icon('layers')}<div><b>비슷한 계열이 겹쳐요</b> <span class="tag draft">참고</span><ul>${grpShow.map(g=>`<li><b>${esc(g.name)}</b> — ${g.hit.map(p=>esc(p.label)).join(', ')}<br><span style="color:var(--muted)">${esc(g.why)}</span></li>`).join('')}</ul></div></div>`;
-  if(!h)h=`<div class="card result-ok">${icon('check')}<div><b>겹치는 성분${ix?'이나 병용금기 조합을':'을'} 찾지 못했어요.</b><div style="color:var(--muted)">그래도 처음 같이 먹는 약이라면 약사에게 한 번 확인받으세요.</div></div></div>`;
+  const care=LamplitCaution(picked);
+  if(care.length)h+=`<div class="alert" style="margin-top:12px">${icon('warn')}<div><b>조심해야 하는 조합이에요</b><ul>${care.map(c=>`<li><b>${esc(c.name)}</b> — ${c.items.map(p=>esc(p.label)).join(', ')}<br><span class="why">${esc(c.why)}</span></li>`).join('')}</ul>의사가 알고 함께 처방하는 경우도 있어요. <b>처방받은 약을 스스로 끊지 말고</b> 의사·약사에게 이 조합을 알려 주세요.</div></div>`;
+  if(!h)h=`<div class="note" id="none">${icon('info')}<div><b>${ix?'확인한 목록에는 없는 조합이에요. 안전하다는 뜻은 아니에요.':'병용금기 자료를 받지 못해 확인하지 못했어요.'}</b><br>${ix?'이 화면은 식약처 병용금기·효능군중복 목록과 대표적인 주의 조합 몇 가지만 봅니다. 여기에 없는 상호작용도 많아요. 함께 먹기 전에 약사나 의사에게 꼭 물어보세요.':'인터넷 연결을 확인하고 다시 해 보세요. 그 전에는 약사에게 물어보세요.'}</div></div>`;
   h+=`<h2 style="margin:36px 0 14px">넣은 약의 성분</h2><div class="tablewrap"><table><tr><th>약</th><th>성분</th></tr>${picked.map(p=>`<tr><td>${esc(p.label)}</td><td>${p.ids.map(id=>db.byId[id]?`<a href="drug.html?id=${encodeURIComponent(id)}">${esc(name(id))}</a>`:esc(id)).join(', ')}</td></tr>`).join('')}</table></div>`;
   out.innerHTML=h;
 }

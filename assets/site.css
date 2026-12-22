@@ -389,3 +389,8 @@ ol.bres li{display:block}
 .js .pen.is-on .pen__off{opacity:0;animation:pen-on .28s linear}
 @keyframes pen-on{0%{opacity:1}18%{opacity:.08}42%{opacity:.5}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.js .pen.is-on .pen__off{animation:none;transition:opacity .3s}}
+
+/* 설명 카드 아래 근거 원문 링크 */
+.refs{margin:24px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.refs ul{margin:8px 0 0;padding-left:20px}
+.refs a{display:inline-block;padding:8px 0}

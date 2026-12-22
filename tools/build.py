@@ -90,7 +90,7 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
 <footer class="site"><div class="wrap">
 <a href="{base}about/">만든 사람과 원칙</a><a href="{base}privacy/">개인정보처리방침</a><a href="{base}about/#report">오류 알리기</a><a href="{BLOG}" target="_blank" rel="noopener">블로그</a><a href="{INSTA}" target="_blank" rel="noopener">인스타그램</a><a href="{base}about/#credits">사진 출처</a><br>
 이 사이트의 정보는 일반적인 안내이며 진료를 대신하지 않습니다. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요.<br>
-운영: 노트랩(NoteLab) · 감수: {e(REVIEWER)}
+운영: 노트랩(NoteLab) · 설명 카드 감수: {e(REVIEWER)}
 </div></footer>
 {cj}<script src="{base}assets/site.js?v={asset_v('site.js')}"></script>
 <script defer src="/assets/cfa.js"></script>
@@ -165,7 +165,7 @@ home = f"""
 <div class="hero__words">
 <p class="issue" data-part><span>The Care Issue</span><span>2026 겨울</span></p>
 <h1 data-part><span class="hero__pre">바쁜 진료실과 집 사이,</span><span class="hero__main"><span class="hero__mark">다음 한 걸음을 비추다</span></span></h1>
-<p class="lead" data-part>신경과 전문의가 직접 쓰고 감수합니다. 로그인 없이 바로 읽으세요.</p>
+<p class="lead" data-part>신경과 전문의가 감수한 설명 카드와 식약처 약 정보. 로그인 없이 바로 읽으세요.</p>
 <div data-part>
 {search_box("", "진료실에서 카드 이름을 들으셨나요?")}
 </div>
@@ -297,8 +297,8 @@ home = f"""
 <section class="band close" id="close">
 <div class="wrap colophon">
 <p class="kicker"><span class="en">Colophon</span><span class="ko">만든 사람과 근거</span></p>
-<blockquote>“누가 확인했는지 보이는 정보만 싣습니다.”</blockquote>
-<p>모든 카드와 약 정보에 출처·감수자·날짜를 적습니다.<br>근거: 식약처 의약품 허가정보 · 심평원 급여기준 · DUR.<br>감수: {e(REVIEWER)}.</p>
+<blockquote>“누가, 무엇을 보고 썼는지 밝힙니다.”</blockquote>
+<p>설명 카드에는 감수자·감수일·근거를 적습니다. 약 사전은 식약처 자료를 자동으로 정리한 것이라 원문 링크를 함께 답니다.<br>근거: 식약처 의약품 허가정보 · 심평원 급여기준 · DUR.<br>감수: {e(REVIEWER)}.</p>
 <p class="actions"><a class="btn" href="cards/">설명 카드 찾기</a><a class="btn ghost" href="about/">만든 사람 보기</a></p>
 </div>
 </section>
@@ -541,6 +541,7 @@ with open(os.path.join(ROOT, "assets", "portal.js"), "w", encoding="utf-8") as f
 _LINKS = [
     ("guide/acetaminophen.html", "/find/guides/acetaminophen/"), ("guide/timing.html", "/find/guides/timing/"),
     ("guide/missed-dose.html", "/find/guides/missed-dose/"), ("guide/disposal.html", "/find/guides/disposal/"),
+    *[(f"guide/{g}.html", f"/find/guides/{g}/") for g in ("otc", "pregnancy", "elderly", "food", "drowsy", "antibiotics", "supplements")],
     ("../check.html", "/find/check/"), ("../drug.html", "/find/drug/"), ("../guides.html", "/find/guides/"), ("../index.html", "/find/"),
     ("drug.html", "/find/drug/"), ("check.html", "/find/check/"), ("guides.html", "/find/guides/"),
     ("dependence.html", "/find/dependence/"), ("news.html", "/find/news/"), ("about.html#report", "/about/#report"),
@@ -601,7 +602,7 @@ async function aboutHtml(id,x){
 <div class="phead">{head}</div>
 {main}
 </div>
-<script src="/assets/portal.js"></script>
+<script src="/assets/portal.js"></script>{chr(10) + '<script src="/assets/caution.js"></script>' if src == "check.html" else ""}
 <script>{_plinks(js)}</script>
 {ad_slot()}
 """
@@ -799,16 +800,19 @@ for c in CARDS:
         body_html = (f'<div class="slot">이 카드는 감수 중입니다. 곧 이 자리에 쉬운 말 설명이 들어옵니다.<br>'
                      f'<b>요지:</b> {e(c["gist"])}</div>')
         date = "감수 중"
+    links = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in c.get("refs", []))
+    refs = f'<div class="refs" id="refs"><b>근거 원문 보기</b><ul>{links}</ul></div>' if links else ""
     body = f"""
 <div class="crumb"><a href="../../find/">찾기</a> › <a href="../">설명 카드</a> › {e(c['short'])}</div>
 <article id="card">
 <h1>{e(c['title'])}</h1>
-<div class="box src">출처: 식약처 허가사항 · 진료지침 &nbsp;|&nbsp; 감수: {e(REVIEWER)} &nbsp;|&nbsp; 날짜: {e(date)}</div>
+<div class="box src">감수: <a href="../../about/">{e(REVIEWER)}</a> &nbsp;|&nbsp; 감수일: {e(date)}{refs and " &nbsp;|&nbsp; <a href=" + chr(34) + "#refs" + chr(34) + ">근거 원문</a>"}</div>
 <p><button class="read" type="button" data-read="#card">🔊 읽어주기</button></p>
 {body_html}
 <div class="box warn">약은 스스로 끊거나 양을 바꾸지 마세요. 궁금한 점은 처방한 의사나 약사에게 먼저 물어보세요.<br>
 얼굴·팔다리에 힘이 빠지거나 말이 어눌해지면 바로 <b>119</b>.</div>
 </article>
+{refs}
 <p><a class="btn ghost" href="../">다른 카드 보기</a> <a class="btn ghost" href="../../about/#report">내용이 틀렸어요</a></p>
 <div class="box more"><b>더 읽을거리</b> — 같은 의사가 쓰는 <a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 「신경과 전문의의 건강노트」</a>와 <a href="{INSTA}" target="_blank" rel="noopener">인스타그램 @neuro.md.kr</a>에서 증상과 약 이야기를 더 볼 수 있어요.</div>
 {ad_slot()}
@@ -881,7 +885,7 @@ wallet = f"""
 """
 page("my/wallet", "가족 약 지갑", wallet, cur="my",
      desc="부모님 약과 내 약을 사람별로 적어 두고, 겹치는 약을 식약처 DUR 자료로 확인하고, 가족에게 링크로 보내는 가족 약 지갑. 로그인 없이 기기에만 저장.",
-     extra_head='<link rel="stylesheet" href="../../assets/wallet.css">\n<script src="../../assets/wallet.js" defer></script>\n')
+     extra_head='<link rel="stylesheet" href="../../assets/wallet.css">\n<script src="../../assets/caution.js" defer></script>\n<script src="../../assets/wallet.js" defer></script>\n')
 
 
 # ---------- 약봉투 읽어주기 (assets/read.js, 사진은 기기 안에서만 읽음) ----------
@@ -1059,12 +1063,12 @@ privacy = f"""
 <header class="mag-head">
 <p class="kicker"><span class="en">Privacy</span><span class="ko">개인정보처리방침</span></p>
 <h1>램플릿은 개인정보를 거의 모으지 않습니다</h1>
-<p class="lead">일반 이용자에게는 회원 가입, 로그인, 쿠키, 광고 추적이 없습니다. 몇 명이 어느 페이지를 봤는지만 쿠키 없이 셉니다(<a href="#stats">11번</a>). 의사만 쓰는 <a href="#pro">의료진 공간</a>에 가입할 때만 확인에 필요한 정보를 받습니다. 이 페이지는 lamplit.kr에만 적용됩니다.</p>
-<p class="meta">시행일 2026년 12월 21일 (의료진 공간·광고·방문 수 세기 항목) · 운영 노트랩(NoteLab) · 개인정보 보호책임자 {e(REVIEWER)} · 연락 <a href="mailto:neuro.md.kr@gmail.com">neuro.md.kr@gmail.com</a></p>
+<p class="lead">일반 이용자에게는 회원 가입과 로그인이 없고, 램플릿은 쿠키를 쓰지 않습니다. 광고 칸에서는 쿠팡이 쿠키를 쓸 수 있습니다(<a href="#ads">6번</a>). 몇 명이 어느 페이지를 봤는지만 쿠키 없이 셉니다(<a href="#stats">11번</a>). 의사만 쓰는 <a href="#pro">의료진 공간</a>에 가입할 때만 확인에 필요한 정보를 받습니다. 이 페이지는 lamplit.kr에만 적용됩니다.</p>
+<p class="meta">시행일 2026년 12월 22일 (메디스캔 프로 사용 통계 항목 추가, 광고 쿠키 설명 보완) · 운영 노트랩(NoteLab) · 개인정보 보호책임자 {e(REVIEWER)} · 연락 <a href="mailto:neuro.md.kr@gmail.com">neuro.md.kr@gmail.com</a></p>
 </header>
 <div class="prose" style="max-width:860px">
 <h2>1. 모으는 개인정보</h2>
-<p>일반 이용자에게서는 없습니다(의료진 공간 가입자는 <a href="#pro">9번</a>을 보세요). 운영자는 이름, 연락처, 나이, 병명, 먹는 약처럼 나를 알아볼 수 있는 정보를 받거나 서버에 저장하지 않습니다. 쿠키를 쓰지 않고, 사람을 따라다니는 통계 도구(구글 애널리틱스 등)도 넣지 않았습니다. 방문 수만 <a href="#stats">11번</a>처럼 셉니다.</p>
+<p>일반 이용자에게서는 없습니다(의료진 공간 가입자는 <a href="#pro">9번</a>을 보세요). 운영자는 이름, 연락처, 나이, 병명, 먹는 약처럼 나를 알아볼 수 있는 정보를 받거나 서버에 저장하지 않습니다. 쿠키를 쓰지 않고, 사람을 따라다니는 통계 도구(구글 애널리틱스 등)도 넣지 않았습니다. 방문 수만 <a href="#stats">11번</a>처럼 셉니다. 다만 의료진용 <b>메디스캔 프로</b> 화면은 동의한 분에게서만 사용 통계를 받습니다(<a href="#mediscan">12번</a>).</p>
 <h2>2. 이 기기 안에만 남는 것</h2>
 <p>편하게 쓰도록 아래 내용을 <b>여러분의 브라우저 안</b>(로컬 저장소)에만 적어 둡니다. 운영자 서버로 보내지 않으며, 운영자는 볼 수 없습니다.</p>
 <ul class="steps">
@@ -1086,7 +1090,7 @@ privacy = f"""
 <p>가족 약 지갑의 ‘가족에게 보내기’는 약 목록을 링크 주소의 <b>#</b> 뒷부분에 담습니다. 이 부분은 인터넷 주소의 규칙상 사이트 서버로 전송되지 않아 램플릿과 GitHub는 받지 않습니다. 다만 링크를 보내는 카카오톡·문자 같은 메신저에는 링크가 그대로 남으니, 믿을 수 있는 가족에게만 보내세요. ‘백업 파일로 저장’은 기기에 파일 하나를 만들 뿐 어디로도 보내지 않습니다.</p>
 <h2>5. 읽어주기</h2>
 <p>설명 카드·약봉투 읽어주기·가족 약 지갑의 ‘읽어주기’는 휴대폰·컴퓨터에 들어 있는 음성 기능을 씁니다. 램플릿 서버로 글을 보내지 않습니다. 다만 기기에 따라 음성 기능을 만든 회사(구글, 애플, 마이크로소프트 등)의 서비스를 거칠 수 있습니다.</p>
-<h2>6. 광고</h2>
+<h2 id="ads">6. 광고</h2>
 <p>페이지 맨 아래 광고 칸에 <b>쿠팡 파트너스</b> 배너가 나옵니다. 이 광고는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 배너는 램플릿과 다른 주소의 틀(쿠팡 주소) 안에서 열리므로 쿠팡은 이 사이트에 저장한 약 지갑·질문 노트 같은 정보를 읽을 수 없습니다. 다만 쿠팡은 배너를 보여 주고 누른 횟수를 세기 위해 쿠키 등으로 기기 정보를 처리할 수 있으며, 이는 쿠팡의 개인정보처리방침을 따릅니다. 광고 상품 분류는 건강·의약품이 아닌 것으로 정해 두었습니다.</p>
 <h2>7. 다른 사이트로 가는 링크</h2>
 <p>네이버 블로그, 인스타그램, 공공기관, 약 사전·내약노트·메디스캔 프로 같은 링크를 누르면 그 사이트의 방침이 적용됩니다. 내약노트와 메디스캔 프로는 <a href="{P}privacy.html" target="_blank" rel="noopener">별도 개인정보처리방침</a>을 따릅니다.</p>
@@ -1111,6 +1115,13 @@ privacy = f"""
 <li><b>처리하는 곳</b> — Cloudflare, Inc.(데이터는 해외에 저장될 수 있음). 운영자는 합계 숫자만 봅니다.</li>
 <li><b>막는 법</b> — 광고·추적 차단 기능을 켜면 세지 않으며, 사이트는 그대로 쓸 수 있습니다.</li>
 </ul>
+<h2 id="mediscan">12. 메디스캔 프로 사용 통계 (동의한 분만)</h2>
+<p>의료진용 <a href="../pro/mediscan/">메디스캔 프로</a> 화면에서 ‘익명 사용 통계 보내기’를 직접 켠 경우에만 구글 애널리틱스(Google LLC, 미국)로 보냅니다. 켜지 않아도 모든 기능을 쓸 수 있습니다.</p>
+<ul class="steps">
+<li><b>받는 것</b> — 브라우저마다 무작위로 만든 번호, 사용 시각, 쓴 기능의 종류, 추가한 약의 성분 이름, 고른 문제 항목, 찾은 약의 개수, 광고 노출·클릭 여부.</li>
+<li><b>받지 않는 것</b> — 직접 입력한 문장, 사진·화면에서 읽은 글자, 환자 정보.</li>
+<li><b>끄는 법</b> — 메디스캔 프로 화면 맨 아래 ‘끄기’를 누르세요.</li>
+</ul>
 </div>
 """
 page("privacy", "개인정보처리방침", privacy, desc="lamplit.kr은 일반 이용자에게 회원 가입·로그인·쿠키가 없습니다. 방문 수만 쿠키 없이 셉니다. 의료진 공간 가입 정보, 기기에 남는 것, 외부 서비스를 안내합니다.")
@@ -1123,7 +1134,7 @@ about = f"""
 <img src="../assets/kim-kyoungwoo.jpg" alt="신경과 전문의 김경우 (그림)" width="200" height="200" style="border-radius:12px;max-width:100%;height:auto">
 <div style="flex:1;min-width:240px">
 <p style="margin-top:0;font-size:1.25rem"><b>신경과 전문의 김경우</b></p>
-<p>램플릿의 모든 설명 카드와 약 정보를 직접 쓰고 감수합니다. 진료실에서 다 못 한 설명을, 집에서 큰 글씨로 다시 볼 수 있게 만들고 있습니다.</p>
+<p>램플릿의 설명 카드를 쓰고 감수합니다. 약 사전의 부작용과 약 조합 확인은 식약처 자료를 정해진 규칙으로 자동 정리한 것이며, 한 건씩 감수한 내용은 아닙니다. 진료실에서 다 못 한 설명을, 집에서 큰 글씨로 다시 볼 수 있게 만들고 있습니다.</p>
 </div>
 </div>
 <h2>어떤 일을 해 왔나요</h2>
