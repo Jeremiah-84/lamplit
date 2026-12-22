@@ -394,3 +394,29 @@ ol.bres li{display:block}
 .refs{margin:24px 0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .refs ul{margin:8px 0 0;padding-left:20px}
 .refs a{display:inline-block;padding:8px 0}
+
+/* 첫 화면: 감수자, 세 가지 버튼, 먼저 보면 좋은 카드 */
+.byline{display:inline-flex;align-items:center;gap:12px;margin:0 0 24px;color:inherit;text-decoration:none;min-height:52px}
+.byline img{border-radius:50%;width:52px;height:52px;object-fit:cover}
+.byline b{display:block}.byline small{color:var(--quiet);font-size:.95rem}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 28px}
+.door{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:92px;padding:14px 16px;border:1px solid var(--ink);color:var(--ink);background:#fff;text-decoration:none;word-break:keep-all}
+.door b{font-size:1.1rem;font-weight:600}.door b::after{content:"\00a0→"}
+.door small{font-size:.95rem;color:var(--quiet)}
+.door--main{background:var(--ink);color:#fff}.door--main small{color:#e4dfd6}
+.door:hover,.door:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chips span{flex:0 0 100%;color:var(--quiet);font-size:.95rem}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #bdb5a8;color:var(--ink);text-decoration:none}
+.chips a:hover{border-color:var(--ink)}
+@media (max-width:860px){
+ .hero__pic{order:1!important}
+ .hero .issue{display:none}
+ .doors{grid-template-columns:minmax(0,1fr)}.door{min-height:68px;padding:10px 16px}
+ .hero h1{margin-bottom:12px}.hero h1 .hero__main{font-size:min(1.75rem,8.8vw)}
+ nav.main a{padding:0 4px}
+}
+@media (min-width:861px) and (max-width:1180px){
+ .doors{grid-template-columns:minmax(0,1fr)}.door{min-height:68px;padding:10px 16px}
+ .hero h1 .hero__main{font-size:min(2.4rem,4vw)}
+}

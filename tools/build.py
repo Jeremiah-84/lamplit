@@ -39,7 +39,7 @@ CARDS = json.load(open(os.path.join(ROOT, "tools", "cards.json"), encoding="utf-
 CAT_ICON = {"약 먹는 법": "clock", "신경과 증상": "brain", "신경과 약": "pill", "만성질환 약": "pill-bottle", "어르신·가족": "users", "검사·진료": "scan-line"}
 CATS = ["약 먹는 법", "신경과 증상", "신경과 약", "만성질환 약", "어르신·가족", "검사·진료"]
 
-NAV = [("find", "찾기"), ("my", "내 약"), ("share", "나누기"), ("pro", "의료진")]
+NAV = [("find", "증상·약"), ("my", "내 약"), ("share", "지원제도"), ("pro", "의료진")]
 
 
 def e(s):
@@ -160,23 +160,27 @@ def kicker(no, en, ko):
     return f'<p class="kicker"><span class="no">No. {no:02d}</span><span class="en">{en}</span><span class="ko">{ko}</span></p>'
 
 
+HERO_CARDS = ["headache-overuse", "numbness", "memory", "parkinson-timing", "sleeping-pills", "home-bp"]
+HERO_LEAD = "두통·치매·파킨슨·손발 저림부터 약 부작용까지, 큰 글씨와 쉬운 말로. 로그인 없이 바로 읽으세요."
+HERO_H1 = '<h1 data-part><span class="hero__pre">바쁜 진료실과 집 사이, 다음 한 걸음을 비추다</span><span class="hero__main"><span class="hero__mark">진료실에서 들은 설명,</span><br><span class="hero__mark">집에서 다시</span></span></h1>'
+
 home = f"""
 <section class="band hero" id="hero" data-enter>
 <div class="wrap hero__grid">
 <div class="hero__words">
 <p class="issue" data-part><span>The Care Issue</span><span>2026 겨울</span></p>
-<h1 data-part><span class="hero__pre">바쁜 진료실과 집 사이,</span><span class="hero__main"><span class="hero__mark">다음 한 걸음을 비추다</span></span></h1>
-<p class="lead" data-part>신경과 전문의가 감수한 설명 카드와 식약처 약 정보. 로그인 없이 바로 읽으세요.</p>
-<div data-part>
-{search_box("", "진료실에서 카드 이름을 들으셨나요?")}
+{HERO_H1}
+<p class="lead" data-part>{HERO_LEAD}</p>
+<a class="byline" data-part href="about/"><img src="assets/kim-kyoungwoo.jpg" alt="" width="52" height="52"><span><b>{e(REVIEWER)}</b><small>설명 카드를 쓰고 감수합니다&nbsp;→</small></span></a>
+<div class="doors" data-part>
+<a class="door door--main" href="cards/"><b>설명 카드 찾기</b><small>진료실에서 들은 설명 다시 보기</small></a>
+<a class="door" href="find/check/"><b>내 약 확인하기</b><small>같이 먹어도 되는지 보기</small></a>
+<a class="door" href="my/visit/"><b>진료 질문 정리하기</b><small>물어볼 것 미리 적기</small></a>
 </div>
-<ol class="toc" data-part aria-label="이번 호 차례">
-<li><a href="find/"><span class="no">01</span><b>찾기</b><small>설명 카드 · 약 부작용 · 약 이야기</small></a></li>
-<li><a href="my/"><span class="no">02</span><b>내 약</b><small>내 약과 부모님 약 목록</small></a></li>
-<li><a href="share/"><span class="no">03</span><b>나누기</b><small>장기요양보험 · 치매 지원 · 산정특례 자료</small></a></li>
-<li><a href="ai/"><span class="no">04</span><b>AI 배우기</b><small>처음 쓰는 분도 하루 한 장씩</small></a></li>
-<li><a href="pro/"><span class="no">05</span><b>의료진</b><small>소식과 진료 도구</small></a></li>
-</ol>
+<div data-part>
+{search_box("", "카드 이름을 들으셨나요?")}
+<p class="chips"><span>먼저 보면 좋은 카드</span>{"".join(f'<a href="cards/{x["slug"]}/">{e(x["short"])}</a>' for k in HERO_CARDS for x in CARDS if x["slug"] == k)}</p>
+</div>
 </div>
 <figure class="hero__pic" data-part><div class="hero__cover"><img src="assets/hero-cover-3.jpg" alt="잡지 표지처럼 꾸민 그림: 병원 정원 산책로에서 흰 가운을 입은 의사가 태블릿을 보며 환자복 차림의 할머니와 나란히 걷는 모습" width="864" height="1152"><video class="loopvid hero__walk" muted loop playsinline preload="none" width="790" height="820" aria-hidden="true" tabindex="-1" data-loop><source data-src="assets/hero-walk.webm" type="video/webm"><source data-src="assets/hero-walk.mp4" type="video/mp4"></video><button class="hero__pause" type="button" title="이 페이지의 움직이는 그림 멈춤·재생" hidden>멈춤</button></div><figcaption>표지 · AI 생성 이미지</figcaption></figure>
 </div>
@@ -186,7 +190,7 @@ home = f"""
 <div class="wrap">
 {kicker(1, "Explained", "진료실 설명 카드")}
 <div class="spread">
-<h2>진료실에서 들은 설명을, 집에서 다시</h2>
+<h2>분야별로 모은 설명 카드</h2>
 <p class="lead">의사가 자주 하는 설명을 큰 글씨 카드로 정리했어요.<br>분야를 골라보세요.</p>
 </div>
 <ol class="index" data-reveal="stagger">
@@ -233,7 +237,7 @@ home = f"""
 
 <section class="band" id="share">
 <div class="wrap">
-{kicker(4, "Resources", "나누기 · 자료실")}
+{kicker(4, "Resources", "지원제도 · 자료실")}
 <div class="spread">
 <h2>진료실 밖에서 꼭 필요한 자료</h2>
 <p class="lead">진단을 받은 뒤 환자와 가족이 실제로 찾아야 하는 제도와 신청 방법을 쉬운 말로 모았어요.</p>
@@ -312,7 +316,7 @@ page("", "", home, cards_js=True, home=True,
 
 # ---------- 찾기 ----------
 find = f"""
-<h1>찾기</h1>
+<h1>증상·약 찾기</h1>
 <p class="lead">처음 오셨다면 여기서 시작하세요. 진료실에서 들은 설명, 내 약의 부작용, 모르는 알약, 약 이야기를 찾습니다.</p>
 {search_box("../")}
 <h2>진료실 설명 카드</h2>
@@ -341,7 +345,7 @@ find = f"""
 </a>
 {ad_slot()}
 """
-page("find", "찾기", find, cur="find", cards_js=True)
+page("find", "증상·약 찾기", find, cur="find", cards_js=True)
 
 # ---------- 약 이야기 (약의 역사) ----------
 # drug-adr 포털의 약의 역사 페이지(tools/history/)를 램플릿 머리·꼬리 안으로 옮겨 그림.
@@ -438,7 +442,7 @@ with open(os.path.join(ROOT, "find", "history", "history.css"), "w", encoding="u
     f.write("/* 자동 생성: tools/build.py가 tools/history/portal.css를 .hist 안으로 가둔 것 */\n" + _scope(_rd("portal.css")) + "\n" + _style)
 
 history_page = f"""
-<div class="crumb"><a href="../">찾기</a> › 약 이야기</div>
+<div class="crumb"><a href="../">증상·약</a> › 약 이야기</div>
 <h1>약의 역사, 허가일로 따라가기</h1>
 <p class="lead">지금 우리가 먹는 약들이 언제, 어떤 계기로 세상에 나왔는지 시간 순서로 모았어요. 점 하나가 약 하나이고, 점을 누르면 개발 배경과 그 시절 이야기가 나와요.</p>
 <div class="hist">
@@ -556,7 +560,7 @@ def _plinks(h):
 
 def _crumb(t, mid=None):
     m = f' › <a href="/find/guides/">상황별 가이드</a>' if mid else ""
-    return f'<div class="crumb"><a href="/find/">찾기</a>{m} › {t}</div>'
+    return f'<div class="crumb"><a href="/find/">증상·약</a>{m} › {t}</div>'
 
 def port_page(src, out, title, desc, crumb_t, sub=False):
     h = _prd(src)
@@ -574,8 +578,8 @@ def port_page(src, out, title, desc, crumb_t, sub=False):
     js = "\n".join(scripts)
     # drug.html 은 제목 줄(crumb)을 스스로 다시 그림 → 램플릿 식으로
     js = js.replace("C.innerHTML=`<a href=\"index.html\">홈</a> / <a href=\"drug.html\">약 사전</a>${crumb?' / '+esc(crumb):''}`",
-                    "C.innerHTML=`<a href=\"/find/\">찾기</a> › <a href=\"/find/drug/\">약 사전</a>${crumb?' › '+esc(crumb):''}`")
-    js = js.replace("C.innerHTML='<a href=\"index.html\">홈</a> / 약 사전'", "C.innerHTML='<a href=\"/find/\">찾기</a> › 약 사전'")
+                    "C.innerHTML=`<a href=\"/find/\">증상·약</a> › <a href=\"/find/drug/\">약 사전</a>${crumb?' › '+esc(crumb):''}`")
+    js = js.replace("C.innerHTML='<a href=\"index.html\">홈</a> / 약 사전'", "C.innerHTML='<a href=\"/find/\">증상·약</a> › 약 사전'")
     if src == "drug.html":
         # 부작용 위에 '이 약은' 설명: 쉬운 말(램플릿 easy.json, 감수 중) + 식약처 약효 분류·허가 효능·효과(brief.json, 원문)
         js = js.replace('out.innerHTML=`<div class="layout"><div>', 'const AB=await aboutHtml(id,r);out.innerHTML=`<div class="layout"><div>${AB}', 1)
@@ -632,7 +636,7 @@ for _g, _t in [("acetaminophen", "감기약과 진통제, 같이 먹어도 될�
 # ---------- 안전 소식 (식약처 회수·판매중지) ----------
 # 자료: drug-adr 가 매주 받는 docs/data/news.json (pipeline/news.py)
 news_page = f"""
-<div class="crumb"><a href="../">찾기</a> › 안전 소식</div>
+<div class="crumb"><a href="../">증상·약</a> › 안전 소식</div>
 <h1>안전 소식</h1>
 <p class="lead">식약처가 발표한 의약품 <b>회수·판매중지</b> 소식을 매주 모아 보여 드려요. 내가 먹는 약 이름이 보이면 약을 스스로 끊지 말고, 처방받은 병원이나 약국에 먼저 물어보세요.</p>
 <div class="newsbar"><input id="nq" type="search" placeholder="약 이름이나 회사 이름으로 찾기" aria-label="소식 안에서 찾기"><span id="nmeta" class="nmeta"></span></div>
@@ -734,7 +738,7 @@ def _sig(slug, name, red, yel, grn):
 <div class="sg yel"><h3><span class="dot"></span>노랑 · 며칠 안에 진료 예약</h3><ul>{li(yel)}</ul></div>
 <div class="sg grn"><h3><span class="dot"></span>초록 · 지켜보고 다음 진료 때 말하기</h3><ul>{li(grn)}</ul></div></section>"""
 signal_page = f"""
-<p class="crumb"><a href="../">찾기</a> › 증상 신호등</p>
+<p class="crumb"><a href="../">증상·약</a> › 증상 신호등</p>
 <h1>증상 신호등</h1>
 <p class="lead">두통·어지럼·저림·떨림이 있을 때, 바로 응급실에 가야 하는지(빨강), 며칠 안에 진료를 봐야 하는지(노랑), 지켜봐도 되는지(초록) 가늠해 보세요.</p>
 <div class="box warn"><b>얼굴 한쪽 처짐, 한쪽 팔다리 힘 빠짐, 말이 어눌함</b> 가운데 하나라도 갑자기 생기면 기다리지 말고 <b>바로 119</b>에 전화하세요. 증상이 좋아져도 가야 해요. 뇌졸중은 몇 시간 안에 치료를 받아야 결과가 좋아요.</div>
@@ -757,7 +761,7 @@ page("find/signal", "증상 신호등", signal_page, cur="find", desc="두통·�
 
 # ---------- 알약 모양 · 바코드 ----------
 pill_page = f"""
-<div class="crumb"><a href="../">찾기</a> › 알약 모양 · 바코드</div>
+<div class="crumb"><a href="../">증상·약</a> › 알약 모양 · 바코드</div>
 <h1>알약 모양 · 바코드로 찾기</h1>
 <p class="lead">이름을 모르는 알약은 <b>새긴 글자·모양·색</b>으로, 약 상자는 <b>바코드</b>로 찾아요. 사진으로 알약을 알아맞히는 기능이 아니라, 식약처 낱알식별 자료에서 고르는 방식이에요.</p>
 <div id="pillapp" data-base="{P}data/" data-vendor="{P}vendor/barcode/">
@@ -782,7 +786,7 @@ page("find/pill", "알약 모양 · 바코드", pill_page, cur="find", desc="이
 
 # ---------- 설명 카드 목록 ----------
 cards = f"""
-<div class="crumb"><a href="../find/">찾기</a> › 설명 카드</div>
+<div class="crumb"><a href="../find/">증상·약</a> › 설명 카드</div>
 <h1>진료실 설명 카드</h1>
 <p class="lead">진료실에서 의사가 자주 하는 설명을 큰 글씨로 정리했습니다. 의사에게 들은 카드 이름(예: “두통약 카드”)을 찾아보세요.</p>
 {search_box("../")}
@@ -806,7 +810,7 @@ for c in CARDS:
     links = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in c.get("refs", []))
     refs = f'<div class="refs" id="refs"><b>근거 원문 보기</b><ul>{links}</ul></div>' if links else ""
     body = f"""
-<div class="crumb"><a href="../../find/">찾기</a> › <a href="../">설명 카드</a> › {e(c['short'])}</div>
+<div class="crumb"><a href="../../find/">증상·약</a> › <a href="../">설명 카드</a> › {e(c['short'])}</div>
 <article id="card">
 <h1>{e(c['title'])}</h1>
 <div class="box src">감수: <a href="../../about/">{e(REVIEWER)}</a> &nbsp;|&nbsp; 감수일: {e(date)}{refs and " &nbsp;|&nbsp; <a href=" + chr(34) + "#refs" + chr(34) + ">근거 원문</a>"}</div>
@@ -912,7 +916,7 @@ page("my/read", "약봉투 읽어주기", bag, cur="my",
      extra_head='<link rel="stylesheet" href="../../assets/wallet.css">\n<link rel="stylesheet" href="../../assets/read.css">\n<script src="../../assets/read.js" defer></script>\n')
 
 
-# ---------- 나누기 = 환자·가족 자료실 ----------
+# ---------- 지원제도 = 환자·가족 자료실 ----------
 def res(id_, no, en, title, lead, body, links):
     ls = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t} ↗</a></li>' for t, u in links)
     return f"""<article class="res" id="{id_}">
@@ -926,7 +930,7 @@ def res(id_, no, en, title, lead, body, links):
 
 share = f"""
 <header class="mag-head">
-<p class="kicker"><span class="en">Resources</span><span class="ko">나누기 · 자료실</span></p>
+<p class="kicker"><span class="en">Resources</span><span class="ko">지원제도 · 자료실</span></p>
 <h1>진료실 밖에서 꼭 필요한 자료</h1>
 <p class="lead">진단을 받은 뒤 환자와 가족이 실제로 알아보게 되는 제도를 쉬운 말로 정리했어요. 금액과 기준은 자주 바뀌니, 신청 전에 아래 기관에서 꼭 다시 확인하세요.</p>
 <p class="meta">2026년 12월 20일 기준 · 감수: {e(REVIEWER)} · 감수일: {GUIDE_REVIEWED}</p>
@@ -979,7 +983,7 @@ share = f"""
 <div class="box src">이 자료는 일반적인 안내예요. 실제 대상 여부와 금액은 기관의 판단을 따릅니다. 틀린 곳이나 더 필요한 자료가 있으면 <a href="../about/#report">알려 주세요</a>.</div>
 {ad_slot()}
 """
-page("share", "나누기 · 자료실", share, cur="share", desc="장기요양보험, 치매 지원, 산정특례 등 진단 뒤 환자와 가족에게 필요한 제도를 쉬운 말로 정리한 자료실.")
+page("share", "지원제도 · 자료실", share, cur="share", desc="장기요양보험, 치매 지원, 산정특례 등 진단 뒤 환자와 가족에게 필요한 제도를 쉬운 말로 정리한 자료실.")
 
 
 # ---------- 의료진 ----------
