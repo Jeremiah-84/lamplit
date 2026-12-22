@@ -197,7 +197,8 @@ const yearOf=d=>d.y;
 
 // ── 점 타임라인 ───────────────────────────────────────────
 const D0=1800,D1=2027,MINSPAN=12;           // 전체 범위와 가장 크게 확대했을 때 보이는 햇수
-let view={a:1815,b:2027},goal={a:1815,b:2027},pts=[],evs=[],W=0,PH=0,raf=0,last=0,vel=0,flyQ=[],fly=false,moreA=1,pulse=null,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const START=1921;                          // 처음 열 때 보이는 첫 해 (끝은 지금까지, '전체'를 누르면 1815년부터)
+let view={a:START,b:2027},goal={a:START,b:2027},pts=[],evs=[],W=0,PH=0,raf=0,last=0,vel=0,flyQ=[],fly=false,moreA=1,pulse=null,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const plot=$('plot'),brush=$('brush'),tip=$('tip'),stage=$('stage');
 const xOf=y=>(y-view.a)/(view.b-view.a)*W;
 const clampView=v=>{let s=Math.min(Math.max(v.b-v.a,MINSPAN),D1-D0),a=Math.min(Math.max(v.a,D0),D1-s);return{a,b:a+s}};
@@ -513,7 +514,7 @@ Promise.all([fetch('history.json').then(r=>r.json()),fetch(Portal.DATA+'history_
   const cur=new Set(H.drugs.map(d=>d.id));
   ALL=(all.items||[]).filter(r=>!cur.has(r[0])&&+r[3].slice(0,4)>=D0).map(([id,ko,brand,d,item,seq])=>{const y=+d.slice(0,4),doy=(+d.slice(5,7)-1)*30.4+(+d.slice(8,10));return{id,ko,brand,d,item,seq,t:y+doy/366}});
   cats_();build();render();
-  const id=decodeURIComponent(location.hash.slice(1));if(id){if(cur.has(id))open(id,false);else{const it=ALL.find(x=>x.id===id);if(it)openMini(it)}}
+  const id=decodeURIComponent(location.hash.slice(1));if(id){if(cur.has(id)){if(H.drugs.find(d=>d.id===id).y<START)setGoal({a:1815,b:2027},true);open(id,false)}else{const it=ALL.find(x=>x.id===id);if(it)openMini(it)}}
 });
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-id]');if(c&&!c.classList.contains('off')){open(c.dataset.id);return}

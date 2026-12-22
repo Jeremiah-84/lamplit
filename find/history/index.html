@@ -13,7 +13,7 @@
 <meta property="og:description" content="아스피린부터 최신 약까지, 우리가 먹는 약이 언제 어떻게 세상에 나왔는지 허가일 순서로 살펴보세요.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Gowun+Batang:wght@400;700&display=swap">
-<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/site.css?v=3052913b">
 <script>document.documentElement.classList.add('js');try{var s=localStorage.getItem('lamplit.size');if(s)document.documentElement.setAttribute('data-size',s)}catch(e){}</script>
 <link rel="stylesheet" href="history.css">
 </head>
@@ -113,7 +113,8 @@ const yearOf=d=>d.y;
 
 // ── 점 타임라인 ───────────────────────────────────────────
 const D0=1800,D1=2027,MINSPAN=12;           // 전체 범위와 가장 크게 확대했을 때 보이는 햇수
-let view={a:1815,b:2027},goal={a:1815,b:2027},pts=[],evs=[],W=0,PH=0,raf=0,last=0,vel=0,flyQ=[],fly=false,moreA=1,pulse=null,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const START=1921;                          // 처음 열 때 보이는 첫 해 (끝은 지금까지, '전체'를 누르면 1815년부터)
+let view={a:START,b:2027},goal={a:START,b:2027},pts=[],evs=[],W=0,PH=0,raf=0,last=0,vel=0,flyQ=[],fly=false,moreA=1,pulse=null,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const plot=$('plot'),brush=$('brush'),tip=$('tip'),stage=$('stage');
 const xOf=y=>(y-view.a)/(view.b-view.a)*W;
 const clampView=v=>{let s=Math.min(Math.max(v.b-v.a,MINSPAN),D1-D0),a=Math.min(Math.max(v.a,D0),D1-s);return{a,b:a+s}};
@@ -429,7 +430,7 @@ Promise.all([fetch('https://jeremiah-84.github.io/drug-adr/portal/history.json')
   const cur=new Set(H.drugs.map(d=>d.id));
   ALL=(all.items||[]).filter(r=>!cur.has(r[0])&&+r[3].slice(0,4)>=D0).map(([id,ko,brand,d,item,seq])=>{const y=+d.slice(0,4),doy=(+d.slice(5,7)-1)*30.4+(+d.slice(8,10));return{id,ko,brand,d,item,seq,t:y+doy/366}});
   cats_();build();render();
-  const id=decodeURIComponent(location.hash.slice(1));if(id){if(cur.has(id))open(id,false);else{const it=ALL.find(x=>x.id===id);if(it)openMini(it)}}
+  const id=decodeURIComponent(location.hash.slice(1));if(id){if(cur.has(id)){if(H.drugs.find(d=>d.id===id).y<START)setGoal({a:1815,b:2027},true);open(id,false)}else{const it=ALL.find(x=>x.id===id);if(it)openMini(it)}}
 });
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-id]');if(c&&!c.classList.contains('off')){open(c.dataset.id);return}
@@ -451,7 +452,7 @@ addEventListener('resize',()=>H&&measure());
 이 사이트의 정보는 일반적인 안내이며 진료를 대신하지 않습니다. 약은 의사·약사와 상의 없이 끊거나 바꾸지 마세요.<br>
 운영: 노트랩(NoteLab) · 감수: 신경과 전문의 김경우
 </div></footer>
-<script src="../../assets/site.js"></script>
+<script src="../../assets/site.js?v=41d0aac6"></script>
 <script defer src="/assets/cfa.js"></script>
 </body>
 </html>
