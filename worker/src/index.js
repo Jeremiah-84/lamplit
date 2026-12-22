@@ -48,7 +48,9 @@ function cors(req) {
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
-  if (ORIGINS.includes(o)) h["Access-Control-Allow-Origin"] = o;
+  // 메디스캔 프로 확장(급여체크 탭)의 로그인. 쿠키를 쓰지 않고 토큰을 직접 붙여야 하므로 확장 주소를 허용해도 남의 로그인은 쓸 수 없다.
+  // 크롬·엣지 스토어 판과 시험용(압축 해제) 판은 주소가 서로 달라 확장 주소 전체를 받는다.
+  if (ORIGINS.includes(o) || /^chrome-extension:\/\/[a-p]{32}$/.test(o)) h["Access-Control-Allow-Origin"] = o;
   return h;
 }
 
