@@ -82,10 +82,15 @@
   var hero = document.querySelector('[data-enter]');
   if (hero) requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add('is-in'); }); });
   // 그림 위에 겹치는 반복 영상(표지 산책, 찻잔 김): 그림이 먼저 보이고, 화면 가까이 오면 불러와 재생.
-  // 데이터 절약·움직임 줄이기면 그림 그대로. 표지의 멈춤 버튼은 페이지의 모든 영상을 함께 멈춘다.
+  // 움직임 줄이기·데이터 절약이거나 브라우저가 자동 재생을 막으면 멈춘 그림에 '재생' 버튼을 보이고, 누르면 재생.
+  // 표지의 버튼은 페이지의 모든 영상을 함께 멈추고 재생한다. 고른 상태는 기억한다(lamplit.motion).
   var loops = [].slice.call(document.querySelectorAll('[data-loop]'));
-  if (loops.length && !calm && 'IntersectionObserver' in window && !(navigator.connection && navigator.connection.saveData)) {
-    var pauseBtn = document.querySelector('.hero__pause'), stopped = false;
+  if (loops.length && 'IntersectionObserver' in window) {
+    var pauseBtn = document.querySelector('.hero__pause'), choice = null;
+    try { choice = localStorage.getItem('lamplit.motion'); } catch (e) {}
+    var saver = !!(navigator.connection && navigator.connection.saveData);
+    var stopped = choice ? choice === 'off' : calm || saver;
+    var label = function () { if (pauseBtn) { pauseBtn.textContent = stopped ? '▶ 재생' : '멈춤'; pauseBtn.hidden = false; } };
     var sync = function (v) {
       if (stopped || !v.inView) { v.pause(); return; }
       if (!v.loaded) {
@@ -93,14 +98,17 @@
         v.querySelectorAll('source').forEach(function (s) { s.src = s.getAttribute('data-src'); });
         v.muted = true; v.load();
       }
-      var p = v.play(); if (p) p.catch(function () {});
+      var p = v.play();
+      if (p) p.catch(function (e) { if (e && e.name === 'NotAllowedError') { stopped = true; label(); } });
     };
     loops.forEach(function (v) {
-      v.addEventListener('playing', function () { v.classList.add('is-on'); if (pauseBtn) pauseBtn.hidden = false; });
+      v.addEventListener('playing', function () { v.classList.add('is-on'); label(); });
     });
+    if (stopped) label();
     if (pauseBtn) pauseBtn.addEventListener('click', function () {
       stopped = !stopped;
-      pauseBtn.textContent = stopped ? '재생' : '멈춤';
+      try { localStorage.setItem('lamplit.motion', stopped ? 'off' : 'on'); } catch (e) {}
+      label();
       loops.forEach(sync);
     });
     var startLoops = function () {
