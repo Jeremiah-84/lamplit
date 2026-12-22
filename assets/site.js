@@ -45,7 +45,12 @@
       if (!q) return [];
       return LAMPLIT_CARDS.filter(function (c) {
         return (c.short + c.title + c.gist).replace(/\s+/g, '').indexOf(q) >= 0;
-      });
+      }).sort(function (a, b) { return rank(a, q) - rank(b, q); });
+    }
+    // 카드 이름이 맞는 것 먼저, 그다음 제목, 마지막이 본문
+    function rank(c, q) {
+      var s = c.short.replace(/\s+/g, '');
+      return s === q ? 0 : s.indexOf(q) >= 0 ? 1 : c.title.replace(/\s+/g, '').indexOf(q) >= 0 ? 2 : 3;
     }
     input.addEventListener('input', function () {
       var r = find(input.value);

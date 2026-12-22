@@ -401,7 +401,7 @@ ol.bres li{display:block}
 .byline b{display:block}.byline small{color:var(--quiet);font-size:.95rem}
 .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 28px}
 .door{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:92px;padding:14px 16px;border:1px solid var(--ink);color:var(--ink);background:#fff;text-decoration:none;word-break:keep-all}
-.door b{font-size:1.1rem;font-weight:600}.door b::after{content:" →"}
+.door b{font-size:1.1rem;font-weight:600}.door b::after{content:"\00a0→"}
 .door small{font-size:.95rem;color:var(--quiet)}
 .door--main{background:var(--ink);color:#fff}.door--main small{color:#e4dfd6}
 .door:hover,.door:focus-visible{box-shadow:0 0 0 2px var(--accent)}
@@ -413,6 +413,10 @@ ol.bres li{display:block}
  .hero__pic{order:1!important}
  .hero .issue{display:none}
  .doors{grid-template-columns:minmax(0,1fr)}.door{min-height:68px;padding:10px 16px}
- .hero h1{margin-bottom:12px}.hero h1 .hero__main{font-size:1.75rem}
+ .hero h1{margin-bottom:12px}.hero h1 .hero__main{font-size:min(1.75rem,8.8vw)}
  nav.main a{padding:0 4px}
+}
+@media (min-width:861px) and (max-width:1180px){
+ .doors{grid-template-columns:minmax(0,1fr)}.door{min-height:68px;padding:10px 16px}
+ .hero h1 .hero__main{font-size:min(2.4rem,4vw)}
 }
