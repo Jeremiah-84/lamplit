@@ -1,30 +1,23 @@
-/* 첫 화면 '약 하나가 점 하나': 크기는 그대로 두고, 페이지를 스크롤하면 연도가 좌우로 흐른다.
-   손가락·마우스로 끌거나 아래 막대를 끌어도 움직인다. 자료를 못 받으면 원래 그림이 그대로 남는다. */
+/* 첫 화면 '약 하나가 점 하나': 크기는 그대로 두고, 페이지를 스크롤하면 2000년에서 2026년까지 좌우로 흐른다.
+   더 옛날은 손가락·마우스로 끌거나 아래 막대로 본다(다시 스크롤하면 제자리로). 자료를 못 받으면 원래 그림이 그대로 남는다. */
 (function () {
   var pic = document.querySelector('.story__pic'), sec = document.getElementById('story');
   if (!pic || !sec || !window.fetch || !('IntersectionObserver' in window)) return;
   var DATA = 'https://jeremiah-84.github.io/drug-adr/';
-  var D0 = 1800, D1 = 2027, FIRST = 1812, LAST = 2029;
+  var D0 = 1800, D1 = 2027, FIRST = 1812, LAST = 2029, FROM = 2000; // FROM: 스크롤 시작 때 표 오른쪽 끝의 해
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var stick = sec.querySelector('.story__stick'), track = pic.parentNode;
   var W = 0, H = 0, SPAN = 56, ppy = 1, base = 0, barY = 0, BAR = 36;
   var small = [], big = [], eras = [], events = [];
   var cv, g, glow, bgFill;
-  var a = FIRST, goal = FIRST, offset = 0, vel = 0, lean = 0, leanV = 0;
+  var a = FIRST, goal = FIRST, vel = 0, lean = 0, leanV = 0;
   var raf = 0, last = 0, visible = false, drag = null, fling = 0, moved = false;
   var clamp = function (v, lo, hi) { return Math.max(lo, Math.min(hi, v)); };
   var smooth = function (t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
-  var maxA = function () { return LAST - SPAN; };
+  var maxA = function () { return LAST - SPAN; }, minA = function () { return FROM - SPAN; };
 
-  // ── 스크롤 위치 ↔ 연도 ── 약이 드문 옛날은 빨리, 약이 몰린 요즘은 천천히 지나간다
-  var pace = function (p) { return .4 * p + .6 * (1 - Math.pow(1 - p, 2.6)); };
-  var HOLD0 = .03, HOLD1 = .05; // 처음과 끝에서 잠깐 머묾
-  var yearAt = function (p) { return FIRST + (maxA() - FIRST) * pace(clamp((p - HOLD0) / (1 - HOLD0 - HOLD1), 0, 1)); };
-  var progressOf = function (year) {
-    var lo = 0, hi = 1, t = (year - FIRST) / (maxA() - FIRST);
-    for (var i = 0; i < 24; i++) { var m = (lo + hi) / 2; if (pace(m) < t) lo = m; else hi = m; }
-    return HOLD0 + lo * (1 - HOLD0 - HOLD1);
-  };
+  // ── 스크롤 위치 → 연도 ── 처음과 끝에서 잠깐 머묾
+  var yearAt = function (p) { return minA() + (maxA() - minA()) * clamp((p - .06) / .84, 0, 1); };
   // 화면에 머무는 구간: 지금까지 지나온 길이(at)와 전체 길이(len). PC는 꼭지 전체가, 휴대폰은 표만 머문다
   var pin = function () {
     var r, s = getComputedStyle(pic);
@@ -40,19 +33,10 @@
   };
   var fromScroll = function () {
     if (calm) return;
-    if (pin()) offset = 0;
-    goal = clamp(yearAt(progress()) + offset, FIRST, maxA());
+    goal = yearAt(progress());
     kick();
   };
-  // 끌어서 옮길 때: 표가 화면에 머무는 동안은 페이지 스크롤도 같은 자리로 맞춰, 이어서 스크롤해도 튀지 않는다
-  var moveTo = function (year) {
-    goal = clamp(year, FIRST, maxA());
-    var q = calm ? null : pin();
-    if (q) {
-      scrollTo({ top: scrollY - q.at + progressOf(goal) * q.len, behavior: 'instant' });
-    } else if (!calm) offset = goal - yearAt(progress());
-    kick();
-  };
+  var moveTo = function (year) { goal = clamp(year, FIRST, maxA()); kick(); };
 
   // ── 자리 계산 ── 확대·축소가 없으므로 크기가 바뀔 때 한 번만
   var R = 2.1, CELL = 5.5;
@@ -97,10 +81,10 @@
 
   // ── 그리기 ──
   function draw() {
-    var x0 = (a - D0) * ppy, p = (a - FIRST) / (maxA() - FIRST);
+    var x0 = (a - D0) * ppy, p = clamp((a - minA()) / (maxA() - minA()), 0, 1);
     var speed = Math.min(1, Math.abs(vel) / 60);
     // 오른쪽에서 들어오는 점은 바닥에서 솟아오른다. 끝에 닿으면 마지막 해까지 다 올라온다.
-    var edge = calm ? 0 : W * .2 * (1 - smooth((p - .8) / .2));
+    var edge = calm ? 0 : W * .2 * (1 - smooth((p - .5) / .5));
     var rise = function (sx) { return edge < 1 ? 1 : clamp((W - sx) / edge, 0, 1); };
     var bend = function (h) { return lean * Math.pow(h / 200, 1.3); }; // 움직이는 방향으로 풀잎처럼 휘었다 돌아옴
     g.clearRect(0, 0, W, H);
@@ -108,7 +92,7 @@
     g.fillStyle = bgFill; g.fillRect(0, 0, W, H);
 
     // 뒤에 크게 흐르는 연도
-    var now = Math.round(clamp(a + SPAN * p, 1815, 2026));
+    var now = Math.round(a + SPAN - (LAST - 2026) * p);
     g.textAlign = 'center'; g.textBaseline = 'middle';
     g.font = '500 ' + Math.round(Math.min(W * .24, H * .56)) + 'px "Cormorant Garamond",Georgia,serif';
     g.fillStyle = 'rgba(246,226,180,' + (.09 + .07 * speed).toFixed(3) + ')';
