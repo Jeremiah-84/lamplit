@@ -79,6 +79,7 @@ cards/guillain-barre/||||길랭바레,길랑바레,다리 힘,힘이 빠,마비|
 cards/multiple-sclerosis/||||다발성경화증,다발성 경화증,탈수초,시신경염|
 cards/antiplatelet/||||아스피린,클로피도그렐,플라빅스,항혈소판,피 묽게,피를 묽게|aspirin,clopidogrel
 cards/triptan/||||트립탄,편두통약,이미그란,조믹,수마트립탄,편두통|sumatriptan,zolmitriptan
+cards/cgrp-injection/||||편두통 주사,CGRP,엠겔러티,아조비,예방 주사,편두통|galcanezumab,fremanezumab
 cards/botox-headache/||||보톡스,보툴리눔,만성편두통,두통 주사,편두통|
 cards/lecanemab/||||레켐비,레카네맙,치매 주사,치매 신약,아밀로이드,치매|
 cards/choline/||||콜린,글리아티린,뇌영양제,뇌 영양제,콜린알포,종근당글리아티린|choline alfoscerate
@@ -94,6 +95,7 @@ cards/anticoagulant-bleeding/||||출혈,멍,코피,항응고제,와파린,엘리
 cards/seizure-first-aid/||||발작,경련,뇌전증,간질,거품,응급처치,쓰러|
 cards/stroke-recurrence/||||뇌졸중 재발,재발,뇌졸중,뇌경색,중풍|
 cards/antidepressant-timing/||||우울증약,항우울제,우울증 약,렉사프로,프로작,공황|escitalopram,sertraline,fluoxetine
+cards/bp-forever/||||혈압약,혈압 약,고혈압,평생,못 끊,끊어도 되나|
 cards/low-bp/||||저혈압,혈압이 낮,낮은 혈압,혈압약,고혈압|
 cards/statin-need/||||콜레스테롤,고지혈증,스타틴,이상지질,LDL,고지혈증약|atorvastatin,rosuvastatin
 cards/metformin-stomach/||||메트포르민,당뇨약,당뇨 약,설사,속이 불편,당뇨|metformin
@@ -104,8 +106,10 @@ cards/thyroid/||||갑상선,갑상샘,씬지로이드,갑상선약,신지로이�
 cards/diuretic/||||이뇨제,소변약,소변 약,라식스,붓기,부종|furosemide,hydrochlorothiazide
 cards/prostate-dizzy/||||전립선,전립샘,전립선약,소변,탐스로신,하루날|tamsulosin
 cards/gout/||||통풍,요산,알로푸리놀,페북소스타트,콜히친,엄지발가락|allopurinol,febuxostat,colchicine
+cards/glp1/||||위고비,마운자로,삭센다,비만 주사,다이어트,살 빼는,비만,체중|semaglutide,tirzepatide,liraglutide
 cards/bp-side-effects/||||혈압약,혈압 약,마른기침,기침,다리 부종,붓기,고혈압|amlodipine
 cards/statin-muscle/||||스타틴,근육통,콜레스테롤,고지혈증약,근육|atorvastatin,rosuvastatin,simvastatin
+cards/hypoglycemia/||||저혈당,식은땀,손이 떨,혈당,당뇨,당 떨어|
 cards/ppi/||||위장약,위장 약,위산,역류,오메프라졸,넥시움,PPI|omeprazole,esomeprazole,lansoprazole,pantoprazole
 cards/osteoporosis-drug/||||골다공증,포사맥스,골밀도,뼈,골절|alendronate,risedronate
 cards/hair-loss/||||탈모,머리카락,머리 빠,머리가 빠,원형탈모|
@@ -117,10 +121,12 @@ cards/stomach-upset/||||속쓰림,속이 쓰,위 아파,위장,소화,메스꺼,
 cards/patch/||||패치,붙이는 약,파스,엑셀론,펜타닐,리바스티그민|
 cards/herbal/||||한약,한방,한의원,보약,탕약|
 cards/coffee/||||커피,카페인,녹차,에너지음료|
+cards/ran-out/||||약이 떨어,약 떨어,휴일,연휴,약이 없,문 연 약국|
 cards/travel/||||여행,비행기,해외여행,시차,출국,기내|
 cards/meal-timing/||||식전,식후,취침 전,공복,약 먹는 시간,빈속|
 cards/missed-dose/||||약 깜빡,깜빡했,약 잊,약을 안 먹,건너뛰,못 먹었,안 먹었,빼먹,두 번 먹|
 cards/many-hospitals/||||여러 병원,약이 겹,중복,약이 많,내가 먹는 약|
+cards/painkillers/||||진통제,타이레놀,소염진통제,이부프로펜,부루펜,해열제,아세트아미노펜|acetaminophen,ibuprofen,naproxen
 cards/cold-medicine/||||감기약,종합감기약,감기,콧물약,판콜,판피린,기침|
 cards/food-drug/||||자몽,우유,음식,청국장,시금치,녹색 채소,와파린|warfarin
 cards/mri-before/||||MRI,엠알아이,폐소공포,심박동기,금속,임플란트,보청기|
@@ -142,6 +148,7 @@ cards/persuade-parent/||||부모님,병원 안 가,병원에 안 가,병원 가�
 cards/suspicion-anger/||||의심,화를 내,도둑,망상,치매,욕,훔쳐|
 cards/night-awake/||||밤에 안 자,밤에 안 주무,밤낮,배회,치매,불면,섬망|
 cards/wandering/||||배회,실종,길을 잃,길 잃,배회감지기,지문등록,치매|
+cards/dementia-driving/||||운전,면허,운전면허,치매,고령운전|
 cards/depression-vs-dementia/||||우울증,우울,치매,기억력,가성치매|
 cards/poor-appetite/||||식욕,입맛,안 드,밥을 안,체중이 빠,살이 빠,식사|
 cards/feeding-help/||||사레,식사 돕,삼키기,흡인,밥 먹이|
