@@ -5,7 +5,7 @@
 .w-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--ink);margin-bottom:28px}
 .w-tab{min-height:56px;padding:0 20px;font-size:1.05rem;background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;cursor:pointer;color:var(--ink);font-family:var(--serif)}
 .w-tab small{font-family:var(--latin);color:var(--quiet);font-size:.95rem;margin-left:2px}
-.w-tab[aria-selected="true"]{border-bottom-color:var(--ink);font-weight:600}
+.w-tab[aria-selected="true"]{border-bottom-color:var(--key);font-weight:600}
 .w-tab.add{color:var(--quiet);font-family:inherit;font-size:.95rem}
 .w-tab:hover{background:var(--accent-soft)}
 .w-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:16px}
@@ -48,7 +48,7 @@ button.btn.danger[type=submit]{background:#a3402c;color:#fff}
 .w-add legend{padding:0;margin-bottom:8px}
 .w-chips{display:flex;flex-wrap:wrap;gap:8px}
 .w-chip{min-height:52px;min-width:72px;padding:0 16px;font-size:1rem;border:1px solid #bdb5a8;background:#fff;cursor:pointer;color:var(--ink);font-family:inherit}
-.w-chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.w-chip[aria-pressed="true"]{background:var(--key);color:#fff;border-color:var(--key)}
 .w-chip[aria-pressed="true"]::before{content:"✓ "}
 .w-add #w-memo{margin-bottom:14px}
 /* 약 목록 */
