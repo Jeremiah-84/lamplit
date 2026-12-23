@@ -11,13 +11,13 @@ main.page .ai .lead{margin-bottom:24px;font-size:1.1rem}
 /* 따라 하기: 큰 번호 */
 .ai-steps{list-style:none;counter-reset:s;margin:0 0 24px;padding:0;border-top:1px solid var(--ink)}
 .ai-steps li{counter-increment:s;position:relative;padding:16px 0 16px 3.4rem;border-bottom:1px solid var(--line);min-height:64px}
-.ai-steps li::before{content:counter(s);position:absolute;left:0;top:14px;width:2.2rem;height:2.2rem;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:700}
+.ai-steps li::before{content:counter(s);position:absolute;left:0;top:14px;width:2.2rem;height:2.2rem;display:grid;place-items:center;background:var(--key);color:#fff;font-weight:700}
 /* 베껴 쓰는 질문 */
 .ai-asks{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:12px}
 .ai-asks li{display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--accent-soft);padding:14px 16px}
 .ai-asks p{margin:0}
-.ai-copy{flex:none;min-height:48px;padding:0 14px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:.92rem;cursor:pointer}
-.ai-copy:hover{background:var(--ink);color:#fff}
+.ai-copy{flex:none;min-height:48px;padding:0 14px;border:1px solid var(--key);background:#fff;color:var(--key);font:inherit;font-size:.92rem;cursor:pointer}
+.ai-copy:hover{background:var(--key);color:#fff}
 /* 예시 대화 */
 .ai-chat{margin:24px 0;padding:20px;border:1px solid var(--line);display:grid;gap:12px}
 .ai-chat p{margin:0;max-width:85%;display:grid;gap:2px}
