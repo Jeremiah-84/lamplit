@@ -196,7 +196,7 @@ home = f"""
 <a class="byline" data-part href="about/"><img src="assets/kim-kyoungwoo.jpg" alt="" width="52" height="52"><span><b>{e(REVIEWER)}</b><small>설명 카드를 쓰고 감수합니다&nbsp;→</small></span></a>
 <div class="doors" data-part>
 <a class="door door--main" href="cards/"><b>설명 카드 찾기</b><small>진료실에서 들은 설명 다시 보기</small></a>
-<a class="door" href="find/check/"><b>내 약 확인하기</b><small>같이 먹어도 되는지 보기</small></a>
+<a class="door" href="my/"><b>내 약 확인하기</b><small>부작용·같이 먹는 약·약봉투</small></a>
 <a class="door" href="my/visit/"><b>진료 질문 정리하기</b><small>물어볼 것 미리 적기</small></a>
 </div>
 <div data-part>
@@ -851,11 +851,18 @@ for c in CARDS:
 # ---------- 내 약 ----------
 my = f"""
 <h1>내 약</h1>
-<p class="lead">내 약과 부모님 약을 한곳에. 로그인 없이 이 휴대폰에 저장됩니다.</p>
+<p class="lead">지금 먹는 약을 알아보고, 내 약과 부모님 약을 한곳에서 챙기세요. 로그인 없이 쓸 수 있어요.</p>
+<h2>약 알아보기</h2>
 <div class="grid">
-{item(P + "m/", "내약노트 · 복약 알림과 달력", "먹는 약을 적어 두고, 먹을 시간에 알림 받기", ext=True)}
+{item("../find/check/", "같이 먹어도 되나요?", "먹는 약 여러 개를 넣고 병용금기·겹치는 약 확인")}
+{item("../find/drug/", "약 사전 · 부작용", "약 이름을 넣으면 식약처 허가사항의 부작용을 쉬운 말로")}
+{item("../find/pill/", "알약 모양 · 바코드", "모르는 알약을 모양으로, 약 상자는 바코드로 찾기")}
 {item("read/", "약봉투 읽어주기", "약봉투를 찍으면 무슨 약인지 쉬운 말로 풀고 소리로 읽어 드려요", tag("새로", "new"))}
+</div>
+<h2>약 챙기기</h2>
+<div class="grid">
 {item("wallet/", "가족 약 지갑", "부모님 약을 사람별로 적어 두고 가족에게 링크로 보내기. 새 약을 넣으면 겹치는 약 바로 확인", tag("새로", "new"))}
+{item(P + "m/", "내약노트 · 복약 알림과 달력", "먹는 약을 적어 두고, 먹을 시간에 알림 받기", ext=True)}
 {item("visit/", "다음 진료 질문 노트", "증상과 궁금한 점을 적어 두었다가 진료실에서 한 화면으로 보여 주기", tag("새로", "new"))}
 {item("today/", "오늘의 한 가지", "매일 1분, 약 이야기·퀴즈 한 개", tag("새로", "new"))}
 </div>

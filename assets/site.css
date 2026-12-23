@@ -326,7 +326,7 @@ main.page .ad{margin-top:80px}
 .newsbar input{flex:1;min-width:240px;min-height:52px;padding:0 16px;font-size:1rem;border:1px solid #cfc6b6;background:#fff}
 .nmeta{color:var(--quiet);font-size:.92rem}
 ol.nlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-ol.nlist li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+ol.nlist li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:12px;padding:18px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 ol.nlist .nd{font-family:var(--latin);font-size:1.2rem;color:var(--accent)}
 ol.nlist b{font-family:var(--serif);font-weight:400;font-size:1.15rem;display:block}
 ol.nlist small{color:var(--quiet);display:block}
