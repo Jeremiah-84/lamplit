@@ -129,6 +129,64 @@ footer.src a{color:var(--accent)}
 .capz{border:1px dashed var(--line2);padding:10px 12px;font-size:.84rem;color:var(--muted);cursor:pointer;background:#fff}
 .capz:focus,.capz.drag{border-color:var(--accent);outline:none;color:var(--ink)}
 #pNote{min-height:110px}
+/* 급여 조건 체크 (AI 없음) */
+#ck{padding:0;gap:0}
+#ai>summary{background:#fff;color:var(--ink)} #ai>summary:hover{background:var(--accent-soft)} #ai>summary .hint{color:var(--muted)}
+#ai>summary .cta{background:var(--accent);color:#fff}
+.ck>summary .cta::after{content:"체크 시작 →"}
+.ck{--part:#5b3f7a;--part-soft:#f0ebf5;background:#fff}
+.ck h2{font-family:var(--f-head);font-weight:600;font-size:1.25rem;line-height:1.35;margin:0} .ck h2 .hint{font-family:var(--f-body);font-weight:400}
+.ck h3{font-size:.86rem;margin:14px 0 6px}
+.ck .qs{min-height:44px;font-size:.88rem} #ckHit .qs{min-height:40px;border-color:var(--accent);color:var(--accent);font-weight:600}
+.ckl>summary{cursor:pointer;font-weight:700;color:var(--accent);min-height:44px;display:flex;align-items:center;gap:6px;list-style:none}
+.ckl>summary::-webkit-details-marker{display:none} .ckl>summary::before{content:"▸"} .ckl[open]>summary::before{content:"▾"}
+#ckGroups .row{gap:8px} #ckGroups h3:first-child{margin-top:0}
+.ck [aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+#ckWork{border-top:1px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:12px}
+#ckWork[hidden]{display:none}
+body.web #ckWork,body.web #ckOut{scroll-margin-top:76px}
+#ckNotes{margin:0;padding-left:1.2em;font-size:.86rem;color:var(--mid)} #ckNotes:empty,#ckPick:empty{display:none}
+#ckPick b{font-size:.86rem;width:100%}
+.ckp{display:grid;grid-template-columns:90px 130px minmax(0,1fr);gap:10px}
+.ckp .f{display:flex;flex-direction:column;gap:4px;font-size:.82rem;font-weight:600}
+.ckp input:not([type=checkbox]){min-height:46px}
+.two{display:flex}.two button,.ck .q button{font:inherit;font-size:.92rem;color:var(--ink);background:#fff;border:1px solid var(--line2);cursor:pointer}
+.two button{flex:1;min-height:46px}.two button+button{border-left:0}
+.ck .two button[aria-pressed=true],.ck .q button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ckf{justify-content:space-between}
+.ck .q{border:0;margin:0 0 20px;padding:0;min-width:0}
+.ck .q legend{font-weight:700;font-size:.95rem;padding:0}
+.ck .q .h{display:block;font-size:.84rem;color:var(--muted)}
+.ck .q .o{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.ck .q .o.s{flex-direction:row;flex-wrap:wrap}
+.ck .q button{min-height:44px;padding:8px 12px;text-align:left;line-height:1.45}
+.ck .q .o.s button{min-width:68px;text-align:center}
+.ck .q button:hover{border-color:var(--ink)}
+.ck .nu{display:flex;align-items:center;gap:8px;margin-top:8px}.ck .nu input:not([type=checkbox]){width:110px;min-height:44px}
+.au{display:inline-block;font-size:.8rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 8px;margin-top:4px}
+.au.sc{color:var(--mid);background:var(--mid-soft)}
+.wn{font-size:.86rem;color:var(--mid);background:var(--mid-soft);padding:8px 12px;margin-bottom:16px}
+#ckOut{scroll-margin-top:12px;min-width:0;margin-top:20px}
+.ck .v{border:1px solid;padding:14px 16px}
+.ck .v>b{display:block;font:600 1.5rem/1.25 var(--f-head)} .ck .v p{margin:6px 0 0;font-size:.92rem}
+.ck .v.ok{background:var(--accent-soft);border-color:var(--accent)} .ck .v.ok>b{color:var(--accent)}
+.ck .v.check{background:var(--mid-soft);border-color:var(--mid)} .ck .v.check>b{color:var(--mid)}
+.ck .v.part{background:var(--part-soft);border-color:var(--part)} .ck .v.part>b{color:var(--part)}
+.ck .v.risk{background:var(--hi-soft);border-color:var(--hi)} .ck .v.risk>b{color:var(--hi)}
+#ckBar{position:sticky;bottom:0;z-index:2;width:100%;font:inherit;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:8px 16px}
+.ck #ckBar>b{font-size:1.15rem;flex:1} #ckBar span{font-size:.86rem;text-decoration:underline} #ckBar small{display:block;font:600 .78rem/1.3 var(--f-body);color:var(--hi)}
+.hos{margin-top:10px;padding:12px 16px;border:1px dashed var(--line2);font-size:.92rem}.hos.hit{border-color:var(--hi)}
+.hos b span{font-weight:400;font-size:.82rem;color:var(--muted);margin-left:6px}.hos p{margin:6px 0 0}
+.cs{list-style:none;margin:12px 0 0;padding:0;font-size:.92rem}
+.cs li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.cs i{font-style:normal;font-weight:700;font-size:.86rem}.cs .t i{color:var(--accent)}.cs .u i{color:var(--mid)}.cs .x i{color:var(--hi)}
+.cs small{display:block;font-size:.88rem;color:var(--muted)}
+#ckOut blockquote{margin:8px 0 0;padding:9px 12px;background:var(--paper);border:1px solid var(--line);font-family:var(--f-head);font-size:.88rem;line-height:1.7}
+#ckOut details{margin-top:10px;border:1px solid var(--line)} #ckOut summary{padding:10px 12px;cursor:pointer;min-height:44px;font-size:.88rem;overflow-wrap:anywhere}
+#ckOut pre{margin:0;padding:4px 12px 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.88rem;max-height:420px;overflow:auto} #ckOut a{color:var(--accent)}
+@media(min-width:900px){.ckg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start}#ckBar{display:none}#ckOut{margin-top:0}}
+@media(max-width:640px){body.web #ckWork,body.web #ckOut{scroll-margin-top:136px}}
+@media(max-width:560px){.ckp{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.ckp>:last-child{grid-column:1/-1}}
 .disc{font-size:.82rem;color:var(--muted);line-height:1.55}
 /* 웹: 램플릿 사이트 머리·꼬리(맨 위 미색 메뉴줄, LAMPLIT 글자, 아래 안내) */
 .lp-top,.lp-foot,.crumb{display:none}
@@ -191,7 +249,29 @@ body.web .lp-foot{display:block;border-top:1px solid var(--line);margin-top:56px
     <label class="opt"><input type="checkbox" id="showOld"> 이전 판·삭제된 기준도 보기</label>
   </div>
   <div class="hint" id="msg">자료 불러오는 중…</div>
+  <div class="row" id="ckHit" hidden></div>
 </section>
+
+<details class="card ai ck" id="ck">
+  <summary><span class="t"><b>급여 조건 체크</b> <span class="badge b-rev">AI 없음</span></span> <span class="cta" aria-hidden="true"></span> <span class="hint">검사나 약을 고르고 몇 가지만 누르면 고시 조건에 맞는지 바로 나옵니다 (27가지)</span></summary>
+  <div class="aibody">
+    <details class="ckl" id="ckList" open><summary>검사 · 약 고르기</summary><div id="ckGroups"></div></details>
+    <div id="ckWork" hidden>
+      <h2 id="ckName"></h2>
+      <div class="ckp">
+        <label class="f">나이<input id="ckAge" type="number" inputmode="numeric" min="0" max="120"></label>
+        <div class="f"><span id="ckSexL">성별</span><div class="two" id="ckSex" role="group" aria-labelledby="ckSexL"><button type="button" data-v="남">남</button><button type="button" data-v="여">여</button></div></div>
+        <label class="f">상병코드 (여러 개는 쉼표로)<input id="ckDx" type="text" maxlength="600" autocomplete="off" placeholder="예: R51, I10"></label>
+      </div>
+      <div class="row ckf"><span class="hint" id="ckFrom"></span><button class="ghost" id="ckNew" type="button">새 환자 (모두 지우기)</button></div>
+      <div class="ckg">
+        <div><div id="ckQs"></div><button id="ckBar" type="button"></button></div>
+        <div id="ckOut" aria-live="polite"></div>
+      </div>
+      <p class="disc">참고용입니다. 심평원 보험인정기준에 적힌 조건만 따지며, 심사위원 재량이나 지역·기관별 차이, 최근 개정은 반영하지 못할 수 있습니다. 규칙은 원문에서 뽑았고 아직 전문의 감수를 받지 않았습니다. 「병원 심사과 경험」은 한 병원에서 들은 내용이라 다른 곳은 다를 수 있습니다. 넣은 내용은 이 화면 밖으로 나가지 않습니다.</p>
+    </div>
+  </div>
+</details>
 
 <details class="card ai" id="ai">
   <summary><span class="t"><b>AI 삭감 위험 판정</b> <span class="badge b-rev">참고용</span></span> <span class="cta" aria-hidden="true"></span> <span class="hint">환자 상태를 넣으면 고른 기준 원문으로 급여 인정 가능성을 가늠합니다</span></summary>
@@ -243,7 +323,7 @@ body.web .lp-foot{display:block;border-top:1px solid var(--line);margin-top:56px
   <div id="ver"></div>
   자료: 건강보험심사평가원 「보험인정기준」(보건복지부 고시 「요양급여의 적용기준 및 방법에 관한 세부사항」 등, 심사지침). 원문을 그대로 보여 주며 각 항목의 고시 번호·게시일과 심평원 원문 링크를 함께 표시합니다. 매달 자동으로 새 자료를 받지만, 가장 최근 개정이 아직 반영되지 않았을 수 있으니 청구 전에는 원문 링크에서 최신 내용을 확인하세요.
   요약 카드는 원문을 사람이 정리한 것으로 <b>검수 전</b> 표시가 있는 카드는 아직 전문가 확인을 마치지 않았습니다.
-  검색어는 저장하거나 보내지 않습니다. AI 판정은 「판정하기」를 누를 때만 입력한 환자 상태를 보냅니다.<br>같은 제작자의 약 부작용 검색 도구: <a href="https://jeremiah-84.github.io/drug-adr/install.html" target="_blank" rel="noopener">메디스캔 프로</a>
+  검색어는 저장하거나 보내지 않습니다. AI 판정은 「판정하기」를 누를 때만 입력한 환자 상태를 보냅니다. 급여 조건 체크는 아무것도 보내지 않습니다.<br>같은 제작자의 약 부작용 검색 도구: <a href="https://jeremiah-84.github.io/drug-adr/install.html" target="_blank" rel="noopener">메디스캔 프로</a>
 </footer>
 </div>
 <footer class="lp-foot"><div class="lp-in">
@@ -253,5 +333,7 @@ body.web .lp-foot{display:block;border-top:1px solid var(--line);margin-top:56px
 </div></footer>
 <script>window.ADR_CONFIG={"mode": "web", "remote": "", "dataPath": "https://jeremiah-84.github.io/drug-adr/data/", "vendor": "https://jeremiah-84.github.io/drug-adr/vendor/", "ai": "https://mediscan-coverage-ai.kyoungwookim84.workers.dev"};</script>
 <script src="https://jeremiah-84.github.io/drug-adr/criteria/criteria.js"></script>
+<script src="https://jeremiah-84.github.io/drug-adr/criteria/rules.js"></script>
+<script src="https://jeremiah-84.github.io/drug-adr/criteria/check.js"></script>
 </body>
 </html>
