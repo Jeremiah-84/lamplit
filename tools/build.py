@@ -36,8 +36,8 @@ def icon(n, cls="ic"):
 
 
 CARDS = json.load(open(os.path.join(ROOT, "tools", "cards.json"), encoding="utf-8"))
-CAT_ICON = {"약 먹는 법": "clock", "신경과 증상": "brain", "신경과 약": "pill", "만성질환 약": "pill-bottle", "어르신·가족": "users", "검사·진료": "scan-line"}
-CATS = ["약 먹는 법", "신경과 증상", "신경과 약", "만성질환 약", "어르신·가족", "검사·진료"]
+CAT_ICON = {"약 먹는 법": "clock", "신경과 증상": "brain", "신경과 약": "pill", "만성질환 약": "pill-bottle", "어르신·가족": "users", "검사·진료": "scan-line", "신경과 병": "stethoscope", "생활 습관": "activity"}
+CATS = ["약 먹는 법", "신경과 증상", "신경과 병", "신경과 약", "만성질환 약", "검사·진료", "어르신·가족", "생활 습관"]
 
 NAV = [("find", "증상·약"), ("my", "내 약"), ("share", "지원제도"), ("pro", "의료진")]
 
@@ -66,7 +66,7 @@ def search_rows():
             c = cards.pop(u.split("/")[1])
             name, kind, sub, title = c["short"], "설명 카드", c["title"] if c["title"] != c["short"] else c["gist"], c["title"]
         target = u.split("#")[0]
-        assert os.path.exists(os.path.join(ROOT, target, "index.html")), f"search.txt: 없는 주소 {u}"
+        assert any(os.path.exists(os.path.join(ROOT, target, f)) for f in ("index.html", "body.html")), f"search.txt: 없는 주소 {u}"
         rows.append([u, name, kind.lstrip("!"), sub, [w for w in words.split(",") if w], [i for i in (ids or [""])[0].split(",") if i], int(red), title])
     assert not cards, f"search.txt 에 빠진 카드: {list(cards)}"
     return rows
@@ -169,7 +169,7 @@ def cards_list(base):
             continue
         out.append(f"<h2 id=\"c{i}\">{cat}</h2><div class=\"grid\">")
         for c in cs:
-            out.append(item(f"{base}cards/{c['slug']}/", f"{e(c['short'])} 카드", f"{e(c['title'])} — {e(c['gist'])}"))
+            out.append(item(f"{base}cards/{c['slug']}/", f"{e(c['short'])} 카드", e(c["title"] if len(c["gist"]) > 32 and c["title"] != c["short"] else c["gist"] if c["title"] == c["short"] else f"{c['title']} — {c['gist']}")))
         out.append("</div>")
     return "\n".join(out)
 
@@ -812,6 +812,7 @@ cards = f"""
 <h1>진료실 설명 카드</h1>
 <p class="lead">진료실에서 의사가 자주 하는 설명을 큰 글씨로 정리했습니다. 의사에게 들은 카드 이름(예: “두통약 카드”)을 찾아보세요.</p>
 {search_box("../")}
+<p class="chips"><span>분야로 바로 가기</span>{"".join(f'<a href="#c{i}">{cat} {CAT_COUNT[cat]}</a>' for i, cat in enumerate(CATS))}</p>
 {cards_list("../")}
 <div class="box src">카드 내용은 첨부문서와 진료지침을 확인하고 {e(REVIEWER)}가 감수한 뒤 올립니다.</div>
 {ad_slot()}
@@ -846,7 +847,8 @@ for c in CARDS:
 <div class="box more"><b>더 읽을거리</b> — 같은 의사가 쓰는 <a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 「신경과 전문의의 건강노트」</a>와 <a href="{INSTA}" target="_blank" rel="noopener">인스타그램 @neuro.md.kr</a>에서 증상과 약 이야기를 더 볼 수 있어요.</div>
 {ad_slot()}
 """
-    page(f"cards/{c['slug']}", f"{c['short']} 카드", body, cur="find", desc=f"{c['title']} — {c['gist']}. 신경과 전문의 감수 설명 카드.")
+    page(f"cards/{c['slug']}", f"{c['short']} 카드", body, cur="find", desc=f"{c['title']} — {c['gist']}. 신경과 전문의 감수 설명 카드.",
+         extra_head=f'<link rel="stylesheet" href="../../assets/card.css?v={asset_v("card.css")}">\n' if "assets/cards/" in body_html or 'class="tl"' in body_html or 'class="tb"' in body_html else "")
 
 # ---------- 내 약 ----------
 my = f"""

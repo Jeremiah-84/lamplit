@@ -34,6 +34,7 @@
       else if (w.length > 1 && q.indexOf(w) >= 0) s = Math.max(s, 61 + Math.min(3 * w.length, 25));
     });
     if (!s && q.length > 1 && p.text.indexOf(q) >= 0) s = 30;
+    if (s >= 61 && s < 100 && q.length > 1 && p.n.indexOf(q) >= 0) s += 5;   // 이름에 그 말이 든 것 먼저 (예: 두통 → 응급 두통)
     return s;
   }
   function findPages(q, words) {

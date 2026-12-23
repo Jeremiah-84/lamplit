@@ -1,0 +1,15 @@
+/* 설명 카드 안의 그림·영상 (body.html 에 bpfig 가 있는 카드에만 붙음, tools/build.py) */
+.tb{overflow-x:auto;margin:16px 0}.tb table{border-collapse:collapse;width:100%;background:#fff}.tb th,.tb td{border:1px solid #e4dfd6;padding:10px 12px;text-align:left;vertical-align:top}.tb th{background:#f4efe5}.tb td:first-child{min-width:5.2em;font-weight:600}
+.bpfig{margin:24px 0 28px;max-width:780px;background:#fffdf8;border:1px solid #e4dfd6;padding:22px}
+.bpfig video{display:block;width:100%;height:auto;aspect-ratio:1;background:#fffdf8}
+.bpfig .t{font-family:var(--serif);font-size:1.45rem;line-height:1.4;margin:0 0 16px;text-align:center}
+.bpfig .pic{position:relative}.bpfig img{display:block;width:100%;height:auto}.bpfig .pic svg{position:absolute;inset:0;width:100%;height:100%}
+.bpfig ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.bpfig ol li{display:flex;gap:12px;line-height:1.5;margin:0}.bpfig ol i{flex:none;font:500 1.7rem/1.5rem var(--latin);font-variant-numeric:lining-nums;color:#8a6a3b}
+.bpfig figcaption{margin-top:16px;font-size:.85rem;color:#5a544c}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px;text-align:center;line-height:1.45}.tri b{display:block;font-family:var(--serif);font-size:1.2rem}
+.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.bpfig .no{margin:16px 0 0;text-align:center;font-weight:700;color:#a32a17}
+.two b{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-family:var(--serif);font-size:1.25rem;margin:0 0 8px}.two span{font-weight:400;font-size:1rem;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}.two img+b{margin-top:22px}
+.tl>div{display:grid;grid-template-columns:6.6em 1fr 168px;gap:18px;align-items:center;border-top:1px solid #e4dfd6;padding:16px 0}.tl b{font-family:var(--serif);font-size:1.15rem;color:var(--key);line-height:1.35}.tl p{margin:0;line-height:1.5}.tl strong{display:block}
+.dots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dots i,.dot{aspect-ratio:1;border-radius:50%;background:#ebe4d6}.dots .h,.dot{background:#d9822b}.dot{display:inline-block;width:12px;vertical-align:-1px}
+@media(max-width:640px){.tb table{font-size:.94rem}.tb th,.tb td{padding:8px;overflow-wrap:break-word}.tb td:first-child{min-width:4em}.bpfig{padding:14px}.bpfig video,.bpfig .pic,.two img{margin-left:-14px;margin-right:-14px;width:calc(100% + 28px);max-width:none}.bpfig ol{grid-template-columns:1fr;gap:12px}.tri b{font-size:1.05rem}.tri{gap:8px;margin-left:-8px;margin-right:-8px}.tri span{font-size:.95rem}.tl>div{grid-template-columns:1fr 126px;gap:6px 14px}.tl b{grid-column:1/-1}.dots{gap:4px}}
+.reading .bpfig{display:none}
