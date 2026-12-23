@@ -22,7 +22,7 @@
 /* Layout: one narrow column, chart-sheet feel — inputs on top, verdict list below, organ panel last */
 :root{
   /* 램플릿(lamplit.kr) 의료진 화면과 같은 색 */
-  --bg:#ffffff; --paper:#ffffff; --cream:#fffdf8; --ink:#23201c; --muted:#5a544c; --line:#e4dfd6; --line2:#bdb5a8;
+  --bg:#ffffff; --paper:#ffffff; --cream:#fffdf8; --key:#1d4b4a; --key-deep:#143736; /* 버튼·선택 = lamplit.kr 짙은 청록 */ --ink:#23201c; --muted:#5a544c; --line:#e4dfd6; --line2:#bdb5a8;
   --accent:#1d5f86; --accent-soft:#e6eef4;
   --hi:#a33a20; --hi-soft:#fbeee9;
   --mid:#7a5410; --mid-soft:#f6efe3;
@@ -125,29 +125,29 @@ header h1{font-weight:400;font-size:1.3rem}
 .brand-en{font-family:var(--f-latin);font-style:italic;font-size:.85rem;font-weight:400}
 .byline{font-family:var(--f-latin);font-weight:500;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
 .byline b{font-weight:500;letter-spacing:.08em}
-.langbtn{border-radius:0;border-color:var(--line2);color:var(--ink);background:#fff}
-.langbtn:hover{border-color:var(--ink)}
+.langbtn{border-radius:0;border-color:var(--key);color:var(--key);background:#fff}
+.langbtn:hover{border-color:var(--key-deep)}
 .card,.item,.og,.sugg,.introcard,.prolink,.critbtn,.capzone,.ixg{border-radius:0!important}
 .card{background:#fff;border-color:var(--line)}
 .result{background:var(--cream)}
 .label{font-family:var(--f-head);font-weight:600;font-size:.95rem;letter-spacing:0;color:var(--ink)}
 .result h2{font-weight:600}
 input[type=search],#probq,textarea{border-radius:0!important;border-color:var(--line2);background:#fff;min-height:44px}
-input[type=search]:focus,#probq:focus,textarea:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.btn{border-radius:0;border-color:var(--ink);background:var(--ink);color:#fff;letter-spacing:.02em;min-height:38px;transition:background .2s}
-.btn:hover{background:#000}
-.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line2)}
-.btn.ghost:hover{border-color:var(--ink);background:#fff}
+input[type=search]:focus,#probq:focus,textarea:focus{outline:none;border-color:var(--key);box-shadow:inset 0 0 0 1px var(--key)}
+.btn{border-radius:0;border-color:var(--key);background:var(--key);color:#fff;letter-spacing:.02em;min-height:38px;transition:background .2s}
+.btn:hover{background:var(--key-deep)}
+.btn.ghost{background:#fff;color:var(--key);border-color:var(--line2)}
+.btn.ghost:hover{border-color:var(--key);background:#fff}
 .pb{border-radius:0;border-color:var(--line2)}
-.pb[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pb[aria-pressed=true]{background:var(--key);border-color:var(--key);color:#fff}
 .chip{background:var(--cream);border-color:var(--line2)}
-.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab[aria-selected=true]{color:var(--key);border-bottom-color:var(--key)}
 .item{border-color:var(--line);background:#fff}
 details blockquote{border-radius:0;background:var(--cream);border-left:3px solid var(--line2);font-family:var(--f-head)}
 mark{background:#f3e3b5;border-radius:0}
 .tag{border-radius:0}
 .capfile{border-radius:0!important;border-color:var(--line2)!important}
-.capfile:hover{border-color:var(--ink)!important;background:#fff!important}
+.capfile:hover{border-color:var(--key)!important;background:#fff!important}
 .critbtn{background:var(--accent);box-shadow:none;border:1px solid var(--accent)}
 .critbtn:hover{filter:none;background:#164c6c}
 .critbtn b{font-family:var(--f-head);font-weight:600}
@@ -164,7 +164,7 @@ footer{border-top:1px solid var(--line);padding-top:12px}
 .lp-logo{font-family:var(--f-latin);font-weight:500;font-size:1.45rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);margin-right:auto;min-height:48px;display:flex;align-items:center}
 .lp-nav{display:flex;gap:2px;flex-wrap:wrap}
 .lp-nav a{min-height:48px;display:flex;align-items:center;padding:0 12px;text-decoration:none;color:var(--ink);font-size:1rem;font-weight:500}
-.lp-nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--ink)}
+.lp-nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--key)}
 .lp-foot{border-top:1px solid var(--line);margin:40px calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;color:var(--muted);font-size:.8rem;line-height:1.7}
 .lp-foot .lp-in{display:block;padding:16px 16px 0}
 .lp-foot a{color:var(--muted);margin-right:12px}

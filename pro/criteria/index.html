@@ -19,7 +19,7 @@
 <style>
 /* 램플릿(lamplit.kr) 의료진 화면과 같은 디자인: 흰 바탕, 명조 제목, 네모 칸, 얇은 선, 의료진 파란 선 */
 :root{
-  --bg:#ffffff; --paper:#fffdf8; --ink:#23201c; --muted:#5a544c; --line:#e4dfd6; --line2:#bdb5a8;
+  --bg:#ffffff; --paper:#fffdf8; --key:#1d4b4a; --key-deep:#143736; /* 버튼·선택 = lamplit.kr 짙은 청록 */ --ink:#23201c; --muted:#5a544c; --line:#e4dfd6; --line2:#bdb5a8;
   --accent:#1d5f86; --accent-soft:#e6eef4; --brown:#8a6a3b; --brown-soft:#f6efe3;
   --hi:#a33a20; --hi-soft:#fbeee9; --mid:#7a5410; --mid-soft:#f6efe3; --lo:#4a5866; --lo-soft:#eef1f4;
   --f-head:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
@@ -41,11 +41,11 @@ header.ph p{margin:6px 0 0;color:var(--muted);font-size:.86rem;line-height:1.55}
 .brand-en{font-family:var(--f-latin);font-style:italic;font-size:.85rem;font-weight:400;color:var(--muted);letter-spacing:.02em}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:0;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 input[type=search]{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid var(--line2);border-radius:0;background:#fff;color:var(--ink);min-height:52px}
-input[type=search]:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+input[type=search]:focus{outline:none;border-color:var(--key);box-shadow:inset 0 0 0 1px var(--key)}
 .row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
 .hint{font-size:.86rem;color:var(--muted)}
 .qs{font:inherit;font-size:.82rem;padding:4px 12px;border-radius:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:border-color .2s}
-.qs:hover{border-color:var(--ink)}
+.qs:hover{border-color:var(--key)}
 label.opt select{font:inherit;padding:4px 8px;border:1px solid var(--line2);border-radius:0;background:#fff;color:var(--ink)}
 label.opt{font-size:.84rem;display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 input[type=checkbox]{accent-color:var(--accent)}
@@ -74,8 +74,8 @@ input[type=checkbox]{accent-color:var(--accent)}
 .body{padding:12px 4px 16px;font-size:.93rem;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px dashed var(--line)}
 .body a{color:var(--accent)}
 mark{background:#f3e3b5;color:inherit;padding:0 1px}
-.more{font:inherit;font-size:.88rem;letter-spacing:.04em;padding:10px 22px;border-radius:0;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;align-self:center;min-height:48px;transition:background .2s,color .2s}
-.more:hover{background:var(--ink);color:#fff}
+.more{font:inherit;font-size:.88rem;letter-spacing:.04em;padding:10px 22px;border-radius:0;border:1px solid var(--key);background:none;color:var(--key);cursor:pointer;align-self:center;min-height:48px;transition:background .2s,color .2s}
+.more:hover{background:var(--key);color:#fff}
 footer.src{font-size:.8rem;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
 footer.src a{color:var(--accent)}
 .qbox summary{list-style:none;cursor:pointer;font-size:.84rem;color:var(--accent);display:inline-flex;gap:6px;align-items:center;user-select:none}
@@ -108,11 +108,11 @@ footer.src a{color:var(--accent)}
 #aiSel li span{flex:1;overflow-wrap:anywhere}
 #aiSel li button{font:inherit;font-size:.75rem;border:none;background:none;color:var(--hi);cursor:pointer;padding:0 2px}
 .warn{font-size:.8rem;color:var(--hi);background:var(--hi-soft);border-left:3px solid var(--hi);padding:7px 10px}
-.go{font:inherit;font-weight:500;letter-spacing:.04em;font-size:.95rem;padding:0 22px;min-height:48px;border-radius:0;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:background .2s,transform .2s}
-.go:hover{background:#000;transform:translateY(-1px)}
+.go{font:inherit;font-weight:500;letter-spacing:.04em;font-size:.95rem;padding:0 22px;min-height:48px;border-radius:0;border:1px solid var(--key);background:var(--key);color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.go:hover{background:var(--key-deep);transform:translateY(-1px)}
 .go:disabled{opacity:.55;cursor:wait;transform:none}
 .ghost{font:inherit;font-size:.82rem;padding:6px 12px;border-radius:0;border:1px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer;transition:border-color .2s}
-.ghost:hover{border-color:var(--ink)}
+.ghost:hover{border-color:var(--key)}
 .pick{font:inherit;font-size:.82rem;font-weight:600;padding:6px 12px;border-radius:0;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer;margin-top:8px;white-space:normal}
 .pick[aria-pressed=true]{background:var(--accent);color:#fff}
 .verdict{padding:14px 16px;display:flex;flex-direction:column;gap:8px;border:1px solid;border-left-width:4px;background:#fff}
@@ -196,7 +196,7 @@ body.web .lp-top{display:block;background:var(--paper);border-bottom:1px solid v
 .lp-logo{font-family:var(--f-latin);font-weight:500;font-size:1.6rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;margin-right:auto;min-height:48px;display:flex;align-items:center}
 .lp-nav{display:flex;gap:4px;flex-wrap:wrap}
 .lp-nav a{min-height:48px;display:flex;align-items:center;padding:0 12px;text-decoration:none;font-weight:500;letter-spacing:.02em}
-.lp-nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--ink)}
+.lp-nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--key)}
 body.web .wrap{max-width:1200px;padding:40px 20px 0;gap:20px}
 body.web .wrap>*{max-width:880px;width:100%}
 body.web .crumb{display:block;font-size:.88rem;color:var(--muted);margin-bottom:-6px}
