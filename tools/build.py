@@ -1024,7 +1024,7 @@ PRO_API = "https://lamplit-pro.kyoungwookim84.workers.dev"  # worker/ 배포 주
 pro = f"""
 <div class="pro-area" style="padding-top:12px">
 <h1>의료진 영역</h1>
-<p class="lead">의료계와 AI, 증시 소식을 한눈에 보고, 진료 중 쓰는 도구를 엽니다.</p>
+<p class="lead">의료계와 AI, 증시, 그날의 주요 뉴스를 한눈에 보고, 진료 중 쓰는 도구를 엽니다.</p>
 </div>
 <section class="pnhome">
 <div class="pnhead"><h2>오늘의 소식</h2><span id="pnmeta" class="nmeta"></span><a href="news/">모두 보기</a></div>
@@ -1054,12 +1054,16 @@ pronews = f"""
 <div class="pro-area" style="padding-top:12px">
 <p class="small"><a href="../">← 의료진 영역</a></p>
 <h1>의료진 소식</h1>
-<p class="lead">의료계, AI, 증시 소식 가운데 화제가 된 것만 3시간마다 고릅니다. 제목을 누르면 요약이 먼저 펼쳐지고, 원문은 그 아래 링크로 볼 수 있어요.</p>
+<p class="lead">의료계, AI, 증시와 정치·경제·국제·스포츠 소식 가운데 화제가 된 것만 3시간마다 고릅니다. 제목을 누르면 요약이 먼저 펼쳐지고, 원문은 그 아래 링크로 볼 수 있어요.</p>
 </div>
 <div class="pillopt" role="group" aria-label="분야">
 <button type="button" class="pchip" data-sec="med" aria-pressed="true">의료계</button>
 <button type="button" class="pchip" data-sec="ai" aria-pressed="false">AI</button>
 <button type="button" class="pchip" data-sec="stock" aria-pressed="false">증시</button>
+<button type="button" class="pchip" data-sec="pol" aria-pressed="false">정치</button>
+<button type="button" class="pchip" data-sec="eco" aria-pressed="false">경제</button>
+<button type="button" class="pchip" data-sec="world" aria-pressed="false">국제</button>
+<button type="button" class="pchip" data-sec="sports" aria-pressed="false">스포츠</button>
 </div>
 <p class="nmeta">여러 언론사가 함께 다룬 소식과 언론사별 인기기사를 먼저 보여 줍니다. <span id="pnmeta"></span></p>
 <p id="pnstock" class="nmeta" hidden>언론사 기사를 모은 것이며, 투자 권유가 아닙니다.</p>
@@ -1068,7 +1072,7 @@ pronews = f"""
 <script src="../../assets/pronews.js" defer></script>
 {ad_slot()}
 """
-page("pro/news", "의료진 소식", pronews, cur="pro", desc="의료계와 AI, 증시 소식을 요약으로 먼저 보고 원문으로 연결합니다.",
+page("pro/news", "의료진 소식", pronews, cur="pro", desc="의료계와 AI, 증시, 정치, 경제, 국제, 스포츠 소식을 요약으로 먼저 보고 원문으로 연결합니다.",
      extra_head='<link rel="stylesheet" href="../../assets/pro.css">\n')
 
 # 예전 라운지·삭감 사례 주소 (2026-12-22 없앰) → 소식으로

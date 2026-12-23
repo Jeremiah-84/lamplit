@@ -71,5 +71,8 @@ ol.nlist.pn .px p{margin:0;font-size:.98rem;line-height:1.75;overflow-wrap:anywh
 ol.nlist.pn .px .none{color:var(--quiet)}
 ol.nlist.pn .px a{display:inline-flex;align-items:center;min-height:44px;font-size:.92rem;color:var(--pro)}
 .pncols ol.nlist.pn li{grid-template-columns:2.8rem minmax(0,1fr)}
-@media (max-width:860px){.pncols{grid-template-columns:1fr;gap:24px}}
+.pncols.more{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:32px}
+@media (max-width:1100px){.pncols.more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.pncols,.pncols.more{grid-template-columns:1fr;gap:24px}.pncols.more{margin-top:24px}
+.pncols ol.nlist.pn li:nth-child(n+4),.pncols.more ol.nlist.pn li:nth-child(n+3){display:none}}
 ol.nlist.pn small b{display:inline;font:inherit;font-weight:600;color:var(--pro)}
