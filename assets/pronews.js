@@ -3,7 +3,7 @@
   var box = document.getElementById('pronews');
   if (!box) return;
   var HOME = box.getAttribute('data-mode') === 'home';
-  var SEC = [['med', '의료계'], ['ai', 'AI'], ['stock', '증시']];
+  var SEC = [['med', '의료계'], ['ai', 'AI'], ['stock', '증시'], ['pol', '정치'], ['eco', '경제'], ['world', '국제'], ['sports', '스포츠']];
   var meta = document.getElementById('pnmeta');
   var tabs = document.querySelectorAll('[data-sec]');
   var ALL = [], cur = 'med';
@@ -28,8 +28,12 @@
   function of(k) { return ALL.filter(function (x) { return x.s === k; }); }
 
   function home() {
-    box.innerHTML = '<div class="pncols">' + SEC.map(function (s) {
-      var l = of(s[0]).slice(0, 5);
+    // 윗줄: 의료계·AI·증시 다섯 개씩, 아랫줄: 일반 뉴스 세 개씩
+    box.innerHTML = cols(SEC.slice(0, 3), 5, '') + cols(SEC.slice(3), 3, ' more');
+  }
+  function cols(secs, n, cls) {
+    return '<div class="pncols' + cls + '">' + secs.map(function (s) {
+      var l = of(s[0]).slice(0, n);
       return '<section><h3><a href="news/#' + s[0] + '">' + s[1] + '</a></h3>' + (l.length ? rows(l) : '<p class="nmeta">새 소식이 없어요.</p>') + '</section>';
     }).join('') + '</div>';
   }

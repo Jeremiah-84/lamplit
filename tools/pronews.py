@@ -4,7 +4,7 @@
 실행: python3 tools/pronews.py <내보낼 파일> [이전 파일]
 - 출처 목록은 tools/pronews_feeds.json. 기사 본문·사진은 저장하지 않는다.
 - 요약(x)은 언론사가 RSS에 넣어 준 기사 앞부분에서 온전한 문장만 최대 3개. 새로 지어 쓰지 않는다.
-  RSS에 없는 곳("og": true)은 고른 기사만 열어 공유용 설명(og:description)을 쓴다. 그래도 없으면 비워 둔다.
+  RSS에 요약이 없거나 사진 설명이 섞여 오는 곳("og": true)은 고른 기사만 열어 공유용 설명(og:description)을 쓴다. 그래도 없으면 비워 둔다.
   popular 는 언론사가 직접 제공하는 '인기기사' RSS.
 - 화제성 = 언론사 인기기사에 든 순위 + 같은 소식을 다룬 다른 언론사 수 + 비슷한 주제의 기사 수 - 지난 시간. AI는 쓰지 않는다.
 - 어떤 출처가 실패하면 그 출처의 지난 항목을 후보로 쓴다. 모두 실패하면 오류로 끝난다.
@@ -28,14 +28,15 @@ KEEP_DAYS = 3         # 이보다 오래된 기사는 후보에서 뺀다
 TOP = 15              # 분야마다 보여 줄 개수
 MIN = 8               # 화제 기사가 이보다 적으면 비슷한 주제가 많은 새 기사로 채운다
 MAX_PER_SOURCE = 6    # 한 언론사가 한 분야를 채우지 않게
+MAX_IN = {"pol": 3}   # 정치는 한 신문의 시각으로 기울지 않게 더 적게
 SAME = 0.34           # 제목이 이만큼 비슷하면 같은 소식으로 본다
 THEME = 0.15          # 이만큼 비슷하면 같은 주제로 본다 (예: 산타랠리 기사들)
 NO_BRIEF = 2          # 언론사 요약이 없는 기사는 이만큼 뒤로 (눌러도 볼 것이 없으므로)
 MAX_BYTES = 5_000_000
-SECTIONS = ("med", "ai", "stock")
+SECTIONS = ("med", "ai", "stock", "pol", "eco", "world", "sports")  # 이름은 assets/pronews.js 의 SEC
 
 # 인사·부고 같은 알림과, 투자 권유로 읽힐 수 있는 제목은 뺀다.
-DROP = re.compile(r"부고|\[인사\]|\[동정\]|\[모집\]|\[포토\]|\[광고\]|추천주|급등주|리딩방|무료 ?추천|매수 ?추천|(?:선임|취임|위촉|임명)$")
+DROP = re.compile(r"부고|\[인사\]|\[동정\]|\[모집\]|\[(?:MK ?)?포토[^\]]*\]|\[광고\]|추천주|급등주|리딩방|무료 ?추천|매수 ?추천|성금|기탁|나눔 봉사|(?:개|원|박스|장) 전달$|(?:선임|취임|위촉|임명)$")
 # 증시 칸에서는 종목을 사고팔라는 뜻으로 읽힐 제목도 뺀다.
 DROP_STOCK = re.compile(r"목표주?가|(?:매수|매도) ?신호|MK시그널|증권가 콜|주도주|수익률 상위|인기검색|주식 초고수|마켓라이브|[\"”]-\S+$")
 AI = re.compile(r"인공지능|생성형|챗GPT|챗봇|딥러닝|머신러닝|(?<![A-Za-z])(?:AI|LLM|GPT|ChatGPT|Claude|Gemini)(?![A-Za-z])"
@@ -74,13 +75,14 @@ def og(raw):
 
 
 def fill_og(items, feeds, old):
-    """RSS에 요약이 없는 출처: 고른 기사만 열어 채운다. 지난번에 받은 것은 다시 열지 않는다."""
+    """"og" 출처: 고른 기사만 열어 채운다. 지난번에 받은 것은 다시 열지 않는다."""
     hosts = {f["name"]: urlsplit(f["url"]).netloc for f in feeds if f.get("og")}
     had = {x["u"]: x["x"] for x in old if x.get("x")}
 
     def one(x):
-        if x.get("x") or hosts.get(x["src"]) != urlsplit(x["u"]).netloc:
+        if hosts.get(x["src"]) != urlsplit(x["u"]).netloc:
             return
+        x["x"] = ""
         try:
             x["x"] = had.get(x["u"]) or brief(og(fetch(x["u"])), x["t"], x["s"] == "stock")
         except Exception as ex:  # 요약이 없어도 제목과 원문 링크는 보여 준다
@@ -88,6 +90,18 @@ def fill_og(items, feeds, old):
 
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(one, items))
+
+
+def drop_empty(items, least=5):
+    """눌러도 요약이 없는 기사는 뺀다. 화제 기사이거나, 빼면 그 분야가 least개보다 적어질 때는 둔다."""
+    left = {s: sum(x["s"] == s for x in items) for s in SECTIONS}
+    out = []
+    for x in reversed(items):       # 순위가 낮은 것부터
+        if not x.get("x") and x.get("n", 1) == 1 and not x.get("hot") and left[x["s"]] > least:
+            left[x["s"]] -= 1
+        else:
+            out.append(x)
+    return out[::-1]
 
 
 def parse_date(s, now):
@@ -201,7 +215,7 @@ def select(pool, now):
         for i, n in hot + rest:
             x = items[i]
             is_hot = n > 1 or x.get("hot")
-            if len(chosen) >= (TOP if is_hot else MIN) or count.get(x["src"], 0) >= MAX_PER_SOURCE:
+            if len(chosen) >= (TOP if is_hot else MIN) or count.get(x["src"], 0) >= MAX_IN.get(sec, MAX_PER_SOURCE):
                 continue
             count[x["src"]] = count.get(x["src"], 0) + 1
             chosen.append({**x, "n": n})
@@ -232,11 +246,12 @@ def main(out, prev=None):
         for feed, got, ex in pool.map(one, feeds):
             print(f"{'실패' if ex else 'ok':4} {feed['name']} {len(got)}건 {ex or ''}")
             ok += not ex
-            new += got or [x for x in old if x["src"] == feed["name"]]
+            new += got or [x for x in old if x["src"] == feed["name"] and x["s"] == feed["section"]]
     if not ok:
         sys.exit("모든 출처를 읽지 못했습니다.")
     items = select(new, now)
     fill_og(items, feeds, old)
+    items = drop_empty(items)
     data = {"updated": now.isoformat(timespec="minutes"), "items": items}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))

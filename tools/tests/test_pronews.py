@@ -48,6 +48,15 @@ class T(unittest.TestCase):
         self.assertEqual(p.brief("npj Digital Medicine, Published online: 21 December 2026; doi:10.1038/x"), "")
         self.assertEqual(p.brief("목표주가를 올렸다.", stock=True), "")
 
+    def test_drop_empty(self):
+        L = [{"s": "pol", "u": i, "x": "" if i in (0, 5, 6) else "요약", "n": 2 if i == 0 else 1} for i in range(7)]
+        self.assertEqual([x["u"] for x in p.drop_empty(L)], [0, 1, 2, 3, 4])   # 화제 기사(0)는 요약이 없어도 남는다
+        self.assertEqual(len(p.drop_empty(L[5:])), 2)                           # 너무 적어지면 빼지 않는다
+
+    def test_photo_and_donation_dropped(self):
+        r = p.parse_feed(rss(("이재도 레이업 [MK포토]", "https://a/1", "2026-12-21"), ("성금 250억 기탁", "https://a/2", "2026-12-21"), ("법안 국회 전달", "https://a/3", "2026-12-21")), MED, NOW)
+        self.assertEqual([x["u"] for x in r], ["https://a/3"])
+
     def test_og(self):
         h = '<meta property="og:description" content="AI > 사람, 서울아산병원 등 3곳서 임상연구 &quot;비교 평가&quot; 진행" />'.encode()
         self.assertEqual(p.brief(p.og(h), "AI > 사람"), '서울아산병원 등 3곳서 임상연구 "비교 평가" 진행…')
@@ -80,6 +89,7 @@ class T(unittest.TestCase):
         pool = [{"s": "med", "t": f"{w} 소식", "u": w, "src": "가", "d": "2026-12-21T10:00+09:00", "hot": 3}
                 for w in "감기 두통 수면 치매 간염 당뇨 비만 골절 천식 중풍".split()]
         self.assertEqual(len(p.select(pool, NOW)), p.MAX_PER_SOURCE)
+        self.assertEqual(len(p.select([{**x, "s": "pol"} for x in pool], NOW)), 3)
 
 
 if __name__ == "__main__":

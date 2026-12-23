@@ -6,5 +6,15 @@
  {"name": "한국경제", "section": "ai", "url": "https://www.hankyung.com/feed/it", "ai_only": true, "og": true},
  {"name": "npj Digital Medicine", "section": "ai", "url": "https://www.nature.com/npjdigitalmed.rss"},
  {"name": "매일경제", "section": "stock", "url": "https://www.mk.co.kr/rss/50200011/"},
- {"name": "한국경제", "section": "stock", "url": "https://www.hankyung.com/feed/finance", "og": true}
+ {"name": "한국경제", "section": "stock", "url": "https://www.hankyung.com/feed/finance", "og": true},
+ {"name": "경향신문", "section": "pol", "url": "https://www.khan.co.kr/rss/rssdata/politic_news.xml", "og": true},
+ {"name": "매일경제", "section": "pol", "url": "https://www.mk.co.kr/rss/30200030/"},
+ {"name": "한국경제", "section": "pol", "url": "https://www.hankyung.com/feed/politics", "og": true},
+ {"name": "경향신문", "section": "eco", "url": "https://www.khan.co.kr/rss/rssdata/economy_news.xml", "og": true},
+ {"name": "매일경제", "section": "eco", "url": "https://www.mk.co.kr/rss/30100041/"},
+ {"name": "한국경제", "section": "eco", "url": "https://www.hankyung.com/feed/economy", "og": true},
+ {"name": "매일경제", "section": "world", "url": "https://www.mk.co.kr/rss/30300018/"},
+ {"name": "한국경제", "section": "world", "url": "https://www.hankyung.com/feed/international", "og": true},
+ {"name": "매일경제", "section": "sports", "url": "https://www.mk.co.kr/rss/71000001/"},
+ {"name": "한국경제", "section": "sports", "url": "https://www.hankyung.com/feed/sports", "og": true}
 ]
