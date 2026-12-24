@@ -12,6 +12,9 @@ CS = '<meta charset="utf-8">'
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(root, "scripts"))
 from seo import add_brand, add_meta   # 사이트 아이콘, 링크 미리보기 그림
+# 맨 위 로고를 lamplit.kr 그림 로고로 (원래 페이지는 글자 로고)
+LOGO = """<style>.lp-logo{--logo-w:150px;width:var(--logo-w);margin-left:calc(var(--logo-w)*-.069);background:url(/assets/logo.svg) left center/contain no-repeat;text-indent:200%;white-space:nowrap;overflow:hidden}</style>
+</head>"""
 for name, folder in PAGES.items():
     src = os.path.join(BASE, name) if os.path.isdir(BASE) else BASE + name
     html = open(src, encoding="utf-8").read() if os.path.exists(src) else urllib.request.urlopen(src, timeout=30).read().decode("utf-8")
@@ -20,6 +23,8 @@ for name, folder in PAGES.items():
         assert CS in html
         html = html.replace(CS, CS + '\n<script src="/assets/progate.js"></script>', 1)
     html = add_brand(html)
+    assert html.count("</head>") == 1
+    html = html.replace("</head>", LOGO)
     if folder not in GATED:
         html = add_meta(f"pro/{folder}/index.html", html)
     out = os.path.join(root, "pro", folder, "index.html")
