@@ -1172,14 +1172,24 @@ page("privacy", "개인정보처리방침", privacy, desc="lamplit.kr은 일반 
 # ---------- 만든 사람 ----------
 about = f"""
 <h1>만든 사람과 원칙</h1>
-<div class="box" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start">
-<img src="../assets/kim-kyoungwoo.jpg" alt="신경과 전문의 김경우 (그림)" width="200" height="200" style="border-radius:12px;max-width:100%;height:auto">
-<div style="flex:1;min-width:240px">
-<p style="margin-top:0;font-size:1.25rem"><b>신경과 전문의 김경우</b></p>
-<p>램플릿의 설명 카드를 쓰고 감수합니다.</p>
-<p>약 사전의 부작용과 약 조합 확인은 식약처 자료를 정해진 규칙으로 자동 정리한 것이며, 한 건씩 감수한 내용은 아닙니다.</p>
-<p>진료실에서 다 못 한 설명을, 집에서 큰 글씨로 다시 볼 수 있게 만들고 있습니다.</p>
-</div>
+<style>
+.bio{{display:grid;grid-template-columns:auto 1fr;column-gap:20px;width:fit-content;max-width:100%;box-sizing:border-box}}
+.bio img{{grid-row:1/3;width:200px;height:200px;border-radius:12px}}
+.bio p{{margin:0}}
+.bio .bio__name{{align-self:end;margin-bottom:10px;font-size:1.25rem}}
+.bio .bio__text{{align-self:start}}
+@media (max-width:1049px){{.bio br{{display:none}}}}
+@media (max-width:700px){{
+.bio{{column-gap:14px;row-gap:14px}}
+.bio img{{grid-row:1;width:88px;height:88px}}
+.bio .bio__name{{align-self:center;margin:0}}
+.bio .bio__text{{grid-column:1/3}}
+}}
+</style>
+<div class="box bio">
+<img src="../assets/kim-kyoungwoo.jpg" alt="신경과 전문의 김경우 (그림)" width="200" height="200">
+<p class="bio__name"><b>신경과 전문의 김경우</b></p>
+<p class="bio__text">진료실에서 짧은 시간으로 인해 못다 한 설명을, <br>댁에서 큰 글씨로 다시 볼 수 있게 만들었습니다. <br>약 사전의 부작용과 조합 확인은 식약처 공식 자료입니다. <br>설명 카드는 제가 직접 쓰고, 감수하였습니다. <br>안전하고, 건강한 일상을 위해 노력합니다.</p>
 </div>
 <h2>어떤 일을 해 왔나요</h2>
 <ul>
