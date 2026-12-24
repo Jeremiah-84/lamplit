@@ -195,8 +195,9 @@ a.path b{margin-top:2px}
  --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;--latin:"Cormorant Garamond","Noto Serif KR",Georgia,serif}
 body{background:#fff;color:var(--ink)}
 header.top{background:var(--paper);border-bottom:1px solid var(--line)}
-.logo{font-family:var(--latin);font-weight:500;font-size:1.6rem;letter-spacing:.14em;text-transform:uppercase}
-.logo span{color:var(--ink)}
+/* 로고 그림 (assets/logo.svg). 글자는 화면 읽기용으로 남기고, 왼쪽 여백만큼 당겨 L을 본문 선에 맞춤 */
+.logo{--logo-w:9.6rem}
+.logo span{display:block;width:var(--logo-w);aspect-ratio:5.52;margin-left:calc(var(--logo-w)*-.069);background:url(logo.svg) center/contain no-repeat;text-indent:200%;white-space:nowrap;overflow:hidden}
 nav.main a{font-weight:500;letter-spacing:.02em;border-radius:0}
 nav.main a[aria-current="page"]{background:transparent;box-shadow:inset 0 -2px 0 var(--key)}
 nav.main a.pro{color:var(--ink)}
@@ -281,7 +282,7 @@ article.res .prose p{margin:0 0 14px}
  .home .band{padding:72px 0}
  blockquote{font-size:1.45rem}
  .mag-head h1{font-size:1.9rem}
- .logo{font-size:1.35rem}
+ .logo{--logo-w:8.6rem}
 }
 /* 표지는 오른쪽, 글은 왼쪽 */
 .hero__grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
@@ -360,7 +361,7 @@ ol.bres li{display:block}
  blockquote{font-size:1.2rem}.mag-head h1{font-size:1.6rem}
  .toc b,.index b{font-size:1.1rem}.toc .no,.index .no{font-size:1.1rem}
  .kicker{margin-bottom:28px}.kicker .en{font-size:1rem}
- .logo{font-size:1.25rem}
+ .logo{--logo-w:8.4rem}
 }
 .port .search .box{max-width:100%}.port .search input{width:auto;flex:1 1 0;min-width:0}.port .search:not(.compact){width:100%}
 /* 광고 틀 (쿠팡 파트너스 320×50 + 안내 문구) */
