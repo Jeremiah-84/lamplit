@@ -132,6 +132,7 @@ footer.src a{color:var(--accent)}
 .verdict .note{background:#fff;border:1px dashed var(--line2);padding:8px 10px;font-size:.88rem;white-space:pre-wrap}
 .b-ok{background:var(--accent-soft);color:var(--accent)} .b-no{background:var(--hi-soft);color:var(--hi)}
 .note-in>summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--accent)}
+.mask:not(:placeholder-shown){-webkit-text-security:disc}
 .capz{border:1px dashed var(--line2);padding:10px 12px;font-size:.84rem;color:var(--muted);cursor:pointer;background:#fff}
 .capz:focus,.capz.drag{border-color:var(--accent);outline:none;color:var(--ink)}
 #pNote{min-height:110px}
@@ -314,7 +315,8 @@ body.web .lp-foot{display:block;border-top:1px solid var(--line);margin-top:56px
           <li><b>본인 키 판정</b>: 아래에 본인 Anthropic API 키를 넣으면 더 큰 모델인 Claude로 판정합니다. 하루 횟수 제한이 없고, 요금은 본인 Anthropic 계정으로 청구됩니다(한 번에 대략 50~100원, 어림값).</li>
         </ul>
         <div class="hint">키는 판정할 때만 중계 서버를 거쳐 Anthropic으로 가고, 서버는 저장하지 않습니다.</div>
-        <input id="aiKey" type="password" autocomplete="off" placeholder="sk-ant-…">
+        <!-- type="password" 로 두면 크롬이 바로 앞 글 칸(기타)을 아이디 칸으로 보고 저장된 로그인을 권함 → 글 칸으로 두고 글자만 점으로 가림 -->
+        <input id="aiKey" class="mask" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="본인 Anthropic API 키" placeholder="sk-ant-…">
         <label class="opt"><input type="checkbox" id="aiKeySave"> 이 기기에 키 기억 (공용 PC에서는 끄세요)</label>
       </div>
     </details>
