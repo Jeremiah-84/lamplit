@@ -6,6 +6,9 @@
   var input = form.querySelector('input'), box = document.getElementById('hits'), status = document.getElementById('hitsn');
   var base = form.getAttribute('data-base') || '', DATA = 'https://jeremiah-84.github.io/drug-adr/data/index.json';
   var ALIAS = [['쿠마딘', 'warfarin'], ['시네메트', 'levodopa'], ['심발타', 'duloxetine'], ['나멘다', 'memantine']];
+  // 119 안내는 뇌졸중·응급이 의심되는 말에만. 두통·어지럼·저림·떨림만 치면 안 나오고, '갑자기·심한'이 붙으면 나옴 (search.txt의 ! 줄과 맞을 때)
+  var URGENT = /뇌졸중|중풍|^풍$|뇌경색|뇌출혈|골든타임|이웃손발|전조증상|어눌|발음|말이안나|혀가꼬|구음장애|실어증|마비|구안와사|입이?돌아|얼굴이?(돌아|굳|처)|눈이안감|한쪽(이|팔|다리|손|발|얼굴|몸|힘)|반신|힘이?(빠|없)|둘로보|두개로보|겹쳐보|복시|비틀|벼락|터질|응급|119/;
+  var SUDDEN = /갑자기|갑작|별안간|심한|심하|심해|극심|처음/;
   var drugs = null, loading = null, failed = false, turn = 0, open = false;
   var norm = function (s) { return String(s).toLowerCase().replace(/[\s\-·.,?!~()\[\]]/g, ''); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -82,6 +85,11 @@
     ps.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
     // 낱말이 맞은 것이 있으면 설명 글에만 스친 것은 뺌
     if (ps.length && ps[0].s >= 45) ps = ps.filter(function (x) { return x.s > 30; });
+    // 119 상자를 줄인 대신, 증상을 쳤으면 '바로 가야 할까'(증상 신호등)가 늘 둘째 안에 보이게 함
+    if (!/약$/.test(q) && !URGENT.test(q)) {
+      var k = ps.findIndex(function (x) { return x.p.u.indexOf('find/signal/') === 0 && x.s >= 50; });
+      if (k > 1) ps.splice(1, 0, ps.splice(k, 1)[0]);
+    }
     // 낱말표에 있는 말이면 이름 가운데만 겹친 약은 뺌 (예: "간", "치매")
     if (ps.length && ps[0].s >= 90) ds = ds.filter(function (x) { return x.s >= 100; });
     return { ps: ps, ds: ds };
@@ -91,12 +99,12 @@
     var v = input.value.trim(), q = norm(v);
     if (!q) { box.innerHTML = ''; status.textContent = ''; return { ps: [], ds: [] }; }
     var r = results(v), h = '', max = open ? 40 : 5;
-    var red = !/약$/.test(q) && r.ps.some(function (x) { return x.p.red && x.s >= 50; });
+    var red = !/약$/.test(q) && (URGENT.test(q) || SUDDEN.test(q) && r.ps.some(function (x) { return x.p.red && x.s >= 50; }));
     var P = r.ps.length ? '<h3>읽을거리</h3><ul>' + r.ps.slice(0, max).map(function (x) { return row(base + x.p.u, x.p.name, x.p.kind, x.p.sub); }).join('') + '</ul>' : '';
     var D = r.ds.length ? '<h3>약 이름</h3><ul>' + r.ds.slice(0, max).map(function (x) { return row(base + 'find/drug/' + x.d.u, x.d.name, '약 사전', x.d.sub); }).join('') +
       (r.ds[0].s >= 60 ? row(base + 'find/check/?items=' + encodeURIComponent(r.ds[0].d.name), '다른 약과 같이 먹어도 되나요?', '약 확인', r.ds[0].d.name + '부터 넣고 시작하기') : '') + '</ul>' : '';
     if (/자살|자해|죽고싶|죽고파|살기싫|극단적선택/.test(q)) h += '<p class="hits__red"><b>혼자 견디지 않으셔도 돼요.</b> 자살예방 상담전화 <a href="tel:109">109</a>에서 24시간 이야기를 들어 드려요. 지금 위험하면 <a href="tel:119">119</a>에 전화하세요.</p>';
-    if (red) h += '<p class="hits__red"><b>얼굴 한쪽 처짐, 한쪽 팔다리 힘 빠짐, 말이 어눌함</b> 가운데 하나라도 갑자기 생기면 기다리지 말고 <a href="tel:119">바로 119</a>에 전화하세요.</p>';
+    if (red) h += '<p class="hits__red"><b>갑자기</b> 얼굴 한쪽이 처지거나, 한쪽 힘이 빠지거나, 말이 어눌하면 <a href="tel:119">바로 119</a></p>';
     h += r.ds.length && r.ds[0].s >= 60 && !(r.ps.length && r.ps[0].s >= 90) ? D + P : P + D;
     if (!open && (r.ps.length > max || r.ds.length > max)) h += '<button type="button" class="btn ghost" id="hitsmore">결과 더 보기</button>';
     if (!r.ps.length && !r.ds.length) {
