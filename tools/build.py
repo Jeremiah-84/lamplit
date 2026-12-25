@@ -10,6 +10,7 @@ import hashlib
 import html
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = "https://jeremiah-84.github.io/drug-adr/"  # 기존 도구 주소는 바꾸지 않고 링크만
@@ -830,6 +831,9 @@ for c in CARDS:
         body_html = (f'<div class="slot">이 카드는 감수 중입니다. 곧 이 자리에 쉬운 말 설명이 들어옵니다.<br>'
                      f'<b>요지:</b> {e(c["gist"])}</div>')
         date = "감수 중"
+    # 카드 본문의 빨간 상자가 이미 119를 말하면 맨 아래에서 되풀이하지 않음
+    urgent = "".join(re.findall(r'<p class="urgent">.*?</p>', body_html, re.S))
+    sos = "" if "119" in urgent else " 얼굴·팔다리에 힘이 빠지거나 말이 어눌해지면 바로 <b>119</b>."
     links = "".join(f'<li><a href="{e(u)}" target="_blank" rel="noopener">{e(t)}</a></li>' for t, u in c.get("refs", []))
     refs = f'<div class="refs" id="refs"><b>근거 원문 보기</b><ul>{links}</ul></div>' if links else ""
     body = f"""
@@ -839,8 +843,7 @@ for c in CARDS:
 <div class="box src">감수: <a href="../../about/">{e(REVIEWER)}</a> &nbsp;|&nbsp; 감수일: {e(date)}{refs and " &nbsp;|&nbsp; <a href=" + chr(34) + "#refs" + chr(34) + ">근거 원문</a>"}</div>
 <p><button class="read" type="button" data-read="#card">🔊 읽어주기</button></p>
 {body_html}
-<div class="box warn">약은 스스로 끊거나 양을 바꾸지 마세요. 궁금한 점은 처방한 의사나 약사에게 먼저 물어보세요.<br>
-얼굴·팔다리에 힘이 빠지거나 말이 어눌해지면 바로 <b>119</b>.</div>
+<p class="src-note">약은 스스로 끊거나 양을 바꾸지 마세요. 궁금한 점은 처방한 의사나 약사에게 먼저 물어보세요.{sos}</p>
 </article>
 {refs}
 <p><a class="btn ghost" href="../">다른 카드 보기</a> <a class="btn ghost" href="../../about/#report">내용이 틀렸어요</a></p>
