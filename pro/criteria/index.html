@@ -195,6 +195,9 @@ body.web #ckWork,body.web #ckOut{scroll-margin-top:76px}
 @media(max-width:640px){body.web #ckWork,body.web #ckOut{scroll-margin-top:136px}}
 @media(max-width:560px){.ckp{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.ckp>:last-child{grid-column:1/-1}}
 .disc{font-size:.82rem;color:var(--muted);line-height:1.55}
+/* 긴 안내문: 이야기마다 문단(.disc, .pp), 넓은 화면에서는 한 줄에 한 문장(br.s). 휴대폰·옆 패널에서는 이어서 보임 */
+.disc+.disc{margin-top:-4px}.pp{display:block;height:6px}.disc,.hint{text-wrap:pretty}#ai .hint>li+li{margin-top:10px}
+@media(max-width:860px){br.s{display:none}}
 /* 웹: 램플릿 사이트 머리·꼬리(맨 위 미색 메뉴줄, LAMPLIT 글자, 아래 안내) */
 .lp-top,.lp-foot,.crumb{display:none}
 body.web{padding:0;background:#fff}
@@ -276,7 +279,9 @@ body.web .lp-foot{display:block;border-top:1px solid var(--line);margin-top:56px
         <div><div id="ckQs"></div><button id="ckBar" type="button"></button></div>
         <div id="ckOut" aria-live="polite"></div>
       </div>
-      <p class="disc">참고용입니다. 심평원 보험인정기준에 적힌 조건만 따지며, 심사위원 재량이나 지역·기관별 차이, 최근 개정은 반영하지 못할 수 있습니다. 규칙은 원문에서 뽑았고 아직 전문의 감수를 받지 않았습니다. 「병원 심사과 경험」은 한 병원에서 들은 내용이라 다른 곳은 다를 수 있습니다. 넣은 내용은 이 화면 밖으로 나가지 않습니다.</p>
+      <p class="disc">참고용입니다. <br class="s">심평원 보험인정기준에 적힌 조건만 따지며, 심사위원 재량이나 지역·기관별 차이, 최근 개정은 반영하지 못할 수 있습니다.</p>
+      <p class="disc">규칙은 원문에서 뽑았고 아직 전문의 감수를 받지 않았습니다. <br class="s">「병원 심사과 경험」은 한 병원에서 들은 내용이라 다른 곳은 다를 수 있습니다.</p>
+      <p class="disc">넣은 내용은 이 화면 밖으로 나가지 않습니다.</p>
     </div>
   </div>
 </details>
@@ -285,13 +290,13 @@ body.web .lp-foot{display:block;border-top:1px solid var(--line);margin-top:56px
   <summary><span class="t"><b>AI 삭감 위험 판정</b> <span class="badge b-rev">참고용</span></span> <span class="cta" aria-hidden="true"></span> <span class="hint">환자 상태를 넣으면 고른 기준 원문으로 급여 인정 가능성을 가늠합니다</span></summary>
   <div class="aibody">
     <label class="f big">하려는 검사 · 처방<input id="pTest" maxlength="200" autocomplete="off" placeholder="예: 뇌 MRI, 신경전도검사, 로수바스타틴 20mg"></label>
-    <div class="hint" id="aiSelHint"><b>판정에 쓸 기준</b> (최대 5개) · 검사 이름을 적으면 바로 아래에 나옵니다. 고르지 않으면 위쪽 3건을 자동으로 씁니다.</div>
+    <div class="hint" id="aiSelHint"><b>판정에 쓸 기준</b> (최대 5개) · 검사 이름을 적으면 바로 아래에 나옵니다. <br class="s">고르지 않으면 위쪽 3건을 자동으로 씁니다.</div>
     <ul id="aiSel"></ul>
     <details class="note-in" id="noteBox" open><summary>진료 기록지로 넣기 <span class="hint">(붙여넣기 · 캡처 그림)</span></summary>
       <div class="aibody">
         <div class="capz" id="noteCap" tabindex="0" role="button" aria-label="기록지 캡처 붙여넣기">📋 기록지 <b>캡처 그림</b>을 여기를 누른 뒤 <b>Ctrl+V</b>로 붙여넣거나 끌어다 놓으세요. 글자는 이 컴퓨터 안에서 읽습니다. <button class="ghost" type="button" id="noteFile">📁 파일</button><input type="file" id="noteFileIn" accept="image/*" hidden></div>
         <textarea id="pNote" maxlength="4000" placeholder="또는 EMR 기록지 글을 복사해 여기에 붙여넣으세요 (주호소, 현병력, 진찰 소견, 검사 결과, 진단명 등)."></textarea>
-        <div class="hint" id="noteMsg">붙여넣으면 이름·주민번호·등록번호·연락처를 자동으로 [가림] 처리합니다. 보내기 전에 남은 개인정보가 없는지 꼭 확인하세요.</div>
+        <div class="hint" id="noteMsg">붙여넣으면 이름·주민번호·등록번호·연락처를 자동으로 [가림] 처리합니다. <br class="s">보내기 전에 남은 개인정보가 없는지 꼭 확인하세요.</div>
       </div>
     </details>
     <label class="f">상병명 · 상병코드<input id="pDx" maxlength="400" placeholder="예: R51 두통, G43.9 편두통"></label>
@@ -311,8 +316,8 @@ body.web .lp-foot{display:block;border-top:1px solid var(--line);margin-top:56px
     <details class="qbox"><summary>설정: 무료 판정과 본인 키 판정의 차이</summary>
       <div class="aibody">
         <ul class="hint">
-          <li><b>무료 판정</b> (키를 넣지 않을 때): Cloudflare의 공개 AI 모델(Gemma 4)을 씁니다. 크기가 작은 모델이라 기준이 길거나 조건이 복잡하면 놓치거나 잘못 읽을 가능성이 더 큽니다. 지어낸 환자 34건으로 시험했을 때도 급여가 안 되는 환자를 「인정 가능성 높음」으로 판정한 일이 있었습니다. 근거 원문과 차트 문구를 꼭 확인하세요. 하루 한도를 <b>전체 이용자가 함께</b> 쓰며, 한 인터넷 주소(같은 병원은 보통 하나)당 하루 20회, 모두 합쳐 하루 150회까지입니다. 매일 오전 9시에 다시 채워집니다.</li>
-          <li><b>본인 키 판정</b>: 아래에 본인 Anthropic API 키를 넣으면 더 큰 모델인 Claude로 판정합니다. 하루 횟수 제한이 없고, 요금은 본인 Anthropic 계정으로 청구됩니다(한 번에 대략 50~100원, 어림값).</li>
+          <li><b>무료 판정</b> (키를 넣지 않을 때): Cloudflare의 공개 AI 모델(Gemma 4)을 씁니다.<span class="pp"></span>크기가 작은 모델이라 기준이 길거나 조건이 복잡하면 놓치거나 잘못 읽을 가능성이 더 큽니다. 지어낸 환자 34건으로 시험했을 때도 급여가 안 되는 환자를 「인정 가능성 높음」으로 판정한 일이 있었습니다.<span class="pp"></span>근거 원문과 차트 문구를 꼭 확인하세요.<span class="pp"></span>하루 한도를 <b>전체 이용자가 함께</b> 쓰며, 한 인터넷 주소(같은 병원은 보통 하나)당 하루 20회, 모두 합쳐 하루 150회까지입니다. 매일 오전 9시에 다시 채워집니다.</li>
+          <li><b>본인 키 판정</b>: 아래에 본인 Anthropic API 키를 넣으면 더 큰 모델인 Claude로 판정합니다. <br class="s">하루 횟수 제한이 없고, 요금은 본인 Anthropic 계정으로 청구됩니다(한 번에 대략 50~100원, 어림값).</li>
         </ul>
         <div class="hint">키는 판정할 때만 중계 서버를 거쳐 Anthropic으로 가고, 서버는 저장하지 않습니다.</div>
         <!-- type="password" 로 두면 크롬이 바로 앞 글 칸(기타)을 아이디 칸으로 보고 저장된 로그인을 권함 → 글 칸으로 두고 글자만 점으로 가림 -->
@@ -320,7 +325,9 @@ body.web .lp-foot{display:block;border-top:1px solid var(--line);margin-top:56px
         <label class="opt"><input type="checkbox" id="aiKeySave"> 이 기기에 키 기억 (공용 PC에서는 끄세요)</label>
       </div>
     </details>
-    <p class="disc">AI 판정은 <b>참고용</b>입니다. 고른 보험인정기준 원문만 근거로 가능성을 가늠할 뿐, 실제 심사 결과(심사위원 재량, 지역·기관별 차이, 최근 개정, 다른 고시)와 다를 수 있습니다. 근거 문장은 반드시 원문에서 확인하고 최종 판단은 진료 의사가 하세요. 「판정하기」를 누를 때만 위 입력과 고른 기준이 AI로 보내지며(무료 판정은 Cloudflare, 본인 키 판정은 Anthropic), 이 서비스는 그 내용을 저장하지 않습니다.</p>
+    <p class="disc">AI 판정은 <b>참고용</b>입니다. <br class="s">고른 보험인정기준 원문만 근거로 가능성을 가늠할 뿐, 실제 심사 결과(심사위원 재량, 지역·기관별 차이, 최근 개정, 다른 고시)와 다를 수 있습니다.</p>
+      <p class="disc">근거 문장은 반드시 원문에서 확인하고 최종 판단은 진료 의사가 하세요.</p>
+      <p class="disc">「판정하기」를 누를 때만 위 입력과 고른 기준이 AI로 보내지며(무료 판정은 Cloudflare, 본인 키 판정은 Anthropic), 이 서비스는 그 내용을 저장하지 않습니다.</p>
   </div>
 </details>
 
