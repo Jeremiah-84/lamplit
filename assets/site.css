@@ -418,7 +418,7 @@ ol.bres li{display:block}
  .hero__pic{order:1!important}
  .hero .issue{display:none}
  .doors{grid-template-columns:minmax(0,1fr)}.door{min-height:68px;padding:10px 16px}
- .hero h1{margin-bottom:12px}.hero h1 .hero__main{font-size:min(1.75rem,8.8vw)}
+ .hero h1{margin-bottom:12px}.hero h1 .hero__main{font-size:min(1.75rem,7.8vw)}
  nav.main a{padding:0 4px}
 }
 @media (min-width:861px) and (max-width:1180px){

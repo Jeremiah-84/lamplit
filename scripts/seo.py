@@ -19,7 +19,7 @@ def brand_tags():
         f'<meta property="og:image" content="{SITE}/assets/og.jpg?v={v}">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        '<meta property="og:image:alt" content="진료실에서 들은 설명, 집에서 다시. 램플릿">',
+        '<meta property="og:image:alt" content="진료실에서 궁금했던 것, 댁에서 다시. 램플릿">',
         '<meta name="twitter:card" content="summary_large_image">'])
 
 def add_brand(src):

@@ -82,7 +82,7 @@ def page(path, title, body, cur=None, desc=None, extra_head="", cards_js=False, 
         for k, n in NAV
     )
     full_title = f"{title} | 램플릿" if title else "램플릿 Lamplit — 바쁜 진료실과 집 사이, 다음 한 걸음을 비추다"
-    d = desc or "신경과 전문의가 만들고 감수하는 약·의료 정보. 진료실에서 들은 설명을 집에서 다시 보는 곳, 램플릿."
+    d = desc or "신경과 전문의가 만들고 감수하는 약·의료 정보. 진료실에서 궁금했던 것을 댁에서 다시 보는 곳, 램플릿."
     cj = ""
     if cards_js:
         cj = (f"<script>window.LAMPLIT_SEARCH={json.dumps(search_rows(), ensure_ascii=False, separators=(',', ':'))};</script>\n"
@@ -185,7 +185,7 @@ def kicker(no, en, ko):
 
 HERO_CARDS = ["headache-overuse", "numbness", "memory", "parkinson-timing", "sleeping-pills", "home-bp"]
 HERO_LEAD = "두통·치매·파킨슨·손발 저림부터 약 부작용까지, 큰 글씨와 쉬운 말로. 로그인 없이 바로 읽으세요."
-HERO_H1 = '<h1 data-part><span class="hero__pre">바쁜 진료실과 집 사이, 다음 한 걸음을 비추다</span><span class="hero__main"><span class="hero__mark">진료실에서 들은 설명,</span><br><span class="hero__mark">집에서 다시</span></span></h1>'
+HERO_H1 = '<h1 data-part><span class="hero__pre">바쁜 진료실과 집 사이, 다음 한 걸음을 비추다</span><span class="hero__main"><span class="hero__mark">진료실에서 궁금했던 것,</span><br><span class="hero__mark">댁에서 다시</span></span></h1>'
 
 home = f"""
 <section class="band hero" id="hero" data-enter>
