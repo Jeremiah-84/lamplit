@@ -527,13 +527,13 @@ def _pscope(css):
 
 _PORT_CSS = _pscope(_prd("portal.css")) + """
 .port{--bg:#fff;--bg2:#faf7f1;--paper:#fff;--ink:#23201c;--ink2:#3f3a33;--muted:#5a544c;--line:#e4dfd6;--line2:#d3cbbd;
- --accent:#8a6a3b;--accent-2:#6f5428;--accent-ink:#fff;--accent-soft:#f6efe3;--accent-tint:#fbf7f0;--rule:#d3cbbd;--strong:#23201c;
+ --accent:#8a6a3b;--accent-2:#6f5428;--accent-ink:#fff;--accent-soft:#f6efe3;--accent-tint:#fbf7f0;--rule:#d3cbbd;--strong:var(--key);
  --shadow:0 1px 1px rgba(35,32,28,.05),0 2px 4px rgba(35,32,28,.06),0 8px 18px rgba(35,32,28,.08);--shadow-lg:0 2px 4px rgba(35,32,28,.06),0 16px 36px rgba(35,32,28,.12);
  --radius:0;--radius-sm:0;color:var(--ink)}
 .port .tile b,.port .card .t{font-family:var(--serif);font-weight:400;font-size:1.15rem}
 .port .tile,.port .card{background:#fff;border:1px solid #ece6db;box-shadow:var(--shadow)}
 .port a.tile{border-top:3px solid var(--accent)}
-.port .btn{border-radius:0}
+.port .btn{border-radius:0}.port .btn:not(.ghost){background:var(--key);border-color:var(--key)}.port .btn:not(.ghost):hover{background:var(--key-deep);border-color:var(--key-deep)}
 .port h2{margin:56px 0 18px}
 .port .phead{margin-bottom:8px}
 .port .phead .search{max-width:none;margin-top:8px}
