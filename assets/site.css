@@ -441,3 +441,8 @@ ol.bres li{display:block}
 .hits__red a{white-space:nowrap;color:#a5281b;font-weight:700}
 .hits__none{margin:16px 0 10px}#hitsmore{margin-top:12px}
 #hits:focus{outline:none}#sitesearch{scroll-margin-top:140px}@media (min-width:861px){#sitesearch{scroll-margin-top:90px}}
+/* 문단: 소개 글과 카드는 PC에서 한 줄에 한 문장(br.s, tools/build.py), 휴대폰에서는 이어서 보임. 끝줄에 한두 글자만 남지 않게 */
+main p,main li,main dd,main .box,main .note,main .alert{text-wrap:pretty}
+main.page .prose p+p{margin-top:0}
+#card ul:not(.refs ul)>li+li{margin-top:8px}
+@media (max-width:860px){br.s{display:none}}
