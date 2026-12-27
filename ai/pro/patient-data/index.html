@@ -21,7 +21,7 @@
 <meta property="og:description" content="보건복지부가 「보건의료데이터 활용 가이드라인」을 전부 개정해 2026년 11월 27일부터 시행하면서, 의료데이터를 생성형 AI에 쓸 때의 기준을 처음 정했어요.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Gowun+Batang:wght@400;700&display=swap">
-<link rel="stylesheet" href="../../../assets/site.css?v=8d840b8e">
+<link rel="stylesheet" href="../../../assets/site.css?v=8563d09e">
 <script>document.documentElement.classList.add('js');try{var s=localStorage.getItem('lamplit.size');if(s)document.documentElement.setAttribute('data-size',s)}catch(e){}</script>
 <link rel="stylesheet" href="../../../assets/ai.css">
 <script src="../../../assets/ai.js" defer></script>
@@ -39,9 +39,9 @@
 <article class="ai" id="lesson" data-key="pro-patient-data">
 <p class="ai-n">6장 가운데 2번째</p>
 <h1>환자 정보는 넣지 않기</h1>
-<p class="lead">보건복지부가 「보건의료데이터 활용 가이드라인」을 전부 개정해 2026년 11월 27일부터 시행하면서, 의료데이터를 생성형 AI에 쓸 때의 기준을 처음 정했어요.</p>
+<p class="lead">보건복지부가 「보건의료데이터 활용 가이드라인」을 전부 개정해 <br class='s'>2026년 11월 27일부터 시행하면서, 의료데이터를 생성형 AI에 쓸 때의 기준을 처음 정했어요.</p>
 <p data-noread><button class="read" type="button" data-read="#lesson">🔊 읽어주기</button></p>
-<div class="ai-tbl"><table class="cmp"><thead><tr><th>서비스 형태</th><th>의료데이터 입력</th></tr></thead><tbody><tr><td>챗GPT·제미나이·클로드 등 해외 서버 기반 일반 구독형</td><td><b>할 수 없음</b> (유료 개인 구독 포함)</td></tr><tr><td>기업용 상품, 학습하지 않는 API, 폐쇄형 클라우드</td><td>국내 서버이고 저장·학습을 차단한 경우 등 <b>제한적으로</b> 가능</td></tr><tr><td>의료기관이 국내에 직접 구축·임차한 서버</td><td>가능</td></tr></tbody></table></div><p>핵심은 두 가지예요. 서버가 <b>국내에 물리적으로</b> 있어야 하고, 입력한 내용이 <b>저장되거나 모델 학습에 쓰이지 않아야</b> 합니다. 제품 이름이 아니라 실제 서버 위치와 저장 여부로 판단해요.</p><h2>이름만 지우면 될까</h2><p>나이, 드문 질환, 날짜, 병원이 겹치면 누구인지 알 수 있어요. 개정 기준은 이름을 뺀 자료를 일반 구독형에 넣어도 된다고 따로 풀어 주지 않은 것으로 읽힙니다. 특정 환자의 기록·영상·검사지는 넣지 말고, <b>환자와 무관한 일반 질문</b>으로 바꿔 물으세요.</p><div class="ai-cmp"><p><b>이렇게 넣지 말고</b><span>“OO병원 72세 남자, 12월 3일 입원, 검사 결과 붙임. 해석해 줘”</span></p><p class="good"><b>일반 질문으로</b><span>“고령에서 저나트륨혈증을 일으키는 흔한 약물 계열을 근거와 함께 정리해 줘”</span></p></div><h2>병원에서 정해 둘 것</h2><ul class="steps"><li>우리 병원이 허용한 AI 도구 목록과 담당 부서</li><li>새 도구를 쓰기 전에 서버 위치, 저장, 학습 여부를 문서로 확인</li><li>잘못 넣었을 때 알릴 곳</li></ul><div class="box warn">이 글은 보도와 법무법인 해설을 바탕으로 정리한 안내이며 법률 자문이 아닙니다. 적용 전에 가이드라인 원문과 소속 기관 규정을 확인하세요.</div>
+<div class="ai-tbl"><table class="cmp"><thead><tr><th>서비스 형태</th><th>의료데이터 입력</th></tr></thead><tbody><tr><td>챗GPT·제미나이·클로드 등 해외 서버 기반 일반 구독형</td><td><b>할 수 없음</b> (유료 개인 구독 포함)</td></tr><tr><td>기업용 상품, 학습하지 않는 API, 폐쇄형 클라우드</td><td>국내 서버이고 저장·학습을 차단한 경우 등 <b>제한적으로</b> 가능</td></tr><tr><td>의료기관이 국내에 직접 구축·임차한 서버</td><td>가능</td></tr></tbody></table></div><p>핵심은 두 가지예요. 서버가 <b>국내에 물리적으로</b> 있어야 하고, 입력한 내용이 <b>저장되거나 모델 학습에 쓰이지 않아야</b> 합니다.</p><p>제품 이름이 아니라 실제 서버 위치와 저장 여부로 판단해요.</p><h2>이름만 지우면 될까</h2><p>나이, 드문 질환, 날짜, 병원이 겹치면 누구인지 알 수 있어요.</p><p>개정 기준은 이름을 뺀 자료를 일반 구독형에 넣어도 된다고 따로 풀어 주지 않은 것으로 읽힙니다.</p><p>특정 환자의 기록·영상·검사지는 넣지 말고, <b>환자와 무관한 일반 질문</b>으로 바꿔 물으세요.</p><div class="ai-cmp"><p><b>이렇게 넣지 말고</b><span>“OO병원 72세 남자, 12월 3일 입원, 검사 결과 붙임. 해석해 줘”</span></p><p class="good"><b>일반 질문으로</b><span>“고령에서 저나트륨혈증을 일으키는 흔한 약물 계열을 근거와 함께 정리해 줘”</span></p></div><h2>병원에서 정해 둘 것</h2><ul class="steps"><li>우리 병원이 허용한 AI 도구 목록과 담당 부서</li><li>새 도구를 쓰기 전에 서버 위치, 저장, 학습 여부를 문서로 확인</li><li>잘못 넣었을 때 알릴 곳</li></ul><div class="box warn">이 글은 보도와 법무법인 해설을 바탕으로 정리한 안내이며 법률 자문이 아닙니다. <br class="s">적용 전에 가이드라인 원문과 소속 기관 규정을 확인하세요.</div>
 <div class="ai-do"><b>오늘 해 볼 것</b><p>우리 병원에 AI 사용 지침이 있는지 전산팀이나 개인정보 담당자에게 물어보세요.</p><button type="button" class="btn ai-done" data-noread hidden aria-pressed="false">해 봤어요</button></div>
 </article>
 <nav class="actions ai-nav" aria-label="앞뒤 장"><a class="btn ghost" href="../tasks/">← 앞 장</a><a class="btn" href="../prompt/">다음: 질문 쓰는 틀 →</a></nav>

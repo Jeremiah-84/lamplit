@@ -13,7 +13,7 @@
 <section class="page-head"><div class="wrap">
   <div class="crumb"><a href="index.html">홈</a> / 같이 먹어도 되나요?</div>
   <h1>같이 먹어도 되나요?</h1>
-  <p class="lead">먹고 있거나 먹으려는 약을 하나씩 넣어 보세요. 같은 성분이 두 번 들어가는지, 비슷한 계열의 약이 겹치는지, 식약처가 <b>함께 쓰면 안 된다고 정한 조합(병용금기)</b>인지 알려드려요. 입력한 약은 이 기기 밖으로 보내지 않아요.</p>
+  <p class="lead">먹고 있거나 먹으려는 약을 하나씩 넣어 보세요. <br class="s">같은 성분이 두 번 들어가는지, 비슷한 계열의 약이 겹치는지, <br class="s">식약처가 <b>함께 쓰면 안 된다고 정한 조합(병용금기)</b>인지 알려드려요. <br class="s">입력한 약은 이 기기 밖으로 보내지 않아요.</p>
   <div class="search compact">
     <div class="box"><i data-i="search"></i><input id="q" type="search" placeholder="약 이름 입력 후 목록에서 고르기 (예: 판콜에이내복)" autocomplete="off" aria-label="약 추가"><button class="btn" type="button"><span>추가</span></button></div>
     <div class="sugg" id="sugg" hidden></div>
@@ -37,7 +37,7 @@ const GROUPS=[
 let IX=null;
 function loadIx(){if(!IX)IX=fetch(Portal.DATA+'interactions.json').then(r=>r.ok?r.json():null).then(d=>{
   if(!d)return null;const pair={};d.taboo.forEach(([a,b,r,dt])=>{pair[a+'|'+b]={r,dt}});
-  const sc=document.getElementById('scope');if(sc)sc.innerHTML=`<b>같은 성분</b>, <b>같은 효능군</b>, 그리고 식약처 DUR(의약품안전사용서비스)의 <b>병용금기</b> 목록을 확인합니다(자료 기준일 ${esc(d.version)}). 목록에 없다고 해서 꼭 안전하다는 뜻은 아니에요. 처방약을 드시는 중이라면 다른 약을 사기 전에 지금 먹는 약을 약사에게 알려 주시고, <b>경고가 나와도 처방받은 약을 스스로 끊지 말고 먼저 의사·약사와 상의하세요.</b>`;
+  const sc=document.getElementById('scope');if(sc)sc.innerHTML=`<b>같은 성분</b>, <b>같은 효능군</b>, 그리고 식약처 DUR(의약품안전사용서비스)의 <b>병용금기</b> 목록을 확인합니다(자료 기준일 ${esc(d.version)}).<br>목록에 없다고 해서 꼭 안전하다는 뜻은 아니에요.<br>처방약을 드시는 중이라면 다른 약을 사기 전에 지금 먹는 약을 약사에게 알려 주시고, <br class="s"><b>경고가 나와도 처방받은 약을 스스로 끊지 말고 먼저 의사·약사와 상의하세요.</b>`;
   return {...d,pair}}).catch(()=>null);return IX}
 loadIx();
 let picked=[];const listEl=document.getElementById('list'),out=document.getElementById('out');
