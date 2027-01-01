@@ -19,5 +19,12 @@
     "text": "걸음걸이에서 파킨슨병을 알아본 의사 이야기입니다.",
     "img": "parkinson.jpg",
     "cards": ["parkinson-new", "slow-gait", "tremor"]
+  },
+  {
+    "id": "pH72haxiSOw",
+    "title": "나를 잃어버렸다고 말한 여자",
+    "text": "환자의 대답을 기록해 알츠하이머병을 처음 알린 의사 이야기입니다.",
+    "img": "alzheimer.jpg",
+    "cards": ["dementia-types", "memory", "mci"]
   }
 ]
