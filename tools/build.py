@@ -863,6 +863,21 @@ cards = f"""
 page("cards", "설명 카드", cards, cur="find", cards_js=True)
 
 # ---------- 카드 한 장씩 ----------
+# 관련 유튜브 쇼츠(진료기록X): tools/shorts.json. 표지는 assets/shorts/ 에 두어, 누르기 전에는 유튜브에 접속하지 않는다.
+SHORTS = json.load(open(os.path.join(ROOT, "tools", "shorts.json"), encoding="utf-8"))
+_slugs = {c["slug"] for c in CARDS}
+for _s in SHORTS:
+    assert set(_s["cards"]) <= _slugs, f"shorts.json 에 없는 카드: {set(_s['cards']) - _slugs}"
+
+
+def shorts_box(slug):
+    return "".join(f"""<a class="short" href="https://www.youtube.com/shorts/{e(s['id'])}" target="_blank" rel="noopener">
+<img src="../../assets/shorts/{e(s['img'])}" alt="" width="360" height="640" loading="lazy">
+<span><small>관련 영상 · 유튜브 쇼츠 「진료기록X」</small><b>{e(s['title'])}</b><span>{e(s['text'])}</span><em>▶ 유튜브에서 보기</em></span>
+</a>
+""" for s in SHORTS if slug in s["cards"])
+
+
 for c in CARDS:
     bp = os.path.join(ROOT, "cards", c["slug"], "body.html")
     reviewed = os.path.exists(bp)
@@ -887,7 +902,7 @@ for c in CARDS:
 {body_html}
 <p class="src-note">약은 스스로 끊거나 양을 바꾸지 마세요. 궁금한 점은 처방한 의사나 약사에게 먼저 물어보세요.{sos}</p>
 </article>
-{refs}
+{shorts_box(c["slug"])}{refs}
 <p><a class="btn ghost" href="../">다른 카드 보기</a> <a class="btn ghost" href="../../about/#report">내용이 틀렸어요</a></p>
 <div class="box more"><b>더 읽을거리</b> — 같은 의사가 쓰는 <a href="{BLOG}" target="_blank" rel="noopener">네이버 블로그 「신경과 전문의의 건강노트」</a>와 <a href="{INSTA}" target="_blank" rel="noopener">인스타그램 @neuro.md.kr</a>에서 증상과 약 이야기를 더 볼 수 있어요.</div>
 {ad_slot()}

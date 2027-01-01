@@ -1,0 +1,23 @@
+[
+  {
+    "id": "6Hr2takNBQk",
+    "title": "세기의 발견, 천재 의사 바라니",
+    "text": "빙글빙글 도는 어지럼의 비밀을 귓속에서 찾은 의사 이야기입니다.",
+    "img": "barany.jpg",
+    "cards": ["bppv", "dizziness-tests", "ear-vs-brain"]
+  },
+  {
+    "id": "3oIbhamUAwA",
+    "title": "팔에 관을 꽂고 계단을 내려간 의사",
+    "text": "심장 혈관을 검사하고 치료하는 길을 연 의사 이야기입니다.",
+    "img": "forssmann.jpg",
+    "cards": ["chest-pain"]
+  },
+  {
+    "id": "1LhFn4lvM30",
+    "title": "걷지 못하고 달리기만 한 남자",
+    "text": "걸음걸이에서 파킨슨병을 알아본 의사 이야기입니다.",
+    "img": "parkinson.jpg",
+    "cards": ["parkinson-new", "slow-gait", "tremor"]
+  }
+]
