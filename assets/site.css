@@ -446,3 +446,12 @@ main p,main li,main dd,main .box,main .note,main .alert{text-wrap:pretty}
 main.page .prose p+p{margin-top:0}
 #card ul:not(.refs ul)>li+li{margin-top:8px}
 @media (max-width:860px){br.s{display:none}}
+
+/* 설명 카드 아래 관련 유튜브 쇼츠 링크 (tools/shorts.json) */
+a.short{display:grid;grid-template-columns:108px 1fr;gap:20px;align-items:center;max-width:620px;margin:28px 0;border:1px solid var(--line);background:#fff;text-decoration:none}
+a.short:hover{border-color:var(--key)}a.short:hover b{text-decoration:underline;text-underline-offset:4px}
+a.short img{display:block;width:100%;height:100%;min-height:168px;object-fit:cover}
+a.short>span{padding:14px 18px 14px 0}a.short>span>*{display:block}
+a.short small{font-size:.82rem;color:var(--quiet)}a.short b{font-family:var(--serif);font-weight:600;font-size:1.2rem;line-height:1.4;margin:4px 0 6px}
+a.short b,a.short small,a.short span span{text-wrap:balance}a.short span span{line-height:1.55}a.short em{font-style:normal;font-weight:700;color:var(--key);margin-top:10px}
+@media(max-width:640px){a.short{grid-template-columns:96px 1fr;gap:14px}}
